@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hamza and the Five Pillars</title>
+<meta name="claude:search" content="A handheld-console style top-down adventure game in the spirit of classic handheld monster-collecting RPGs. The player guides a boy named Hamza through five chapters on the pillars of Islam — tawhid, prayer, fasting, zakat and hajj — talking to villagers, answering quizzes where mistakes teach lessons, collecting faith cards and battling vices. Pixel-art sprites inside a yellow handheld console, with an adhan pause at real local prayer times.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@500;700&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<!-- build:css -->
+</head>
+<body>
+<header><h1>Hamza</h1><p id="hsub">and the Five Pillars · a pocket adventure</p></header>
+<div class="gb" id="gb">
+ <div class="bez">
+  <div class="lb"><i></i>POWER<b></b></div>
+  <div class="scr" id="scr">
+   <canvas id="cv" width="320" height="288"></canvas>
+   <div id="dlg" hidden><b id="dn"></b><p id="dt"></p><i id="more">▼</i></div>
+   <div id="cho" hidden></div>
+   <div id="menu" hidden></div>
+   <div id="pan" hidden></div>
+   <div id="bt" class="ov" hidden><div class="box foe"><div class="nm"><span id="fn"></span><span id="fl"></span></div><div class="bar"><i id="fb"></i></div></div><div class="box me"><div class="nm"><span>HAMZA</span><span id="ml"></span></div><div class="bar"><i id="mb"></i></div><div class="num" id="mn"></div></div></div>
+   <div id="card" hidden></div>
+   <div id="story" hidden><div id="st"></div><i>▼</i></div>
+   <div id="chap" hidden></div>
+   <div id="hud" hidden></div>
+   <div id="toast" hidden></div>
+   <div id="adh" hidden></div>
+   <div id="title">
+    <div class="moon"></div>
+    <h2>HAMZA</h2>
+    <h3 id="tsub">and the Five Pillars</h3>
+    <div class="ar">أركان الإسلام</div>
+    <div class="opts" id="topts"></div>
+    <svg viewBox="0 0 160 52" preserveAspectRatio="none" aria-hidden="true"><path fill="#0b1636" d="M0 52V34h14v-8h10v8h8V22h3v-6h2v6h3v12h10v-6a9 9 0 0 1 18 0v6h8v-9h12v9h6V12h1V8h2v4h1v22h12v-6h14v6h20v18z"/><path fill="#ffe9a0" d="M45 38h2v3h-2zM74 31h3v3h-3zM95 40h3v3h-3zM118 37h2v3h-2zM141 39h2v3h-2z"/></svg>
+   </div>
+   <div id="fade"></div>
+  </div>
+  <div class="brand">POCKET <em>NOUR</em> · YELLOW EDITION</div>
+ </div>
+ <div class="pad">
+  <div class="dp"><button class="u" data-k="up" aria-label="Up">▲</button><button class="d" data-k="down" aria-label="Down">▼</button><button class="l" data-k="left" aria-label="Left">◀</button><button class="r" data-k="right" aria-label="Right">▶</button><i></i></div>
+  <div class="ab"><div class="bB"><button data-k="b" aria-label="B button"></button>B</div><div><button data-k="a" aria-label="A button"></button>A</div></div>
+  <div class="ss"><div><button data-k="select" aria-label="Select"></button>SELECT</div><div><button data-k="start" aria-label="Start"></button>START</div></div>
+ </div>
+</div>
+<p class="keys" id="keys" style="margin-bottom:4px"><kbd>←↑↓→</kbd> or <kbd>WASD</kbd> move · <kbd>Z</kbd> / <kbd>Space</kbd> = A (talk, confirm) · <kbd>X</kbd> = B (back; hold to run) · <kbd>Enter</kbd> = Start menu (album, journal, prayer times, settings)</p>
+<p class="keys" id="foot" style="font-size:16px;opacity:.75">© 2026 Hamza and the Five Pillars. All rights reserved. Free to play for personal, family and educational use; not for sale, resale or redistribution without the author's written permission.</p>
+<!-- build:js -->
+</body>
+</html>

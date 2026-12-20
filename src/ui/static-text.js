@@ -1,0 +1,9 @@
+/* src/ui/static-text.js
+   Static UI text.
+   (All files share one scope and load in the order of src/manifest.json.) */
+/* ---------- STATIC TEXT ---------- */
+const STATIC={
+ en:{sub:'and the Five Pillars · a pocket adventure',t3:'and the Five Pillars',keys:'<kbd>←↑↓→</kbd> or <kbd>WASD</kbd> move · <kbd>Z</kbd> / <kbd>Space</kbd> = A (talk, confirm) · <kbd>X</kbd> = B (back; hold to run) · <kbd>Enter</kbd> = Start menu (album, journal, prayer times, settings)',foot:"© 2026 Hamza and the Five Pillars. All rights reserved. Free to play for personal, family and educational use; not for sale, resale or redistribution without the author's written permission."},
+ fr:{sub:'et les cinq piliers · une aventure de poche',t3:'et les cinq piliers',keys:'<kbd>←↑↓→</kbd> ou <kbd>WASD</kbd> se déplacer · <kbd>Z</kbd> / <kbd>Espace</kbd> = A (parler, valider) · <kbd>X</kbd> = B (retour ; maintenir pour courir) · <kbd>Entrée</kbd> = menu Start (album, journal, heures de prière, réglages)',foot:"© 2026 Hamza et les cinq piliers. Tous droits réservés. Jeu gratuit pour un usage personnel, familial et éducatif ; vente, revente ou redistribution interdites sans l'autorisation écrite de l'auteur."},
+ ar:{sub:'وأركان الإسلام الخمسة · مغامرة في جيبك',t3:'وأركان الإسلام الخمسة',keys:'<kbd>←↑↓→</kbd> أو <kbd>WASD</kbd> للتحرك · <kbd>Z</kbd> / <kbd>Space</kbd> = A (تحدث، تأكيد) · <kbd>X</kbd> = B (رجوع؛ اضغط باستمرار للجري) · <kbd>Enter</kbd> = قائمة Start (الألبوم، الدفتر، مواقيت الصلاة، الإعدادات)',foot:'© 2026 حمزة وأركان الإسلام الخمسة. جميع الحقوق محفوظة. اللعب مجاني للاستعمال الشخصي والعائلي والتعليمي؛ يُمنع البيع أو إعادة البيع أو إعادة النشر دون إذن كتابي من المؤلف.'}};
+function renderStatic(){const s=STATIC[LANG]||STATIC.en;$('#hsub').textContent=s.sub;$('#tsub').textContent=s.t3;$('#keys').innerHTML=s.keys;$('#foot').textContent=s.foot;$('#keys').dir=$('#foot').dir=$('#hsub').dir=LANG==='ar'?'rtl':'ltr'}

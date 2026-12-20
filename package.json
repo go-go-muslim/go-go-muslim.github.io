@@ -1,0 +1,16 @@
+{
+  "name": "hamza-five-pillars",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hamza and the Five Pillars — a handheld-style adventure game to learn Tawhid and the five pillars of Islam (Arabic, French, English).",
+  "license": "SEE LICENSE IN LICENSE.txt",
+  "scripts": {
+    "build": "node tools/build.js",
+    "build:all": "node tools/build.js --all",
+    "dev": "node tools/dev-server.js",
+    "check": "node tools/check.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

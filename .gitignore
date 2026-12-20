@@ -1,0 +1,6 @@
+# built files (GitHub Actions builds them for the site)
+dist/
+node_modules/
+__pycache__/
+tests/missing-*.json
+.DS_Store

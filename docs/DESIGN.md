@@ -1,0 +1,63 @@
+# Game design
+
+## Idea
+
+A handheld-style RPG (top-down exploration, characters to talk to, battles, an album to complete). The enemies are **inner vices**, and the collection is the **branches of faith**. Hamza learns through his mistakes: a wrong answer leads to a gentle lesson, never a game over. His personality grows: at first he repeats his grandfather's words, and by the end he speaks with the Book of Allah on his own.
+
+## Core systems
+
+- **Iman Album:** 35 cards, the branches of faith ("Faith has seventy-some branches", Muslim 35), each with its proof. A new card gives +2 Iman.
+- **Iman meter (0–100):**
+  - It rises with knowledge (school, the Imam's lessons), daily Qur'an, praying in congregation, Jumu'ah and good deeds.
+  - It falls with sinful choices, weighted by severity:
+    - major sins (−5 to −8): disobeying parents, lying, shirk, amulets, breaking the fast on purpose, cruelty to animals;
+    - medium (−2 to −4): mockery, showing off, abandoning the oppressed, talking during the khutba;
+    - minor (−1).
+  - A day without knowledge or Qur'an costs −3. Iman makes battles and debates stronger.
+- **Battles:**
+  - Against vices (Laziness, Anger, Lying, Envy…), with cards as moves. Du'a helps only together with action ("Tie it, and trust").
+  - Real dangers (wolf, scorpion, bully) are met with tools and proportional self-defense.
+- **Debates:**
+  - The forest sorcerer: Hamza alone, with verses.
+  - Grandpa's TAWHID vs SHIRK battle at the darih: the player picks which proof answers each claim.
+- **Names of Allah** discovered through the story.
+- **School** rotates by day (math, reading, science), with generated math problems.
+- **Two clocks:** the real prayer times pause the game; the game clock runs a full day in about an hour, with its own sky, adhan scene (Bilal on the minaret), telescopes and shadow stick.
+
+## Chapters
+
+1. **Tawhid.**
+   - The stars on Lookout Hill with Grandpa (Ibrahim, 6:76–79). Karim's "the universe made itself" (52:35). The dream of the idols (21:51–70). The Names of Allah hunt.
+   - The **Guarding Tawhid** arc:
+     - Si Brahim's oaths ("swear by Allah or keep silent", Bukhari 6646);
+     - the forest picnic, lost at night, the friends' amulets, the way home by the stars;
+     - the darih of Sidi Lahcen with Grandpa: du'a to Allah directly (2:186), no sacrifice to other than Allah (6:162);
+     - Grandpa's battle against Si Hmad, keeper of the money jar.
+   - Finale with Imam Yusuf: the *meaning* of La ilaha illa Allah (Hamza was born Muslim), then its seven conditions.
+2. **Salat.** Uncle Bilal teaches the conditions: wudu, purity, times, qibla, intention. Imam Yusuf teaches the prayer step by step, with an illustrated figure. Khushu' (Anas's "pecking" prayer). The janaza of Ammi Driss. From now on, the Imam gives a daily lesson on tawhid between the prayers.
+3. **Siyam.** The new crescent, suhoor, sincerity, forgiveness, the iftar plate for the non-Muslim neighbour, zakat al-fitr, Eid. The sorcerer in the forest: Hamza alone with the Qur'an.
+4. **Zakat** (Hamza is grown up). Savings, sheep and crops, the eight categories of recipients, giving with dignity.
+5. **Hajj** with Mom: ihram, tawaf, sa'i, Arafah, the stoning on the 10th.
+
+## World
+
+- Nour Village and its painted map.
+- The quarter (school, neighbours, musalla), the fields (sheep, corn), Lookout Hill (north telescope, shadow stick), the cedar forest, and the darih of Sidi Lahcen.
+- Two sea capes near Tangier:
+  - **Cape Malabata** to the east: false and true dawn, sunrise.
+  - **Cap Spartel** to the west, with its lighthouse: sunset, the red twilight, Isha.
+
+## Tone
+
+- Warm, gentle and respectful.
+- Advice is given with wisdom and in private.
+- Neighbours of other faiths are treated with kindness and their rights are respected (60:8).
+- Elders teach with charisma. Hamza's growth is the heart of the story.
+
+## Ideas for later
+
+- Istisqa (the rain prayer for Ilyas's drought).
+- Laylat al-Qadr.
+- More cards, toward the 70+ branches.
+- The evil eye and ruqyah done right; horoscopes; superstitions about days and birds.
+- Side-view sprites for characters; painted Hajj backdrops.

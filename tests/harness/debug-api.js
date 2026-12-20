@@ -1,0 +1,1 @@
+window.__S={gameAdhan,settingsPanel,useScope,gnomonTalk,setClock,GPT,advanceBy,lensScene,gnomonScene,sunAt,moonAt,imamShahada,darihBattle,lessonRun,DARS,mehdiTalk,SHURUT,run,charImg,intro,familyScene,sleepNight,P,getUp,npcs:()=>npcs,G:()=>G,loadMap,setLang,hmadTalk,sahirTalk,brahimTalk,render,imanAdd};
