@@ -5,15 +5,11 @@
 async function trainPurity(){PR.view='fig';PR.pose='stand';PR.opt={};PR.hl=[];PR.title=`Before the prayer: the conditions`;PR.sub='';
  await fadeOut();setCut(prScene());await fadeIn();
  await say(`Before the prayer even begins, some conditions must be met. Let's go through them one by one: purity, clean clothes and place, covering yourself, the right time, the qibla, and the intention.`,BIL);
- /* 1. wudu with highlights */
- PR.title=`1 · Wudu (ablution)`;
- const steps=[`Intention in the heart, and say "Bismillah"`,`Wash the hands, three times`,`Rinse the mouth, three times`,`Rinse the nose, three times`,`Wash the face, three times`,`Wash the arms up to the elbows, right first`,`Wipe the head with wet hands, then the ears`,`Wash the feet up to the ankles, right first`];
- const H=[[{p:[73,32],r:6,label:`Heart`}],[{p:[71,55],r:5,label:`Hands`}],[{p:[78,23],r:3.5,label:`Mouth`}],[{p:[79,20],r:3.5,label:`Nose`}],[{p:[76,20],r:7,label:`Face`}],[{p:[70,48],r:8,label:`Arms to the elbows`}],[{p:[72,13],r:6,label:`Head`},{p:[69,21],r:3,label:`Ears`,ly:22}],[{p:[72,86],r:6,label:`Feet to the ankles`}]];
- const extra=[`Wash your hair with shampoo`,`Start with the feet`,`Drink a glass of water`];
- for(let i=0;i<steps.length;i++){PR.hl=[];let opts=[steps[i],pick(steps.slice(i+1).concat(extra)),pick(extra)];opts=[...new Set(opts)];if(opts.length<3)opts.push(extra.find(e=>!opts.includes(e)));opts.sort(()=>R()-.5);
-  await quiz(fmt(i?'Step {a} of {b}: what comes next?':'Step {a} of {b}: what comes first?',{a:i+1,b:steps.length}),opts,opts.indexOf(steps[i]),null,i?`Not yet! In wudu we follow the order Allah mentions in Surah al-Ma'idah (5:6). What comes next?`:`Not yet! In wudu we follow the order Allah mentions in Surah al-Ma'idah (5:6). What comes first?`,BIL);
-  hl(H[i]);await toast(RAW('✓ '+tr(steps[i])),1300)}
- PR.hl=[];await say(`The four parts Allah commands in 5:6 are obligatory: the face, the arms to the elbows, wiping the head, and the feet to the ankles. The rest is Sunnah. "Purity is half of faith." (Muslim 223)`,BIL);
+ /* 1. wudu: its own animated scene (lessons/wudu-scene.js) */
+ await say(`First, purity. Come to the wudu corner — sit down, and show me how you make wudu, step by step.`,BIL);
+ await wuduLesson();
+ PR.view='fig';PR.pose='stand';PR.hl=[];PR.title=`1 · Wudu (ablution)`;
+ await say(`The four parts Allah commands in 5:6 are obligatory: the face, the arms to the elbows, wiping the head, and the feet to the ankles. The rest is Sunnah. "Purity is half of faith." (Muslim 223)`,BIL);
  /* 2. clean body, clothes and place */
  PR.title=`2 · Clean body, clothes and place`;
  await quiz(`Hamza's shirt got splashed with something impure (najasa). Before praying, he should...`,[`Pray anyway — nobody will notice.`,`Wash the stain or put on clean clothes.`,`Just spray some perfume on it.`],1,`Right. The body, the clothes and the place of prayer must be clean — that's why we pray on a clean mat.`,`Allah sees what people don't. Purity is a condition of the prayer.`,BIL);
