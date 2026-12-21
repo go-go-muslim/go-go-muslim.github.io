@@ -90,7 +90,9 @@
   "features/clock/shadow-stick.js",
   "features/clock/story-sync.js",
   "features/clock/telescope-sprites.js",
-  "features/clock/adhan-scene.js"
+  "features/clock/adhan-scene.js",
+  "features/metal-signs.js",
+  "world/map-fixes.js"
  ],
  "test": [
   "test-mocks.js",

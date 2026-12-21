@@ -59,5 +59,11 @@ function drawNpc(n,x,y,f){const d=n.def;let ox=0,oy=0,rot=0;
  else{const L=typeof d.look==='function'?d.look():d.look;head=drawChar(L,sitting?(typeof sitting==='string'?sitting:'down'):n.dir,n.moving,((n.x+n.y)&1)+Math.min(n.t,.999),x,y,ox,oy,sitting?1:0)}
  if(n.emote&&clock<n.emote.until)drawEmote(n.emote.k,x+3+ox,head+oy,clock-n.emote.t0);
  else if(d.bang&&d.bang())drawEmote('!',x+3,head-(Math.floor(clock/420)%2),999);
- if(d.spark&&d.spark()){const k=Math.floor(clock/250)%3;g.fillStyle=['#fff','#ffe9a0','#f2c12e'][k];g.fillRect(x+12,y-4+k,1,3);g.fillRect(x+11,y-3+k,3,1)}
+ /* ✦ a Name of Allah can be discovered here: a small golden star with a soft glow, right on the
+    thing itself (just above small objects, beside a person's head) */
+ if(d.spark&&d.spark()){const small=d.draw||d.obj,sx=small?x+8:x+14,sy=small?y+8:head+11;nameSpark(sx,sy)}
 }
+function nameSpark(x,y){const p=.5+.5*Math.sin(clock/260),r=1.6+p*1.1;
+ g.fillStyle=`rgba(255,215,90,${.18+.22*p})`;g.beginPath();g.arc(x,y,r+2.2,0,7);g.fill();
+ g.fillStyle='#ffd54a';g.beginPath();g.moveTo(x,y-r*1.5);g.lineTo(x+r*.38,y-r*.38);g.lineTo(x+r*1.5,y);g.lineTo(x+r*.38,y+r*.38);g.lineTo(x,y+r*1.5);g.lineTo(x-r*.38,y+r*.38);g.lineTo(x-r*1.5,y);g.lineTo(x-r*.38,y-r*.38);g.closePath();g.fill();
+ g.fillStyle='#fff8d8';g.fillRect(x-.4,y-.4,.8,.8)}

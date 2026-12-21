@@ -49,6 +49,7 @@ node tools/dev-server.js            # keep it running in another terminal
 python tests/playthrough.py en      # also: fr, ar
 python tests/tawhid_arc.py en
 python tests/reachability.py
+python tests/map_audit.py          # pictures of every map, blocked tiles in red (tests/map-audit/)
 ```
 
 `playthrough.py` must end with `MISSING 0` and `no errors`. `MISSING` lists text that has no translation in that language. `reachability.py` must only report the fenced sheep in the fields, which are unreachable on purpose.

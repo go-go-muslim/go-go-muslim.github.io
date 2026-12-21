@@ -36,3 +36,17 @@ window.__AS={antScene,setCut};
 window.__PT={PR,setCut,prScene,toPose,picks,chestHands,kneeHand,miniFig,compassScene,skyTime,hl,POSE};
 window.__SP=SP;window.__LF=legFrame;
 window.__PT2={prayerTimes,mosqueTime};
+
+/* map audit: the whole map, with blocked tiles in red and doors in yellow (used by tests/map_audit.py) */
+window.__mapShot=function(id){const m=MAPS[id];if(!m)return null;
+ if(!m.paint&&!m.pre&&IMG.atlas)buildPre(m);if(m.paint&&IMG.atlas)paintedObjs(m);
+ const c=document.createElement('canvas');c.width=m.w*32;c.height=m.h*32;const x=c.getContext('2d');x.imageSmoothingEnabled=false;
+ if(m.paint){const im=IMG[m.paint.img];if(im)x.drawImage(im,m.paint.sx,m.paint.sy,m.w*32,m.h*32,0,0,m.w*32,m.h*32)}else if(m.pre)x.drawImage(m.pre,0,0,m.w*32,m.h*32);
+ for(const o of (m.objs||[])){x.drawImage(o.c,(o.x-o.w/2)*2,(o.y-o.h)*2,o.w*2,o.h*2)}
+ for(let ty=0;ty<m.h;ty++)for(let tx=0;tx<m.w;tx++){const t=m.t[ty][tx];
+  if(DOORS.has(t)){x.fillStyle='rgba(255,220,0,.45)';x.fillRect(tx*32,ty*32,32,32)}
+  else if(!WALK.has(t)){x.fillStyle='rgba(255,0,0,.33)';x.fillRect(tx*32,ty*32,32,32);x.fillStyle='rgba(255,255,255,.9)';x.font='10px monospace';x.fillText(t,tx*32+2,ty*32+11)}}
+ x.strokeStyle='rgba(0,0,0,.25)';x.lineWidth=1;for(let i=0;i<=m.w;i++){x.beginPath();x.moveTo(i*32,0);x.lineTo(i*32,m.h*32);x.stroke()}for(let i=0;i<=m.h;i++){x.beginPath();x.moveTo(0,i*32);x.lineTo(m.w*32,i*32);x.stroke()}
+ x.fillStyle='#000';x.font='bold 9px monospace';for(let i=0;i<m.w;i++)x.fillText(i,i*32+2,m.h*32-2);for(let j=0;j<m.h;j++)x.fillText(j,m.w*32-14,j*32+20);
+ return c.toDataURL('image/png')};
+window.__maps=()=>Object.keys(MAPS).map(k=>[k,MAPS[k].w,MAPS[k].h,!!MAPS[k].paint]);

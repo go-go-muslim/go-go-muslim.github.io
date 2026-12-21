@@ -4,3 +4,4 @@ node_modules/
 __pycache__/
 tests/missing-*.json
 .DS_Store
+tests/map-audit/
