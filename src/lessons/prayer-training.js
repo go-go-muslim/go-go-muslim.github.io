@@ -2,7 +2,7 @@
    Prayer training: conditions (Uncle Bilal) and the prayer itself (Imam Yusuf).
    (All files share one scope and load in the order of src/manifest.json.) */
 /* ---------- PART A: before the prayer (Uncle Bilal) ---------- */
-async function trainPurity(){PR.view='fig';PR.pose='stand';PR.opt={};PR.hl=[];PR.title=`Before the prayer: the conditions`;PR.sub='';
+async function trainPurity(){PR.dress='casual';PR.view='fig';PR.pose='stand';PR.opt={};PR.hl=[];PR.title=`Before the prayer: the conditions`;PR.sub='';
  await fadeOut();setCut(prScene());await fadeIn();
  await say(`Before the prayer even begins, some conditions must be met. Let's go through them one by one: purity, clean clothes and place, covering yourself, the right time, the qibla, and the intention.`,BIL);
  /* 1. wudu: its own animated scene (lessons/wudu-scene.js) */
@@ -22,20 +22,17 @@ async function trainPurity(){PR.view='fig';PR.pose='stand';PR.opt={};PR.hl=[];PR
  PR.extra=skyTime('sunset');
  await quiz(`The sun has just set and the sky is still red. Which prayer's time is it?`,[`Asr`,`Maghrib`,`Isha`],1,null,`Maghrib means "sunset" — its time starts right after the sun sets.`,BIL);
  await quiz(`Can Hamza pray Dhuhr before its time has started?`,[`Yes, to get it done early.`,`No — each prayer has its own time.`],1,`Exactly: "Prayer has been prescribed for the believers at fixed times." (4:103) The game's adhan follows the real times of your city.`,`A prayer prayed before its time is not valid. Think again.`,BIL);
- /* 5. qibla */
- PR.title=`5 · Facing the qibla`;PR.view='compass';const st={a:0,q:qiblaBearing(),show:false};PR.extra=compassScene(st);
- await say(`We face the Kaaba in Makkah. From where you live (your city in Settings), Makkah lies towards the east — a little to the south. Turn the prayer mat to face it!`,BIL);
- for(let tries=0;;tries++){const i=await ask(fmt('The mat points to {a}°. Turn it?',{a:Math.round(st.a)}),[`↺ Turn left`,`↻ Turn right`,`✓ Pray this way`],BIL);if(window.__TEST){st.show=true;break}
-  if(i===0)st.a=(st.a+345)%360;else if(i===1)st.a=(st.a+15)%360;else{const d=Math.abs(((st.a-st.q)+540)%360-180);
-   if(d<=22){st.show=true;sfx('ok');await say(fmt(`Well done! The qibla from here is about {q}°. A small difference doesn't matter — what counts is facing the direction of the Kaaba (2:144).`,{q:Math.round(st.q)}),BIL);break}
-   sfx('no');G.mistakes++;await say(tries>1?fmt(`Hint: the qibla is at about {q}°. East is 90°.`,{q:Math.round(st.q)}):`Not quite — Makkah is towards the east, slightly south. Keep turning!`,BIL)}}
+ /* 5. qibla, then the white qamis and kufi (lessons/qibla-scene.js) */
+ await qiblaLesson();
  /* 6. intention */
  PR.view='fig';PR.title=`6 · The intention (niyya)`;hl([{p:[73,32],r:6,label:`Heart`}]);
- await quiz(`Where is the intention for the prayer made?`,[`In the heart: you know which prayer you are about to pray.`,`You must shout it out loud.`,`You don't need any intention.`],0,`Yes. "Actions are only by intentions." (Bukhari 1) The niyya is in the heart — you simply know you are praying, say, the two rak'ahs of Fajr.`,`The intention is a decision of the heart.`,BIL);
+ await quiz(`Where is the intention for the prayer made?`,[`In the heart: you know which prayer you are about to pray.`,`You must shout it out loud.`,`You don't need any intention.`],0,`Yes. "Actions are only by intentions." (Bukhari 1) The niyya is in the heart — you simply know which prayer you are praying — for example, the two rak'ahs that greet the mosque.`,`The intention is a decision of the heart.`,BIL);
+ /* tahiyyat al-masjid: what Hamza will practise with the Imam */
+ await say(`One more Sunnah, Hamza: whenever you enter a mosque, before you sit down, pray two rak'ahs to greet it — tahiyyat al-masjid. (al-Bukhari 444) Go to Imam Yusuf: you will practise them with him.`,BIL);
  PR.hl=[];await fadeOut();setCut(null);await fadeIn()}
 
 /* ---------- PART B: the prayer itself (Imam Yusuf) ---------- */
-async function trainPrayer(){PR.view='fig';PR.pose='stand';PR.from=null;PR.opt={};PR.hl=[];PR.title=`The prayer, step by step`;PR.sub='';
+async function trainPrayer(){PR.dress='qamis';PR.view='fig';PR.pose='stand';PR.from=null;PR.opt={};PR.hl=[];PR.title=`The prayer, step by step`;PR.sub='';
  await fadeOut();setCut(prScene());await fadeIn();
  await say(`Now the prayer itself. Watch each position closely — the yellow circles show what matters most. Then I'll test you.`,IMM);
  /* takbir */
@@ -67,7 +64,7 @@ async function trainPrayer(){PR.view='fig';PR.pose='stand';PR.from=null;PR.opt={
  PR.sub=`Rabbanā wa laka l-ḥamd`;await sleep(400);
  /* sujud */
  PR.title=`As-sujud (prostration)`;PR.sub=`Subḥāna Rabbiya l-Aʿlā`;PR.hl=[];PR.opt={hand:'flat'};await toPose('sujud',900);
- const parts=[{p:[97,86],r:5,label:`Forehead and nose`,lx:96,ly:60},{p:[89,87],r:4,label:`Both hands`,lx:104,ly:72},{p:[68,86],r:4.5,label:`Both knees`,lx:56,ly:62},{p:[55,87],r:4.5,label:`Toes of both feet`,lx:4,ly:72}];
+ const parts=[{p:[93,87.5],r:6,label:`Forehead and nose`,lx:96,ly:60},{p:[80.5,87],r:4,label:`Both hands`,lx:104,ly:72},{p:[68,86],r:4.5,label:`Both knees`,lx:56,ly:62},{p:[55,87],r:4.5,label:`Toes of both feet`,lx:4,ly:72}];
  for(let i=0;i<parts.length;i++){hl(parts.slice(0,i+1));sfx('blip');await sleep(650)}
  await quiz(`On how many body parts do we prostrate?`,[`5`,`7`,`9`],1,`Seven: the forehead (with the nose), both hands, both knees and the toes of both feet. (Bukhari 812) We say "Subhana Rabbiya l-A'la" — Glory be to my Lord, the Most High. (Muslim 772)`,`Count again: forehead with nose, two hands, two knees, two feet.`,IMM);
  /* sitting */
@@ -96,8 +93,8 @@ async function trainPrayer(){PR.view='fig';PR.pose='stand';PR.from=null;PR.opt={
  const ITEMS=[[`The opening "Allahu Akbar" (takbirat al-ihram)`,0],[`Reciting al-Fatiha`,0],[`The ruku' and the sujud, done calmly`,0],[`The final salam`,0],[`Reciting another surah after al-Fatiha`,1],[`Saying "Sami'a Allahu liman hamidah"`,1],[`The tashahhud`,1],[`Raising the hands with the opening takbir`,2],[`Saying "Subhana Rabbiya l-'Azim" in ruku'`,2]];
  for(const [it,c] of ITEMS){await quiz(RAW(tr(`Pillar, Sunnah or recommended?`)+'\n— '+tr(it)),CAT,c,null,c===0?`Without this one, the prayer is not valid — it's a pillar.`:c===1?`It's a confirmed Sunnah in the Maliki school: very important, but not a pillar.`:`It's recommended: rewarded, but not a pillar.`,IMM)}
  /* full practice */
- PR.title=`Practice: the two rak'ahs of Fajr`;PR.sub='';
- await say(`Last challenge: pray the two rak'ahs of Fajr with me. Choose each next position.`,IMM);
+ PR.title=`Practice: tahiyyat al-masjid`;PR.sub='';
+ await say(`Last challenge: you have just come into the mosque. Before sitting down, pray the two rak'ahs of tahiyyat al-masjid with me — the greeting of the mosque. Choose each next position.`,IMM);
  const SEQ=[[`Takbirat al-ihram`,'takbir',{hand:'open'}],[`Standing: al-Fatiha and a surah`,'qiyam',{}],[`Ruku'`,'ruku',{}],[`Rising: "Sami'a Allahu liman hamidah"`,'itidal',{}],[`Sujud`,'sujud',{hand:'flat'}],[`Sitting: "Rabbi ghfir li"`,'jalsa',{}],[`Second sujud`,'sujud',{hand:'flat'}]];
  const names=SEQ.map(s=>s[0]);
  for(let i=0;i<SEQ.length;i++){const wrong=shuffle(names.filter(n=>n!==names[i]&&n!==`Second sujud`)).slice(0,2);const opts=shuffle([names[i],...wrong]);
@@ -105,7 +102,7 @@ async function trainPrayer(){PR.view='fig';PR.pose='stand';PR.from=null;PR.opt={
   PR.opt=SEQ[i][2];PR.sub=SEQ[i][0];await toPose(SEQ[i][1],700)}
  await toast(tr(`The second rak'ah is the same...`),1400);
  for(const s of SEQ.slice(1)){PR.opt=s[2];PR.sub=s[0];await toPose(s[1],520);await sleep(160)}
- await quiz(`After the second sujud of the second rak'ah, what comes next?`,[`The tashahhud, sitting`,`A third rak'ah`,`Leave the mat`],0,null,`Fajr has only two rak'ahs — so now we sit for the tashahhud.`,IMM);
+ await quiz(`After the second sujud of the second rak'ah, what comes next?`,[`The tashahhud, sitting`,`A third rak'ah`,`Leave the mat`],0,null,`Tahiyyat al-masjid has two rak'ahs — so now we sit for the tashahhud.`,IMM);
  PR.opt={finger:1};PR.sub=`At-taḥiyyātu lillāh`;await toPose('tash',700);
  await quiz(`And to finish?`,[`The salam`,`Another sujud`,`The takbir`],0,null,`We end with the salam.`,IMM);
  PR.opt={turn:1};PR.sub=`As-salāmu ʿalaykum wa raḥmatu llāh`;await sleep(900);PR.opt={};

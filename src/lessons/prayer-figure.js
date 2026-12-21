@@ -5,40 +5,51 @@
    SALAT TRAINING — illustrated positions, highlights and challenges
    ===================================================================== */
 const POSE={
- stand:{toe:[77,88],heel:[67,88],ankle:[68,85],knee:[69,68],hip:[69,52],neck:[70,29],head:[72,20],sh:[70,32],el:[70,44],wr:[71,55]},
- qiyam:{toe:[77,88],heel:[67,88],ankle:[68,85],knee:[69,68],hip:[69,52],neck:[70,29],head:[72,20],sh:[70,32],el:[69,45],wr:[78,41]},
- takbir:{toe:[77,88],heel:[67,88],ankle:[68,85],knee:[69,68],hip:[69,52],neck:[70,29],head:[72,20],sh:[70,32],el:[77,38],wr:[77,25]},
- ruku:{toe:[77,88],heel:[67,88],ankle:[68,85],knee:[69,68],hip:[66,52],neck:[90,50],head:[97,51],sh:[87,52],el:[79,60],wr:[71,66]},
- sujud:{toe:[55,88],heel:[50,80],ankle:[52,82],knee:[68,86],hip:[60,69],neck:[85,76],head:[92,80],sh:[83,75],el:[79,82],wr:[88,87]},
- jalsa:{toe:[52,87],heel:[58,85],ankle:[60,86],knee:[86,85],hip:[64,77],neck:[67,53],head:[69,44],sh:[67,56],el:[70,68],wr:[83,78]},
+ stand:{toe:[77,88],heel:[67,88],ankle:[68,85],knee:[69,68],hip:[69,52],neck:[70,29],head:[72,20],sh:[70,32],el:[70,44],wr:[71,55],ha:[0,0]},
+ qiyam:{toe:[77,88],heel:[67,88],ankle:[68,85],knee:[69,68],hip:[69,52],neck:[70,29],head:[72,20],sh:[70,32],el:[69,45],wr:[78,41],ha:[.3,0]},
+ takbir:{toe:[77,88],heel:[67,88],ankle:[68,85],knee:[69,68],hip:[69,52],neck:[70,29],head:[72,20],sh:[70,32],el:[77,38],wr:[77,25],ha:[.1,0]},
+ ruku:{toe:[77,88],heel:[67,88],ankle:[68,85],knee:[69,68],hip:[66,52],neck:[90,50],head:[97,51],sh:[87,52],el:[79,60],wr:[71,66],ha:[.55,0]},
+ sujud:{toe:[55,88],heel:[50,80],ankle:[52,82],knee:[68,86],hip:[60,69],neck:[87,76],head:[95,81],sh:[83,75],el:[75,79.5],wr:[79.5,87],ha:[1.8,0]},
+ jalsa:{toe:[52,87],heel:[58,85],ankle:[60,86],knee:[86,85],hip:[64,77],neck:[67,53],head:[69,44],sh:[67,56],el:[70,68],wr:[83,78],ha:[.3,0]},
 };
 POSE.itidal=POSE.stand;POSE.tash=POSE.jalsa;POSE.taslim=POSE.jalsa;
 /* bad postures used in the "spot the mistake" challenges */
-POSE.rukuRound={...POSE.ruku,neck:[86,58],head:[90,66],sh:[84,59],el:[78,64],wr:[71,67]};
-POSE.rukuHigh={...POSE.ruku,hip:[68,52],neck:[82,32],head:[87,25],sh:[80,35],el:[78,48],wr:[72,62]};
-const PR={pose:'stand',from:null,t0:0,dur:1,hl:[],title:'',sub:'',view:'fig',opt:{},extra:null};
+POSE.rukuRound={...POSE.ruku,neck:[86,58],head:[90,66],sh:[84,59],el:[78,64],wr:[71,67],ha:[1.1,0]};
+POSE.rukuHigh={...POSE.ruku,hip:[68,52],neck:[82,32],head:[87,25],sh:[80,35],el:[78,48],wr:[72,62],ha:[-.05,0]};
+/* PR.dress: 'casual' = Hamza's everyday blue shirt and trousers; 'qamis' = white qamis and kufi (from the qibla step on) */
+const PR={pose:'stand',from:null,t0:0,dur:1,hl:[],title:'',sub:'',view:'fig',opt:{},extra:null,dress:'qamis'};
 const lerp=(a,b,k)=>a+(b-a)*k;
-function poseNow(){const P2=POSE[PR.pose];if(!PR.from)return P2;const k=Math.min(1,(clock-PR.t0)/PR.dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;const o={};for(const j in P2)o[j]=[lerp(PR.from[j][0],P2[j][0],e),lerp(PR.from[j][1],P2[j][1],e)];return o}
+function poseNow(){const P2=POSE[PR.pose];if(!PR.from||!PR.from.ha)return P2;const k=Math.min(1,(clock-PR.t0)/PR.dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;const o={};for(const j in P2)o[j]=[lerp(PR.from[j][0],P2[j][0],e),lerp(PR.from[j][1],P2[j][1],e)];return o}
 async function toPose(p,ms=700){PR.from=poseNow();PR.pose=p;PR.t0=clock;PR.dur=ms;await sleep(ms+60);PR.from=null}
 const ROBE='#f2ede2',ROBED='#d9d0bf',SKIN='#e6b088',SKIND='#c98c66',OUT='#3d2b25',KUFI='#ffffff';
 function limb(pts,w,col,out){g.lineCap='round';g.lineJoin='round';g.strokeStyle=out||OUT;g.lineWidth=w+1.6;g.beginPath();g.moveTo(...pts[0]);for(const p of pts.slice(1))g.lineTo(...p);g.stroke();g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(...pts[0]);for(const p of pts.slice(1))g.lineTo(...p);g.stroke()}
 function dot(p,r,col){g.fillStyle=OUT;g.beginPath();g.arc(p[0],p[1],r+.8,0,7);g.fill();g.fillStyle=col;g.beginPath();g.arc(p[0],p[1],r,0,7);g.fill()}
 /* draw the praying figure (side view, facing right = towards the qibla) */
-function drawFigure(J,o={}){const off=(p,dx,dy)=>[p[0]+dx,p[1]+dy];
+function drawFigure(J,o={}){const off=(p,dx,dy)=>[p[0]+dx,p[1]+dy],q=(o.dress||PR.dress)!=='casual';
+ const TOP=q?ROBE:'#6493bd',TOPD=q?ROBED:'#46719a',LEG=q?ROBE:'#46536f',LEGD=q?ROBED:'#343f57',FOOT=q?'#9c7a62':'#e6b088';
  /* far (left) side first, a little darker */
- limb([off(J.hip,-1,0),off(J.knee,-2,0),off(J.ankle,-2,0)],8,ROBED);limb([off(J.ankle,-2,0),off(J.toe,-2,0)],3,'#8a6a55');
- limb([off(J.sh,-2,0),off(J.el,-2,0),off(J.wr,-2,0)],5,ROBED);dot(off(J.wr,-2,0),2.3,SKIND);
+ limb([off(J.hip,-1,0),off(J.knee,-2,0),off(J.ankle,-2,0)],8,LEGD);limb([off(J.ankle,-2,0),off(J.toe,-2,0)],3,q?'#8a6a55':SKIND);
+ limb([off(J.sh,-2,0),off(J.el,-2,0),off(J.wr,-2,0)],5,TOPD);dot(off(J.wr,-2,0),2.3,SKIND);
  /* torso + near leg */
- limb([J.hip,J.neck],13,ROBE);limb([J.hip,J.knee,J.ankle],8.5,ROBE);
- limb([J.heel||J.ankle,J.toe],3.2,'#9c7a62');
- /* head */
- const h=J.head,turn=o.turn||0;dot(h,7,SKIN);
- g.fillStyle='#3a2a20';g.beginPath();g.arc(h[0]-1.2,h[1]+.6,6.6,Math.PI*.55,Math.PI*1.25);g.fill();
- g.fillStyle=KUFI;g.beginPath();g.arc(h[0],h[1]-1.4,7,Math.PI*1.05,Math.PI*1.95);g.closePath();g.fill();g.strokeStyle=OUT;g.lineWidth=.6;g.stroke();
- g.fillStyle=OUT;const fx=turn?h[0]+1:h[0]+4;g.fillRect(fx,h[1]+.2,1.3,1.6);if(turn){g.fillRect(h[0]-3,h[1]+.2,1.3,1.6)}
- g.fillStyle=SKIND;g.fillRect(h[0]+(turn?0:6),h[1]+2,1.2,1.2);
+ limb([J.hip,J.knee,J.ankle],8.5,LEG);limb([J.hip,J.neck],13,TOP);
+ if(!q){g.strokeStyle='#46719a';g.lineWidth=.8;g.beginPath();g.moveTo(...J.hip);g.lineTo(...J.neck);g.stroke()}
+ limb([J.heel||J.ankle,J.toe],3.2,FOOT);
+ /* head, turned with the pose (J.ha): facing right = towards the qibla; in sujud it is turned
+    down so the forehead and the nose both rest on the floor */
+ const h=J.head,turn=o.turn||0,ang=J.ha?J.ha[0]:0;g.save();g.translate(h[0],h[1]);g.rotate(turn?0:ang);
+ dot([0,0],7,SKIN);
+ g.fillStyle=q?'#3a2a20':'#8f5539';g.beginPath();g.arc(-1.2,.6,6.6,Math.PI*.55,Math.PI*1.25);g.fill();
+ if(q){g.fillStyle=KUFI;g.beginPath();g.arc(0,-1.4,7,Math.PI*1.05,Math.PI*1.95);g.closePath();g.fill();g.strokeStyle=OUT;g.lineWidth=.6;g.stroke()}
+ else{g.fillStyle='#8f5539';g.beginPath();g.arc(0,-1,7.1,Math.PI*1.02,Math.PI*1.9);g.closePath();g.fill();g.fillStyle='#6e3f2a';g.fillRect(-3,-6.6,3,.8)}
+ g.fillStyle=OUT;
+ if(turn){g.fillRect(1,.2,1.3,1.6);g.fillRect(-3,.2,1.3,1.6);g.fillStyle=SKIND;g.fillRect(-.6,2.6,1.2,1.2)}
+ else{g.fillRect(3.6,-.4,1.3,1.6);g.fillStyle=SKIND;g.fillRect(4.4,4.4,1.8,.7);
+  /* the nose: a clear bump on the profile */
+  g.fillStyle=SKIN;g.strokeStyle=OUT;g.lineWidth=.55;g.beginPath();g.moveTo(6.4,-1);g.lineTo(9.4,2.4);g.lineTo(6.4,3.4);g.closePath();g.fill();g.stroke();
+  g.fillStyle=SKIN;g.fillRect(5.2,-.8,1.6,4)}
+ g.restore();
  /* near (right) arm */
- limb([J.sh,J.el,J.wr],5.4,ROBE);
+ limb([J.sh,J.el,J.wr],5.4,TOP);
  if(o.hand==='open'){g.fillStyle=OUT;g.fillRect(J.wr[0]-1.9,J.wr[1]-4.5,3.8,7);g.fillStyle=SKIN;g.fillRect(J.wr[0]-1.2,J.wr[1]-3.8,2.4,5.6)}
  else if(o.hand==='flat'){g.fillStyle=OUT;g.beginPath();g.ellipse(J.wr[0]+1,J.wr[1],4.2,1.6,0,0,7);g.fill();g.fillStyle=SKIN;g.beginPath();g.ellipse(J.wr[0]+1,J.wr[1],3.4,1,0,0,7);g.fill()}
  else if(o.finger)pointHand(J.wr[0]+.6,J.wr[1]-.4,{a:-.22,r:2.4,skin:SKIN,out:OUT});
