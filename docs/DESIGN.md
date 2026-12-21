@@ -26,6 +26,9 @@ A handheld-style RPG (top-down exploration, characters to talk to, battles, an a
 
 ## Chapters
 
+Only the first pillar is open at the start. Each chapter unlocks only after the whole story of the one before it has been played; there is no preview or chapter select. The START menu has a **Five Pillars** page that shows each pillar as completed, in progress (with the next step) or locked.
+
+
 1. **Tawhid.**
    - The stars on Lookout Hill with Grandpa (Ibrahim, 6:76–79). Karim's "the universe made itself" (52:35). The dream of the idols (21:51–70). The Names of Allah hunt.
    - The **Guarding Tawhid** arc:

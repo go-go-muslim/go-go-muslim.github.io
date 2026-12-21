@@ -5,7 +5,7 @@
 async function momTalk(){const f=G.f;
  if(G.ch===0&&!G.f.introDone)return familyScene();
  if(G.ch===3&&f.hilal&&!f.suhoor)return suhoor();
- if(G.ch===3&&has('ikhlas')&&has('sabr')&&!f.plate&&!has('jar')){{const p=GPT();if(!(G.gm>p.maghrib-60&&G.gm<p.maghrib-5))await setClock(p.maghrib-20)}await say(`Maghrib is close! Take this plate of harira and dates to Mr. Joseph next door.`,`Mom`);
+ if(G.ch===3&&has('ikhlas')&&has('sabr')&&f.forgot&&!f.plate&&!has('jar')){{const p=GPT();if(!(G.gm>p.maghrib-60&&G.gm<p.maghrib-5))await setClock(p.maghrib-20)}await say(`Maghrib is close! Take this plate of harira and dates to Mr. Joseph next door.`,`Mom`);
   await quiz(`Mr. Joseph isn't Muslim. Should we still send him food?`,[`No — it's only for Muslims.`,`Yes! Neighbours have rights, whatever their faith.`],1,`Exactly. Abdullah ibn Amr once had a sheep slaughtered and asked: "Did you give some to our Jewish neighbour?" The Prophet ﷺ said Jibril kept advising him about the neighbour. (Abu Dawud 5152, Bukhari 6014)`,`Ya Hamza! The neighbour's right doesn't depend on his religion. The companions gave gifts to their Jewish and Christian neighbours. Think again.`,`Mom`);
   f.plate=1;await say(`Hamza takes the warm plate. Mr. Joseph lives in the house just to the right.`);return}
  if(G.ch===3&&has('jar')&&!f.iftar)return iftar();

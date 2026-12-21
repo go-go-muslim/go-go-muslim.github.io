@@ -111,11 +111,5 @@ async function trainPrayer(){PR.view='fig';PR.pose='stand';PR.from=null;PR.opt={
  PR.opt={turn:1};PR.sub=`As-salāmu ʿalaykum wa raḥmatu llāh`;await sleep(900);PR.opt={};
  await fadeOut();setCut(null);PR.title='';await fadeIn()}
 
-/* ---------- preview from the title screen ---------- */
-async function salatPreview(){G=freshState();G.preview=1;G.ch=2;G.f.stars=1;G.f.creator=1;G.f.dream=1;loadMap('mosque',6,6,'up');await fadeIn();
- run(async()=>{await say(`PREVIEW — Chapter 2 (normally unlocked after finishing Chapter 1). Uncle Bilal and Imam Yusuf teach Hamza how to pray, step by step.`);
-  await trainPurity();await trainPrayer();
-  await say(`End of the preview. In the full game, these lessons give the cards "Purity" and "The prayer", and the real adhan of your city starts to play.`);
-  location.reload()})}
 /* Arabic captions for the transliterated words (and identity in French) */
 {const D={'Allāhu Akbar':'اللهُ أكبر','Subḥāna Rabbiya l-ʿAẓīm':'سبحان ربيَ العظيم','Samiʿa Llāhu li-man ḥamidah':'سمع اللهُ لمن حمده','Rabbanā wa laka l-ḥamd':'ربنا ولك الحمد','Subḥāna Rabbiya l-Aʿlā':'سبحان ربيَ الأعلى','Rabbi ghfir lī':'ربِّ اغفر لي','At-taḥiyyātu lillāh':'التحيات لله','As-salāmu ʿalaykum wa raḥmatu llāh':'السلام عليكم ورحمة الله'};for(const v of FATIHA.concat(TASH))D[v[1]]=v[0];for(const k in D){I18N.ar[k]=D[k];I18N.fr[k]=k}}

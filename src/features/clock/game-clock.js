@@ -39,7 +39,7 @@ async function setClock(target,story){if(G.gm==null)initClock();const d=((target
  if(story){await fadeOut();await say(story);advanceBy(d);await fadeIn()}else advanceBy(d)}
 function wakeClock(){initClock();if(G.gm>=GPT().fajr)G.cal=(G.cal||0)+1;G.gm=GPT().fajr+4}
 setInterval(()=>{const now=performance.now(),dt=Math.min(1000,now-GC.last)/1000;GC.last=now;
- if(!G||onTitle||G.preview||busy||menuOpen||CUT||GC.hold||(document.hidden))return;const ad=$('#adh');if(ad&&!ad.hidden)return;
+ if(!G||onTitle||busy||menuOpen||CUT||GC.hold||(document.hidden))return;const ad=$('#adh');if(ad&&!ad.hidden)return;
  if(G.gm==null)initClock();if(['dream','haram','masa','arafah','mina'].includes(G.map))return;
  advanceBy(dt*1440/((S.daylen||60)*60),true)},200);
 /* the village (mosque life, Jumu'ah...) now follows the game clock */

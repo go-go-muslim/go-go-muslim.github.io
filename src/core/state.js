@@ -9,4 +9,4 @@ let G=freshState();
 const S=Object.assign({city:'Tangier',lat:35.7595,lon:-5.834,method:'morocco',asr:'standard',pause:10,early:2,sound:true,adhan:true,tint:true,speed:'normal',daylen:60},load(SET_KEY)||{});if(!S.v10){if(S.city==='auto')S.city='Tangier';S.v10=1;if(!S.daylen)S.daylen=60}
 function load(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
-function saveGame(){if(G&&G.preview)return;return store(SAVE_KEY,G)}
+function saveGame(){return store(SAVE_KEY,G)}

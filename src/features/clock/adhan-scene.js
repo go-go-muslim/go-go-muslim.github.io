@@ -78,5 +78,5 @@ async function gameAdhan(k){const seq=ADHAN_SEQ.map((l,i)=>i).filter(i=>!ADHAN_S
 /* trigger: when the game clock reaches a prayer time */
 {const _adv=advanceBy;advanceBy=function(min,natural){const b=G&&G.gm;_adv(min);if(!natural||b==null||!G||G.gm==null)return;const p=GPT();
  for(const k of ['fajr','dhuhr','asr','maghrib','isha']){const tt=p[k];const crossed=G.gm>=b?(b<tt&&G.gm>=tt):(b<tt||G.gm>=tt);if(crossed)GC.pend=k}}}
-function canGameAdhan(){return S.gadhan!==false&&G&&G.ch>=1&&G.ch<5&&!onTitle&&!G.preview&&!busy&&!menuOpen&&!CUT&&!NOCLOCK.includes(G.map)&&!P.bed}
+function canGameAdhan(){return S.gadhan!==false&&G&&G.ch>=1&&G.ch<5&&!onTitle&&!busy&&!menuOpen&&!CUT&&!NOCLOCK.includes(G.map)&&!P.bed}
 setInterval(()=>{if(GC.pend&&canGameAdhan()){const ad=$('#adh');if(ad&&!ad.hidden)return;const k=GC.pend;GC.pend=null;run(()=>gameAdhan(k))}},400);

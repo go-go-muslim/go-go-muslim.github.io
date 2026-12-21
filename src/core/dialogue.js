@@ -15,5 +15,5 @@ async function quiz(q,opts,ok,right,wrong,name){for(;;){const i=await ask(q,opts
 let toastT;async function toast(t,ms=1600){const el=$('#toast');el.textContent=tr(t);el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,ms)}
 function hideDlg(){dlg.hidden=true;cho.hidden=true;dn.hidden=true}
 async function story(lines){const el=$('#story'),st=$('#st');el.hidden=false;for(const l of lines){st.textContent=tr(l);await waitAB();sfx('sel')}el.hidden=true}
-async function chapter(n,ar,title,sub){const el=$('#chap');el.innerHTML=`<small>${n?esc(fmt('CHAPTER {n}',{n})):esc(tr('THE END'))}</small><b>${ar}</b><span>${esc(tr(title))}</span><em>${esc(tr(sub))}</em>`;el.hidden=false;sfx('lvl');await Promise.race([sleep(3500),waitAB()]);keyWait=null;el.hidden=true}
+async function chapter(n,ar,title,sub){const el=$('#chap');el.innerHTML=`<small>${n?esc(fmt('CHAPTER {n}',{n})):esc(tr('THE END'))}</small><b>${ar}</b><span>${esc(tr(title))}</span><em>${esc(tr(sub))}</em>${n>=2&&n<=5?`<small>🔓 ${esc(tr('New pillar unlocked!'))}</small>`:''}`;el.hidden=false;sfx('lvl');await Promise.race([sleep(3500),waitAB()]);keyWait=null;el.hidden=true}
 const fade=$('#fade');async function fadeOut(){fade.style.opacity=1;await sleep(300)}async function fadeIn(){fade.style.opacity=0;await sleep(300)}
