@@ -63,7 +63,7 @@ async function settingsPanel(){
  <label>${T('Text speed')}<select id="s_sp">${[['slow','Slow'],['normal','Normal'],['fast','Fast']].map(([v,t])=>opt(v,tr(t),S.speed)).join('')}</select></label>
  <h3>${T('GAME CLOCK')}</h3><p id="s_gt"></p>
  <div class="row"><button id="s_gm1">${T('− 1 hour')}</button><button id="s_gp1">${T('+ 1 hour')}</button><button id="s_gnx">${T('Next prayer time ⏭')}</button></div>
- <label>${T('Length of a full game day')}<select id="s_dl">${[60,90,120,180].map(n=>opt(String(n),fmt('{n} minutes',{n}),String(S.daylen||60))).join('')}</select></label>
+ <label>${T('Length of a full game day')}<select id="s_dl">${[30,45,60,90,120,180].map(n=>opt(String(n),fmt(`{n} minutes`,{n}),String(S.daylen||60))).join('')}</select></label>
  <label>${T('Adhan in the game: Bilal on the minaret')}<select id="s_ga">${opt('on',tr('On'),S.gadhan===false?'off':'on')}${opt('off',tr('Off'),S.gadhan===false?'off':'on')}</select></label>
  <label>${T('Length of the two takbirs in your adhan recording')}<select id="s_tk">${[8,10,12,14,16,20].map(n=>opt(String(n),fmt('{n} seconds',{n}),String(S.tkSec||14))).join('')}</select></label>
  <label>${T('Day and night light (game clock)')}<select id="s_tn">${opt('on',tr('On'),S.tint?'on':'off')}${opt('off',tr('Off'),S.tint?'on':'off')}</select></label>
