@@ -52,8 +52,7 @@ function imamBust(t,st){const talk=typing&&st.mode==='imam',cx=80;
  /* the raised index finger (tawhid) on every other point */
  if(st.gest){const b=Math.sin(t/260)*.8;g.fillStyle=djd;g.beginPath();g.moveTo(36,100);g.quadraticCurveTo(34,80,40,66+b);g.lineTo(50,66+b);g.quadraticCurveTo(50,84,52,100);g.fill();
   g.fillStyle=dj;g.beginPath();g.moveTo(38,98);g.quadraticCurveTo(37,80,41,68+b);g.lineTo(49,68+b);g.quadraticCurveTo(48,84,50,98);g.fill();
-  g.fillStyle='#d49a72';g.beginPath();g.ellipse(45,63+b,4.6,4.4,0,0,7);g.fill();g.beginPath();g.ellipse(46.2,54+b,1.35,6,0,0,7);g.fill();g.fillStyle='#e8b894';g.fillRect(45.6,50+b,.8,.6);
-  g.strokeStyle='rgba(120,70,40,.5)';g.lineWidth=.5;for(const y of [62,64.2]){g.beginPath();g.moveTo(41.6,y+b);g.lineTo(48,y+b);g.stroke()}
+  pointHand(45,63+b,{a:-Math.PI/2+.05,r:4.6,skin:'#d49a72',out:'#7a4c34',shade:'rgba(120,70,40,.65)'});
   if(st.gest===2){g.fillStyle='rgba(255,226,120,.35)';g.beginPath();g.arc(46.2,48+b,4+Math.sin(t/120),0,7);g.fill()}}}
 function notebookScene(t,st){
  g.fillStyle='#7a2224';g.fillRect(0,0,160,144);

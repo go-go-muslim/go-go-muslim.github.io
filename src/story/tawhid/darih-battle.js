@@ -13,10 +13,10 @@ function bigGrandpa(x,y,t,st){const b=Math.sin(t/420)*.6,glow=st.glow>t;
  g.fillStyle='#7a6646';for(let yy=y-50;yy<y-14;yy+=3){g.beginPath();g.arc(x+1,yy+b,.7,0,7);g.fill()}
  /* forward arm, pointing at the foe */
  g.fillStyle='#bba67e';g.beginPath();g.moveTo(x+6,y-50+b);g.quadraticCurveTo(x+20,y-50,x+30,y-49+b);g.lineTo(x+30,y-43+b);g.quadraticCurveTo(x+18,y-42,x+8,y-40+b);g.fill();
- g.fillStyle='#d49a72';g.beginPath();g.ellipse(x+32,y-46+b,3.4,3,0,0,7);g.fill();g.fillRect(x+33,y-47.4+b,6,1.6);
+ pointHand(x+32,y-46+b,{a:0,r:3.2,skin:'#d49a72',out:'#6e4630',shade:'rgba(110,60,35,.7)'});
  /* raised arm, index finger up: tawhid */
  const ra=glow?-2:0;g.fillStyle='#d8c6a0';g.beginPath();g.moveTo(x-10,y-50+b);g.quadraticCurveTo(x-16,y-66,x-12,y-82+ra);g.lineTo(x-5,y-81+ra);g.quadraticCurveTo(x-8,y-66,x-3,y-50+b);g.fill();
- g.fillStyle='#d49a72';g.beginPath();g.ellipse(x-8.6,y-84+ra,3.6,3.4,0,0,7);g.fill();g.beginPath();g.ellipse(x-8.2,y-91+ra,1.3,4.6,0,0,7);g.fill();
+ pointHand(x-8.6,y-84+ra,{a:-Math.PI/2,r:3.4,skin:'#d49a72',out:'#6e4630',shade:'rgba(110,60,35,.7)'});
  if(glow||st.aura>t){const k=glow?(st.glow-t)/700:.3;const gl=g.createRadialGradient(x-8,y-95,0,x-8,y-95,14);gl.addColorStop(0,`rgba(255,240,170,${.95*Math.min(1,k+.3)})`);gl.addColorStop(1,'rgba(255,220,120,0)');g.fillStyle=gl;g.beginPath();g.arc(x-8,y-95,14,0,7);g.fill()}
  /* head in the pointed hood, turned towards the foe */
  const hx=x+1,hy=y-63+b;

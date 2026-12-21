@@ -41,8 +41,8 @@ function drawFigure(J,o={}){const off=(p,dx,dy)=>[p[0]+dx,p[1]+dy];
  limb([J.sh,J.el,J.wr],5.4,ROBE);
  if(o.hand==='open'){g.fillStyle=OUT;g.fillRect(J.wr[0]-1.9,J.wr[1]-4.5,3.8,7);g.fillStyle=SKIN;g.fillRect(J.wr[0]-1.2,J.wr[1]-3.8,2.4,5.6)}
  else if(o.hand==='flat'){g.fillStyle=OUT;g.beginPath();g.ellipse(J.wr[0]+1,J.wr[1],4.2,1.6,0,0,7);g.fill();g.fillStyle=SKIN;g.beginPath();g.ellipse(J.wr[0]+1,J.wr[1],3.4,1,0,0,7);g.fill()}
+ else if(o.finger)pointHand(J.wr[0]+.6,J.wr[1]-.4,{a:-.22,r:2.4,skin:SKIN,out:OUT});
  else dot(J.wr,2.5,SKIN);
- if(o.finger){g.strokeStyle=OUT;g.lineWidth=2;g.beginPath();g.moveTo(J.wr[0]+1,J.wr[1]-.5);g.lineTo(J.wr[0]+6.5,J.wr[1]-2.6);g.stroke();g.strokeStyle=SKIN;g.lineWidth=1;g.beginPath();g.moveTo(J.wr[0]+1,J.wr[1]-.5);g.lineTo(J.wr[0]+6,J.wr[1]-2.4);g.stroke()}
 }
 function prBackdrop(){const gr=g.createLinearGradient(0,0,0,90);gr.addColorStop(0,'#f6ead4');gr.addColorStop(1,'#e8d3b2');g.fillStyle=gr;g.fillRect(0,0,160,144);
  g.fillStyle='#d9bf96';g.fillRect(0,62,160,30);g.fillStyle='#caa97c';g.fillRect(0,62,160,1.5);
@@ -83,7 +83,7 @@ function kneeHand(x,y,v){/* v: 0 index finger pointing (correct) · 1 all finger
  g.fillStyle=ROBE;g.strokeStyle=OUT;g.lineWidth=.8;g.beginPath();g.ellipse(x,y+8,14,6,0,0,7);g.fill();g.stroke();
  g.fillStyle=OUT;g.beginPath();g.ellipse(x,y+3,7,5,0,0,7);g.fill();g.fillStyle=SKIN;g.beginPath();g.ellipse(x,y+3,6.2,4.2,0,0,7);g.fill();
  const fing=(ax,ay,bx,by,w=1.9)=>{g.strokeStyle=OUT;g.lineCap='round';g.lineWidth=w+1.2;g.beginPath();g.moveTo(ax,ay);g.lineTo(bx,by);g.stroke();g.strokeStyle=SKIN;g.lineWidth=w;g.beginPath();g.moveTo(ax,ay);g.lineTo(bx,by);g.stroke()};
- if(v===0){fing(x+4,y,x+13,y-5);for(const dx of [-3,-.5,2])fing(x+dx,y+5,x+dx+1.2,y+6.2,1.8);fing(x-5,y+1,x-2,y+3,1.8)}
+ if(v===0){g.fillStyle=SKIN;g.beginPath();g.ellipse(x,y+3,6.2,4.2,0,0,7);g.fill();pointHand(x-.5,y+2.2,{a:-.25,r:4.4,skin:SKIN,out:OUT})}
  if(v===1){fing(x+4,y,x+12,y-4);fing(x+2,y-1,x+8,y-8);fing(x-1,y-1,x+2,y-9);fing(x-4,y,x-5,y-8);fing(x-5,y+2,x-12,y-1)}
  if(v===2){for(const dx of [-3,-.5,2,4.5])fing(x+dx,y+5,x+dx+1.2,y+6.2,1.8);fing(x-5,y+1,x-5,y-8)}}
 function picks(fn,n=3){PR.view='pics';PR.extra=()=>{for(let i=0;i<n;i++){const x=28+i*52;g.fillStyle='rgba(255,255,255,.75)';g.fillRect(x-22,20,44,64);g.strokeStyle='#c9a24a';g.lineWidth=1;g.strokeRect(x-22,20,44,64);

@@ -136,8 +136,8 @@ function wBilal(t){const k=bilK();if(k<=.01)return;const x=180-58*k,y=24,wag=W.b
  g.fillStyle='#d9a57e';g.fillRect(x-2,y+5,4,1.6);g.fillStyle='#7a3b35';g.fillRect(x-1.4,y+5.6,2.8,.8);
  g.fillStyle=WC.out;g.fillRect(x-3.6,y-.4,1.6,1.8);g.fillRect(x+2,y-.4,1.6,1.8);g.fillStyle='#777';g.fillRect(x-4,y-2.2,2.4,.8);g.fillRect(x+1.6,y-2.2,2.4,.8);
  /* raised hand, index finger wagging "no" */
- const hx=x-13+wag,hy=34;wLimb([[x-9,40],[x-14,47],[hx,hy]],5,'#3f8a5e');wDot(hx,hy,2.4,'#d9a57e');
- g.strokeStyle=WC.out;g.lineWidth=1.8;g.beginPath();g.moveTo(hx,hy-1);g.lineTo(hx+wag*.3,hy-6);g.stroke();g.strokeStyle='#d9a57e';g.lineWidth=.9;g.beginPath();g.moveTo(hx,hy-1);g.lineTo(hx+wag*.3,hy-5.6);g.stroke()}
+ const hx=x-13+wag*.3,hy=35;wLimb([[x-9,40],[x-14,47],[hx,hy+1.5]],5,'#3f8a5e');
+ pointHand(hx,hy,{a:-Math.PI/2+wag*.08,r:2.7,skin:'#d9a57e',out:WC.out})}
 function wBubble(){const b=W.bub;if(!b)return;const txt=b.raw?b.text:tr(b.text);g.font='bold 6px sans-serif';const w=g.measureText(txt).width+8,x=Math.max(2,Math.min(158-w,b.x-w/2)),y=b.y;
  g.fillStyle='#fff';g.strokeStyle=WC.out;g.lineWidth=.8;g.beginPath();g.roundRect?g.roundRect(x,y,w,10,3):g.rect(x,y,w,10);g.fill();g.stroke();
  g.beginPath();g.moveTo(b.tx-2,y+10);g.lineTo(b.tx+2,y+10);g.lineTo(b.tx,y+14);g.closePath();g.fill();g.stroke();g.fillStyle='#fff';g.fillRect(b.tx-1.6,y+9,3.2,1.4);
