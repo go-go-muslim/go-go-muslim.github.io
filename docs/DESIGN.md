@@ -28,6 +28,8 @@ A handheld-style RPG (top-down exploration, characters to talk to, battles, an a
 
 Only the first pillar is open at the start. Each chapter unlocks only after the whole story of the one before it has been played; there is no preview or chapter select. The START menu has a **Five Pillars** page that shows each pillar as completed, in progress (with the next step) or locked.
 
+**Chapter 2 code.** In Chapter 1 the player earns a 12-digit code in three parts: after the stars with Grandpa, after the dream of the idols, and after Grandpa's battle at the darih. Hamza writes each part in his notebook, and the code is shown in the Journal and on the Five Pillars page. On the title screen, **Enter a code** opens Chapter 2 directly with Chapter 1 counted as completed. This is useful on another device, or after the browser's data was cleared. Each new game gets one of 10 codes at random. The last digit of each group of four is a check digit, so typos are caught. The codes live, scrambled, in `src/features/chapter-codes.js`; the list itself is kept by the author, not in this repository.
+
 
 1. **Tawhid.**
    - The stars on Lookout Hill with Grandpa (Ibrahim, 6:76–79). Karim's "the universe made itself" (52:35). The dream of the idols (21:51–70). The Names of Allah hunt.

@@ -26,4 +26,4 @@ async function hmadTalk(){const H=`Si Hmad`;
  await say(`Allah is ar-Razzaq, the Provider. Open an honest stall, Si Hmad — and give what you can of this money to the poor of the village.`,`Grandpa`);
  await say(`(The visitors who had gathered raise their hands — to Allah, directly. Lalla Zohra smiles through her tears.)`);
  await say(`You spoke with knowledge and good manners, Hamza. I only stood behind you. I am proud of you.`,`Grandpa`);
- await giveCard('nasiha');imanAdd(2,`standing up for the truth`)}
+ await giveCard('nasiha');await codeReveal(2);imanAdd(2,`standing up for the truth`)}

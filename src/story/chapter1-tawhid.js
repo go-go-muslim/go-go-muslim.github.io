@@ -18,7 +18,7 @@ async function scopeTalk(){const f=G.f;
   await quiz(`So, Hamza, what have you understood?`,[`The stars, moon and sun are created — Someone made them and runs them.`,`The sun is the strongest, so it must be the Lord.`,`Nobody made them; they just exist.`],0,`Exactly. Everything that changes, rises and sets needs a Creator who never changes.`,[``,`The sun sets every evening, doesn't it?`,`Hmm... can something that changes all the time come from nowhere? Think of the stars again.`],`Grandpa`);
   await giveName('khaliq');await giveCard('tafakkur');
   await say(`There's a boy at your school, Karim, who has been asking big questions. Maybe you can help him. And keep your eyes open: Allah's Names can be discovered all around the village. Look for little sparkles!`,`Grandpa`);
-  f.stars=1;return}
+  f.stars=1;await codeReveal(0);return}
  if(G.ch===3&&!f.hilal){await intoScope('hilal');await say(`Hamza searches the western sky after sunset...`);emote('grandpa','!',1200);await say(`There! A thin silver crescent, low above the hills!`);
   await quiz(`Why do we look for the crescent?`,[`Islamic months follow the moon. Ramadan begins with the new crescent.`,`Just for fun.`],0,`The Prophet ﷺ said: "Fast when you see it, and break the fast when you see it." (Bukhari 1909)`,`It's beautiful — but there's a real reason. Islamic months follow the moon!`,`Grandpa`);
   await outOfScope();emote('grandpa','heart',2000);await say(`Ramadan Mubarak, my boy! This is your first Ramadan as an adult. Tonight, wake up for suhoor with your mother!`,`Grandpa`);f.hilal=1;return}
@@ -101,7 +101,7 @@ async function dreamClimax(){const f=G.f;await sleep(400);await fadeOut();f.drea
  await giveName('ahad');
  await say(`(The Qur'an tells how Prophet Ibrahim faced his people this way — Surah al-Anbiya, 21:51–70.)`);
  await story([`The dream fades...`,`Morning light. Hamza wakes up with a calm, strong feeling in his heart.`]);
- f.dream=1;await fadeOut();loadMap('bedroom',2,3,'down');P.bed=1;hideDlg();G.day=(G.day||1)+1;wakeClock();await fadeIn();emote('me','!',900);await sleep(600);await say(`Good morning, habibi! You were smiling in your sleep.`,`Mom (from the kitchen)`);getUp(4,4,'down')}
+ f.dream=1;await fadeOut();loadMap('bedroom',2,3,'down');P.bed=1;hideDlg();G.day=(G.day||1)+1;wakeClock();await fadeIn();emote('me','!',900);await sleep(600);await say(`Good morning, habibi! You were smiling in your sleep.`,`Mom (from the kitchen)`);getUp(4,4,'down');await codeReveal(1)}
 async function imamTalk(){const f=G.f;
  if(G.map==='quarter'&&G.ch===3)return eidPrayer();
  if(G.ch===1){if(!ch1Ready()){const left=CH1N.filter(n=>!knows(n)).length;await say(`Assalamu alaykum, Hamza! Your grandfather told me about you. Come back when you've watched the stars, understood your dream, and discovered the Names of Allah around the village.`,`Imam Yusuf`);if(f.stars)await say(fmt('({n}/7 Names found.)',{n:7-left}),`Imam Yusuf`);return}

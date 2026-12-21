@@ -41,5 +41,5 @@ async function roosterTalk(){if(!G.f.t4on||G.f.roosterBack)return;sfx('ok');G.f.
  await say(`(Grandpa lifts the heavy jar and turns to the crowd.) This money was given in ignorance — let it reach the poor of Nour Village, as Allah commands. (9:60)`,`Grandpa`);
  emote('zohra','heart',1600);await say(`(The visitors raise their hands — to Allah, directly. Lalla Zohra smiles through her tears.)`);
  await say(`Did you see, Hamza? No anger, no insults — only the Book of Allah, said with gentleness. One day soon, you will be the one who speaks.`,`Grandpa`);
- await giveCard('nasiha');imanAdd(2,`standing up for the truth`);
+ await giveCard('nasiha');imanAdd(2,`standing up for the truth`);await codeReveal(2);
  if(G.ch===1)await say(`Now go to Imam Yusuf at the mosque. He has a question for you.`,`Grandpa`);refreshNpcs(true)}
