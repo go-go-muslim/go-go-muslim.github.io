@@ -141,3 +141,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .keys kbd{font:13px "Press Start 2P",monospace;background:#0006;border:1px solid #fff4;border-radius:4px;padding:2px 5px}
 #foot{padding-bottom:18px}
 @media (pointer:coarse){#keys{display:none}}
+
+/* the control highlighted with the D-pad in Settings */
+#pan .navsel{outline:.9cqw solid #e8b923;outline-offset:.3cqw;box-shadow:0 0 0 1.6cqw rgba(232,185,35,.25)}
+#pan .navhint{font-size:.85em;opacity:.75;margin:.4cqw 0 1cqw}

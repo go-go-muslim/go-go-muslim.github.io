@@ -11,6 +11,21 @@ async function openMenu(){menuOpen=true;busy++;sfx('sel');const items=['Map','Fi
    if(it==='Map'){const r=await mapPanel();if(r){menuEl.hidden=true;pan.hidden=true;await go(...r);break}}else if(it==='Five Pillars')await pillarsPanel();else if(it==='Iman Album')await albumPanel();else if(it==='Names of Allah')await namesPanel();else if(it==='Journal')await journalPanel();else if(it==='Prayer times')await prayerPanel();else if(it==='Settings')await settingsPanel();else if(it==='Save'){menuEl.hidden=true;await toast(saveGame()?'Game saved':'Could not save in this browser')}}}}
  finally{menuEl.hidden=true;pan.hidden=true;menuOpen=false;busy--;keyWait=null}}
 function closeBtn(){return `<button class="x" id="px">${esc(tr('Close (B)'))}</button>`}
+/* D-pad control for a panel of form controls (Settings): ▲▼ move the highlight, ◀▶ change a list's
+   value or a number (or move along a row of buttons), A presses a button / opens a file chooser /
+   takes a list's next value, B closes. Clicking and tapping keep working as before. */
+async function panNav(){
+ const items=()=>[...pan.querySelectorAll('select,input,button')].filter(e=>e.offsetParent!==null&&!e.disabled);
+ let i=items()[0]&&items()[0].id==='px'?1:0;   /* start on the first setting, not on Close */
+ const mark=()=>{const L=items();pan.querySelectorAll('.navsel').forEach(e=>e.classList.remove('navsel'));if(!L.length)return;i=Math.max(0,Math.min(L.length-1,i));const el=L[i];el.classList.add('navsel');
+  const r=el.getBoundingClientRect(),pr=pan.getBoundingClientRect();if(r.top<pr.top+8)pan.scrollTop-=pr.top+8-r.top;else if(r.bottom>pr.bottom-8)pan.scrollTop+=r.bottom-(pr.bottom-8)};
+ const change=(el,d)=>{if(el.tagName==='SELECT'){const n=el.options.length;el.selectedIndex=(el.selectedIndex+d+n)%n;el.dispatchEvent(new Event('change'))}
+  else if(el.type==='number'){const st=parseFloat(el.step)||1;el.value=String(+((parseFloat(el.value)||0)+d*Math.max(st,.1)).toFixed(4));el.dispatchEvent(new Event('change'))}};
+ try{for(;;){mark();const k=await waitKey();if(k==='b')return;const L=items(),el=L[i];if(!el)continue;
+  if(k==='up'){i--;sfx('blip')}else if(k==='down'){i++;sfx('blip')}
+  else if(k==='left'||k==='right'){const d=k==='left'?-1:1;if(el.tagName==='BUTTON'){i+=d;sfx('blip')}else{change(el,LANG==='ar'&&el.tagName!=='SELECT'?-d:d);sfx('blip')}}
+  else if(k==='a'||k==='start'){if(el.tagName==='SELECT'){change(el,1);sfx('sel')}else if(el.tagName==='BUTTON'||el.type==='file'){sfx('sel');el.click()}}}}
+ finally{pan.querySelectorAll('.navsel').forEach(e=>e.classList.remove('navsel'))}}
 async function simplePanel(html){pan.innerHTML=closeBtn()+html;pan.hidden=false;pan.scrollTop=0;let closed=false;$('#px').onclick=()=>{closed=true;if(keyWait){const w=keyWait;keyWait=null;w('b')}};
  for(;;){const k=await waitKey();if(k==='b'||k==='a'||k==='start'||closed)break;if(k==='down')pan.scrollTop+=40;if(k==='up')pan.scrollTop-=40}pan.hidden=true}
 async function albumPanel(){let sel=0;const N=CARD_ORDER.length;
@@ -33,7 +48,7 @@ async function prayerPanel(){const ci=cityInfo(),now=new Date(),pt=prayerTimes(n
  await simplePanel(`<h2>${esc(tr('PRAYER TIMES'))}</h2><p>${esc(ci.n)}${ci.auto?' '+esc(tr('(from your time zone)')):''} · ${now.toLocaleDateString(LANG==='ar'?'ar-MA':LANG)}<br>${esc(tr((METHODS[S.method]||METHODS.morocco).n))}, ${esc(tr(S.asr==='hanafi'?'Asr: Hanafi':'Asr: standard'))}</p><div class="tm">${Object.keys(PN).map(k=>`<span class="${k===nx?'nx':''}">${esc(pName(k))}${LANG==='ar'?'':` <span class="ar">${PN[k][1]}</span>`}</span><span class="${k===nx?'nx':''}">${hm(pt[k])}</span>`).join('')}</div><p>${esc(tr(has('salat')?(S.adhan?'The adhan will play and the game will pause at each prayer time while it is open.':'Adhan pauses are off in Settings.'):'The adhan pause unlocks in Chapter 2 (Salat).'))}</p><p>${esc(tr("Times are calculated, so they can differ by a few minutes from your local mosque — always follow your mosque's timetable."))}</p>${G&&G.gm!=null?`<h3>${esc(tr('IN THE GAME'))}</h3><p>${esc(fmt(tr('Game time {t} · day {d}'),{t:HM(G.gm),d:G.day||1}))}</p><div class="tm">${['fajr','sunrise','dhuhr','asr','maghrib','isha'].map(k=>`<span>${esc(pName(k))}</span><span>${HM(GPT()[k])}</span>`).join('')}</div><p>${esc(tr('The game clock can be changed in Settings.'))}</p>`:''}`)}
 async function settingsPanel(){
  const opt=(v,t,cur)=>`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(t)}</option>`,T=s=>esc(tr(s));
- pan.innerHTML=closeBtn()+`<h2>${T('SETTINGS')}</h2>
+ pan.innerHTML=closeBtn()+`<h2>${T('SETTINGS')}</h2><p class="navhint">${T('▲▼ choose · ◀▶ change · A: OK · B: close')}</p>
  <label>Language · Langue · اللغة<select id="s_lang">${['en','fr','ar'].map(l=>opt(l,LNAME[l],LANG)).join('')}</select></label>
  <label>${T('City for prayer times')}<select id="s_city">${opt('auto',tr('Automatic (from your time zone)'),S.city)}${CITIES.map(c=>opt(c[0],c[0],S.city)).join('')}${opt('custom',tr('Custom latitude / longitude'),S.city)}</select></label>
  <div id="s_cus" ${S.city==='custom'?'':'hidden'}><label>${T('Latitude')}<input id="s_lat" type="number" step="0.0001" value="${+S.lat}"></label><label>${T('Longitude')}<input id="s_lon" type="number" step="0.0001" value="${+S.lon}"></label></div>
@@ -67,6 +82,6 @@ async function settingsPanel(){
  let prev=false;$('#s_t').onclick=async()=>{if(prev)return;prev=true;audioInit();pan.hidden=true;const src=await adhanPhrases('dhuhr',false);try{src&&src.stop()}catch(e){}$('#adh').hidden=true;pan.hidden=false;prev=false};
  let wantNew=false;$('#s_new').onclick=()=>{wantNew=true;if(keyWait){const w=keyWait;keyWait=null;w('b')}};
  $('#px').onclick=()=>{if(keyWait){const w=keyWait;keyWait=null;w('b')}};
- for(;;){const k=await waitKey();if(k==='b')break}apply();pan.hidden=true;
+ await panNav();apply();pan.hidden=true;
  if(relang){await settingsPanel();return}
  if(wantNew){menuEl.hidden=true;const i=await ask('Start a new game? Your current progress will be erased.',['No, keep playing','Yes, start over']);hideDlg();if(i===1){try{localStorage.removeItem(SAVE_KEY)}catch(e){}onTitle=true;location.reload()}}}
