@@ -136,6 +136,11 @@ function wBilal(t){const k=bilK();if(k<=.01)return;const x=180-58*k,y=24,wag=W.b
  g.fillStyle='#d9a57e';g.fillRect(x-2,y+5,4,1.6);g.fillStyle='#7a3b35';g.fillRect(x-1.4,y+5.6,2.8,.8);
  g.fillStyle=WC.out;g.fillRect(x-3.6,y-.4,1.6,1.8);g.fillRect(x+2,y-.4,1.6,1.8);g.fillStyle='#777';g.fillRect(x-4,y-2.2,2.4,.8);g.fillRect(x+1.6,y-2.2,2.4,.8);
  /* raised hand, index finger wagging "no" */
+ if(W.bilHold){/* holding out a folded white qamis with a white cap on top */
+  wLimb([[x-9,40],[x-13,50],[x-18,54]],5,'#3f8a5e');wLimb([[x+9,40],[x+6,52],[x-6,55]],5,'#3f8a5e');
+  g.fillStyle=WC.out;g.fillRect(x-27,49.4,20,7.2);g.fillStyle='#fbfbf6';g.fillRect(x-26.4,50,18.8,6);g.fillStyle='#dedbd0';g.fillRect(x-26.4,52.6,18.8,.7);g.fillRect(x-17.4,50,.7,6);
+  g.fillStyle=WC.out;g.beginPath();g.ellipse(x-17,49.6,5.6,3.6,0,Math.PI,0);g.fill();g.fillStyle='#ffffff';g.beginPath();g.ellipse(x-17,49.6,5,3,0,Math.PI,0);g.fill();
+  wDot(x-19,55,2.2,'#d9a57e');wDot(x-7,56,2.2,'#d9a57e');return}
  const hx=x-13+wag*.3,hy=35;wLimb([[x-9,40],[x-14,47],[hx,hy+1.5]],5,'#3f8a5e');
  pointHand(hx,hy,{a:-Math.PI/2+wag*.08,r:2.7,skin:'#d9a57e',out:WC.out})}
 function wBubble(){const b=W.bub;if(!b)return;const txt=b.raw?b.text:tr(b.text);g.font='bold 6px sans-serif';const w=g.measureText(txt).width+8,x=Math.max(2,Math.min(158-w,b.x-w/2)),y=b.y;

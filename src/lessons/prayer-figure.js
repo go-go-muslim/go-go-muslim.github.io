@@ -62,7 +62,7 @@ function prBackdrop(){const gr=g.createLinearGradient(0,0,0,90);gr.addColorStop(
  g.fillStyle='#2f6e5a';g.beginPath();g.moveTo(131,92);g.lineTo(131,46);g.quadraticCurveTo(141,30,151,46);g.lineTo(151,92);g.fill();
  g.fillStyle='#e8c25a';g.font='bold 5px sans-serif';g.textAlign='center';g.fillText('القبلة',141,56);g.textAlign='left';
  /* prayer rug */
- g.fillStyle='#7a2f2f';g.fillRect(30,89,90,5);g.fillStyle='#a8433a';g.fillRect(32,89.6,86,3.6);g.fillStyle='#e0b050';for(let x=34;x<116;x+=6)g.fillRect(x,90.8,2,1);
+ g.fillStyle='#1f5a3b';g.fillRect(30,89,90,5);g.fillStyle='#2f7a4f';g.fillRect(32,89.6,86,3.6);g.fillStyle='#e0b050';for(let x=34;x<116;x+=6)g.fillRect(x,90.8,2,1);
  g.fillStyle='#8a6a4a';g.fillRect(0,92,160,52)}
 function prHighlights(){if(!PR.hl.length)return;const pulse=1+Math.sin(clock/180)*.12;
  g.save();g.fillStyle='rgba(15,12,30,.28)';g.beginPath();g.rect(0,0,160,144);for(const h of PR.hl){g.moveTo(h.x+h.r*pulse,h.y);g.arc(h.x,h.y,h.r*pulse,0,Math.PI*2)}g.fill('evenodd');
