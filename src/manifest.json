@@ -39,6 +39,7 @@
   "lessons/prayer-figure.js",
   "lessons/wudu-scene.js",
   "lessons/qibla-scene.js",
+  "lessons/rows-scene.js",
   "lessons/prayer-training.js",
   "lessons/school-math.js",
   "lessons/school-reading.js",
@@ -86,12 +87,15 @@
   "story/tawhid/darih-battle.js",
   "features/clock/game-clock.js",
   "world/sea-capes.js",
+  "world/souk-hospital.js",
   "features/clock/telescopes.js",
   "features/clock/shadow-stick.js",
   "features/clock/story-sync.js",
   "features/clock/telescope-sprites.js",
   "features/clock/adhan-scene.js",
   "features/metal-signs.js",
+  "features/daily-life.js",
+  "story/chapter2-missions.js",
   "world/map-fixes.js"
  ],
  "test": [

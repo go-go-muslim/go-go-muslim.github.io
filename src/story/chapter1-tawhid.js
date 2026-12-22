@@ -122,7 +122,7 @@ async function imamTalk(){const f=G.f;
    await quiz(`Dhuhr, Asr and Isha each have...`,[`2 rak'ahs`,`4 rak'ahs`,`5 rak'ahs`],1,null,`They each have 4 rak'ahs.`,`Imam Yusuf`);
    await say(`Now let's learn the prayer itself, movement by movement.`,`Imam Yusuf`);await trainPrayer();
    await say(`Excellent! Prayer is the first deed we will be asked about on the Day of Judgment.`,`Imam Yusuf`);await giveCard('salat');
-   await say(`From now on, the adhan will sound at real prayer times. When it does — leave the game and go pray. It will wait for you!`,`Imam Yusuf`);return}
+   await say(`From now on, the adhan will sound at real prayer times. When it does — leave the game and go pray. It will wait for you!`,`Imam Yusuf`);await salatDone();return}
   if(!has('khushu')){await say(`Have you seen Anas? He's at the back, praying... very quickly.`,`Imam Yusuf`);return}
   if(f.drissDied&&!f.janazaPrayed)return janazaPrayer();
   if(f.janazaPrayed&&!has('janaza')){await say(`Go and visit Lalla Fatima in their house. Comforting the family matters too.`,`Imam Yusuf`);return}}

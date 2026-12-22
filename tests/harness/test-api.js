@@ -5,3 +5,5 @@ window.__T.sleepNight=sleepNight;window.__T.jumuaKhutba=jumuaKhutba;window.__T.c
 Object.assign(window.__T,{brahimTalk,mehdiTalk,grandpaInvite,grandpaShrineTalk,roosterTalk,hmadTalk,sahirTalk,TILE_TALK,readerTalk:NPCDEFS.find(n=>n.id==='reader').talk,imanAdd});
 Object.assign(window.__T,{imamShahada,darsTalk,DARS,darihBattle,lessonRun,SHURUT,ch1Ready,CH1N,knows:(n)=>knows(n)});
 Object.assign(window.__T,{scopeText,gnomonText,GPT,advanceBy,setClock,nightNeed,waitForNight,initClock,useScope});
+Object.assign(window.__T,{drissCollapse,drissHelp,janazaDay,istisqaMorning,tvNews,kusufEvent,bikeToSchool,goToBed,teacherCalls,visitSick,sellerTalk,congregation,salatDone,SELLERS,PATIENTS,
+ npcDef:id=>NPCDEFS.find(n=>n.id===id),sweep2:()=>{WDAYS.forEach(tr);Object.values(HLABEL).forEach(tr)}});

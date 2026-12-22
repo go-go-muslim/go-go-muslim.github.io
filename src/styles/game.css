@@ -88,7 +88,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 #adh .c{font:9cqw/1 "Press Start 2P";color:#fff;margin:2cqw 0}
 #adh button{background:var(--case);color:var(--dark);border:0;border-radius:2cqw;padding:2cqw 4cqw;font:5.4cqw VT323}
 #fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .28s;z-index:10}
-#toast{position:absolute;left:50%;top:3%;transform:translateX(-50%);background:var(--dark);color:var(--case);font:4.8cqw/1 VT323;padding:1.2cqw 3cqw;border-radius:2cqw;z-index:6;white-space:nowrap}
+#toast{position:absolute;left:50%;top:3%;transform:translateX(-50%);background:var(--dark);color:var(--case);font:4.8cqw/1.05 VT323;padding:1.2cqw 3cqw;border-radius:2cqw;z-index:6;width:max-content;max-width:90%;text-align:center}
 #hud{position:absolute;left:3%;top:3%;background:#2b2135d0;color:#fff;font:4.6cqw/1 VT323;padding:1cqw 2.4cqw;border-radius:1.6cqw;z-index:4}
 
 /* ---------- PAGE LAYOUT ----------

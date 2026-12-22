@@ -29,7 +29,7 @@ const GC={last:performance.now(),hold:0};
 function initClock(){if(G.gm==null)G.gm=GPT().rise+25;gDate()}
 function newDayAwake(){const ilm=G.f.ilmDay===G.day,qur=G.f.quranDay===G.day;
  if(G.day>1||ilm||qur){if(!ilm&&!qur)imanAdd(-3,`no knowledge and no Qur'an today`);else if(qur&&(ilm||!kid()))imanAdd(1,`a day of knowledge and Qur'an`)}
- G.day=(G.day||1)+1;toast(RAW(fmt(tr('Fajr — a new day begins (day {d})'),{d:G.day})),2400);try{saveGame()}catch(e){}}
+ G.day=(G.day||1)+1;toast(RAW(fmt('Fajr — a new day begins (day {d})',{d:G.day})),2400);try{saveGame()}catch(e){}}
 function advanceBy(min){if(!G||G.gm==null)return;let left=min;
  while(left>0){const p=GPT(),f=p.fajr,step=Math.min(left,G.gm<f?f-G.gm:1440-G.gm);if(step<=0){left=Math.max(0,left-.001);break}
   const before=G.gm;G.gm+=step;left-=step;

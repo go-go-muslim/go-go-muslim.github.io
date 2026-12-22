@@ -30,6 +30,8 @@ Only the first pillar is open at the start. Each chapter unlocks only after the 
 
 **Chapter 2 code.** In Chapter 1 the player earns a 12-digit code in three parts: after the stars with Grandpa, after the dream of the idols, and after Grandpa's battle at the darih. Hamza writes each part in his notebook, and the code is shown in the Journal and on the Five Pillars page. On the title screen, **Enter a code** opens Chapter 2 directly with Chapter 1 counted as completed. This is useful on another device, or after the browser's data was cleared. Each new game gets one of 10 codes at random. The last digit of each group of four is a check digit, so typos are caught. The codes live, scrambled, in `src/features/chapter-codes.js`; the list itself is kept by the author, not in this repository.
 
+**Chapter 3 code.** Chapter 2 gives a second 12-digit code the same way: part 1 after learning wudu and the prayer, part 2 after the funeral prayer of Ammi Driss, part 3 after the eclipse prayer. **Enter a code** accepts either code, and a Chapter 3 code opens Ramadan with Chapters 1 and 2 counted as completed.
+
 
 1. **Tawhid.**
    - The stars on Lookout Hill with Grandpa (Ibrahim, 6:76–79). Karim's "the universe made itself" (52:35). The dream of the idols (21:51–70). The Names of Allah hunt.
@@ -39,7 +41,12 @@ Only the first pillar is open at the start. Each chapter unlocks only after the 
      - the darih of Sidi Lahcen with Grandpa: du'a to Allah directly (2:186), no sacrifice to other than Allah (6:162);
      - Grandpa's battle against Si Hmad, keeper of the money jar.
    - Finale with Imam Yusuf: the *meaning* of La ilaha illa Allah (Hamza was born Muslim), then its seven conditions.
-2. **Salat.** Uncle Bilal teaches the conditions: wudu, purity, times, qibla, intention. Imam Yusuf teaches the prayer step by step, with an illustrated figure. Khushu' (Anas's "pecking" prayer). The janaza of Ammi Driss. From now on, the Imam gives a daily lesson on tawhid between the prayers.
+2. **Salat**, in four missions (Ramadan waits until all four are done):
+   1. Uncle Bilal teaches the conditions (animated wudu, the qibla scene, the qamis and qalansuwa); Imam Yusuf teaches the prayer step by step; khushu' with Anas. *Code part 1.*
+   2. The next day, Ammi Driss collapses by his bench. Hamza runs to fetch Lalla Fatima, Mr. Joseph calls the doctor, and Ammi Driss is carried to the hospital, where he dies. The next day after Dhuhr, Hamza goes with Dad and Grandpa to a full mosque; the Imam first checks his prayer, then teaches the janaza; the prayer is seen from behind the rows, shoulder to shoulder (Bukhari 719). Cemetery (Bukhari 1325), then comforting Lalla Fatima. *Code part 2.*
+   3. Ilyas's fields are dying of thirst. The Imam announces salat al-istisqa at the musalla: two rak'ahs, istighfar (71:10–12), the cloak turned (Bukhari 1012), hands raised with their backs to the sky (Muslim 896), then clouds and rain. Ilyas teaches "we were given rain by the grace of Allah" (Bukhari 846).
+   4. The TV news at home announces a solar eclipse for the next morning. At 9:00 the sky darkens, Bilal calls "as-salatu jami'ah"; a villager's "the sun is mourning Driss" is corrected (Bukhari 1043); the Imam teaches two rak'ahs with two ruku' each (Bukhari 1046) and dhikr, du'a, prayer and charity (Bukhari 1044). *Code part 3*, then Ramadan.
+   - At every prayer time Hamza can join the congregation: a real prayer in the rows, rak'ah by rak'ah.
 3. **Siyam.** The new crescent, suhoor, sincerity, forgiveness, the iftar plate for the non-Muslim neighbour, zakat al-fitr, Eid. The sorcerer in the forest: Hamza alone with the Qur'an.
 4. **Zakat** (Hamza is grown up). Savings, sheep and crops, the eight categories of recipients, giving with dignity.
 5. **Hajj** with Mom: ihram, tawaf, sa'i, Arafah, the stoning on the 10th.
@@ -52,6 +59,14 @@ Only the first pillar is open at the start. Each chapter unlocks only after the 
   - **Cape Malabata** to the east: false and true dawn, sunrise.
   - **Cap Spartel** to the west, with its lighthouse: sunset, the red twilight, Isha.
 
+## Daily life
+
+- The weekday shows under the clock (Friday: Jumu'ah; Sunday: souk day).
+- **School** (chapters 1–3, every day except Friday): class is from 10:00 to 11:00. At 10:00 a reminder appears; if Hamza is not in class at 11:00, Ammi Hassan the caretaker arrives on his bicycle ("School! School!") and takes him there.
+- **Bedtime:** at 20:30 (or a quarter of an hour after Isha, if later) Hamza goes home to sleep, except during story scenes with adults (the forest picnic).
+- **Souk al-Had** (west of the quarter) opens on Sundays: vegetables, fruit, bread, spices, meat and poultry. Sellers talk about the drought and the rain, the honest scale (83:1–3) and halal slaughter (Muslim 1955).
+- **Hospital** next to the souk: a ground floor (reception, emergency, consultation, radiology, pharmacy, laboratory) and two floors of patient rooms, operating theatres, intensive care and recovery. Visiting a patient once a day gives Iman (Muslim 2568). The rooms are ready for future stories.
+
 ## Tone
 
 - Warm, gentle and respectful.
@@ -61,7 +76,6 @@ Only the first pillar is open at the start. Each chapter unlocks only after the 
 
 ## Ideas for later
 
-- Istisqa (the rain prayer for Ilyas's drought).
 - Laylat al-Qadr.
 - More cards, toward the 70+ branches.
 - The evil eye and ruqyah done right; horoscopes; superstitions about days and birds.

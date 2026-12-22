@@ -9,6 +9,6 @@ async function startTitle(){onTitle=true;const tl=$('#title'),to=$('#topts');tl.
   if(opts[sel]==='Language'&&(k==='a'||k==='left'||k==='right')){const ls=['en','fr','ar'];setLang(ls[(ls.indexOf(LANG)+(k==='left'?2:1))%3]);sfx('sel')}
   else if((k==='a'||k==='start')&&opts[sel]!=='Language')break;draw()}
  sfx('ok');tl.hidden=true;onTitle=false;
- if(opts[sel]==='Enter a code'){onTitle=true;const ix=await codeEntry();onTitle=false;if(ix==null)return startTitle();return startFromCode(ix)}
+ if(opts[sel]==='Enter a code'){onTitle=true;const r=await codeEntry();onTitle=false;if(r==null)return startTitle();return startFromCode(r)}
  if(opts[sel]==='Continue'){G=Object.assign(freshState(),sv);if(!G.bag)G.bag={dates:3,water:2,staff:0};if(!MAPS[G.map])G.map='home';loadMap(G.map,G.x,G.y,G.dir);await fadeIn()}
  else{G=freshState();loadMap('bedroom',2,3,'down');P.bed=1;run(intro)}}

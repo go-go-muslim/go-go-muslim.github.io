@@ -29,7 +29,10 @@ async()=>{
  at('home',7,4); await T.momTalk(); at('village',12,8); await T.omarTalk(); await T.josephTalk(); await T.teacherTalk(); await T.drissTalk(); st('side1');
  at('mosque',6,4); await T.imamTalk(); st('tawhid->ch2');
  await T.bilalTalk(); await T.imamTalk(); await T.anasTalk(); st('khushu');
- await T.MAPS.village.onEnter(); await T.imamTalk(); await T.fatimaTalk(); st('janaza->ch3');
+ await T.salatDone(); at('village',15,15); await T.drissCollapse(); await T.drissHelp(); await T.janazaDay(); at('driss',1,6); await T.fatimaTalk(); st('janaza');
+ at('fields',27,7); await T.ilyasTalk(); at('mosque',6,4); await T.imamTalk(); await T.istisqaMorning(); at('fields',27,7); await T.ilyasTalk(); st('istisqa');
+ for(const k of Object.keys(T.SELLERS)) await T.sellerTalk(k); for(const p of T.PATIENTS) await T.visitSick(p[0],p[4]); for(const id of ['nurse','doctor','tv','stall0','buyer0']) await T.npcDef(id).talk(); await T.congregation('asr'); await T.bikeToSchool(); await T.teacherCalls(); await T.goToBed(); T.sweep2(); st('daily life');
+ at('home',6,4); await T.tvNews(); await T.kusufEvent(); st('kusuf->ch3');
  at('village',11,14); await T.adamTalk(); await T.COND.adamDoor(); await T.adamTalk(); st('adam');
  at('fields',27,7); await T.yassineTalk(); await T.ilyasTalk(); at('village',16,15); await T.bullyEvent(); at('fields',5,6); await T.dogTalk(); for(let i=0;i<3;i++) await T.rockTalk(i); st('fields side');
  at('hill',6,4); await T.grandpaTalk(); await T.scopeTalk(); st('hilal');
