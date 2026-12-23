@@ -1,14 +1,14 @@
 /* src/story/strongman-fajr.js
    Side challenge from chapter 2: "The heaviest lift".
-   Qassim, the village strongman, lifts a barbell all day at the street gym (north of the souk).
+   Abololy, the village strongman, lifts a barbell all day at the street gym (north of the souk).
    He boasts and mocks Hamza; the first three times Hamza only answers "...". Everyone knows he never
    comes to Fajr. At the fourth encounter Hamza speaks: a strong believer is better (Muslim 2664) —
    but harder than any barbell is getting up for Fajr on a cold winter morning.
-   That night Hamza walks into Qassim's dream: the adhan says "as-salatu khayrun mina-n-nawm", and the
+   That night Hamza walks into Abololy's dream: the adhan says "as-salatu khayrun mina-n-nawm", and the
    player helps him lift his warm blanket by pressing A and B in turn. He understands; the dream fades,
-   Hamza wakes up, goes to the mosque for Fajr... and Qassim is there too.
+   Hamza wakes up, goes to the mosque for Fajr... and Abololy is there too.
    (All files share one scope and load in the order of src/manifest.json.) */
-const QAS=`Qassim`,SAAD=`Saad`;
+const QAS=`Abololy`,SAAD=`Saad`;
 const qT=()=>(G.day||1)*1440+(G.gm||0);
 
 /* ---------- the street gym, top right of the souk ---------- */
@@ -50,30 +50,30 @@ N('qassim',{still:1,draw:(x,y)=>strongman(x,y),
  bang:()=>G.ch>=2&&!G.f.qasMet,talk:()=>qassimTalk()});
 N('gymrack',{still:1,draw:drawRack,at:()=>['souk',20,2,'down'],talk:async()=>say(`A heavy barbell rack. The plates say "20 kg" — each one!`)});
 N('saad',{look:{f:35},still:1,at:()=>G.ch>=2?['souk',21,4,'up']:null,talk:async()=>{const f=G.f;
- if(f.qasFajr)return say(`Did you hear? Qassim prays Fajr at the mosque now! He says the blanket was the heaviest weight of his life.`,SAAD);
+ if(f.qasFajr)return say(`Did you hear? Abololy prays Fajr at the mosque now! He says the blanket was the heaviest weight of his life.`,SAAD);
  if(f.qasN)return say(`The strongest man in Nour... but everyone in town knows the mosque has never seen him at Fajr.`,SAAD);
- return say(`That's Qassim, the strongest man in Nour. He lifts from morning till night!`,SAAD)}});
+ return say(`That's Abololy, the strongest man in Nour. He lifts from morning till night!`,SAAD)}});
 
 /* ---------- the encounters ---------- */
 async function hamzaDots(){emote('me','...',1600);await say(`. . .`,`Hamza`)}
 async function qassimTalk(){const f=G.f;f.qasMet=1;
  if(f.qasFajr){if(G.map==='mosque')return say(`As-salamu 'alaykum, little brother! The blanket didn't win today!`,QAS);
   return say(pick([`Fajr first, then the barbell! Every rep feels lighter now.`,`See you at Fajr tomorrow, champion. Don't let your blanket win!`]),QAS)}
- if(f.qasN>=4)return say(`(Qassim scratches his head.) A blanket... heavier than my barbell? Hmph. Strange kid.`,QAS);
+ if(f.qasN>=4)return say(`(Abololy scratches his head.) A blanket... heavier than my barbell? Hmph. Strange kid.`,QAS);
  const fresh=!f.qasN||f.qasVisit!==f.soukVisit||qT()-(f.qasT||0)>=45;
- if(!fresh)return say(`(Qassim is counting his reps and doesn't even look at you.) "Forty-one... forty-two... forty-three..."`,QAS);
+ if(!fresh)return say(`(Abololy is counting his reps and doesn't even look at you.) "Forty-one... forty-two... forty-three..."`,QAS);
  f.qasN=(f.qasN||0)+1;f.qasVisit=f.soukVisit;f.qasT=qT();
- if(f.qasN===1){await say(`Ha! Look at these arms, little one. MashaAllah — one hundred and eighty kilos! Nobody in Nour lifts like Qassim!`,QAS);await hamzaDots();return}
+ if(f.qasN===1){await say(`Ha! Look at these arms, little one. MashaAllah — one hundred and eighty kilos! Nobody in Nour lifts like Abololy!`,QAS);await hamzaDots();return}
  if(f.qasN===2){await say(`You again? With those spaghetti arms you couldn't even lift my towel! Hahaha!`,QAS);await hamzaDots();return}
- if(f.qasN===3){await say(`Strength is everything, kid. Nothing is too heavy for Qassim — NOTHING!`,QAS);await hamzaDots();
+ if(f.qasN===3){await say(`Strength is everything, kid. Nothing is too heavy for Abololy — NOTHING!`,QAS);await hamzaDots();
   await say(`(Behind Hamza, a boy whispers: "Nothing too heavy... except getting up for Fajr. Everyone knows he never comes.")`);return}
  /* the fourth time, Hamza answers */
  await say(`Back again, little one? Come to admire the champion?`,QAS);
- await say(`Lifting weights is good, Qassim — a strong body is a blessing from Allah. The Prophet ﷺ said: "The strong believer is better and more beloved to Allah than the weak believer, and in both there is good." (Muslim 2664)`,`Hamza`);
+ await say(`Lifting weights is good, Abololy — a strong body is a blessing from Allah. The Prophet ﷺ said: "The strong believer is better and more beloved to Allah than the weak believer, and in both there is good." (Muslim 2664)`,`Hamza`);
  await say(`Exactly! So I am the best believer in Nour! Hahaha!`,QAS);
  await say(`But do you know what is heavier than your barbell? Getting out of a warm bed for Fajr, on a cold winter morning...`,`Hamza`);
  emote('qassim','?',2000);await say(`Heavier than one hundred and eighty kilos?! A... blanket? What are you talking about, kid?`,QAS);
- await say(`Hamza just smiles and walks away, leaving Qassim scratching his head.`);
+ await say(`Hamza just smiles and walks away, leaving Abololy scratching his head.`);
  f.qasDream=1;imanAdd(1,`giving advice with wisdom`)}
 
 /* ---------- the dream: lifting the blanket ---------- */
@@ -151,13 +151,13 @@ async function liftGame(){const D=QD;D.p=0;D.last=null;D.lt=clock;D.phase='lift'
 async function qassimDream(){const D=QD;Object.assign(D,{phase:'sleep',p:0,eyes:0,adh:0,fadeT:0,grunt:''});
  await fadeOut();setCut(qDream);await fadeIn();
  await say(`That night, Hamza falls asleep... and finds himself walking softly into someone else's dream.`);
- await say(`It's Qassim's dream! The strongman is fast asleep under a thick, warm blanket. Outside, the winter night is freezing.`);
+ await say(`It's Abololy's dream! The strongman is fast asleep under a thick, warm blanket. Outside, the winter night is freezing.`);
  D.adh=1;sfx('chime');await wt(1200);
  await say(`From the minaret, the call to Fajr rises through the cold: "As-salatu khayrun mina-n-nawm!" — Prayer is better than sleep!`);
  D.adh=0;D.eyes=1;await say(`Mmm... Fajr... It's so cold... just five more minutes...`,QAS);
  hideDlg();D.phase='lift';for(let i=0;i<=10;i++){D.p=.18*Math.sin(i/10*Math.PI);D.lt=clock;await wt(70)}D.phase='sleep';D.p=0;sfx('no');
  await say(`Hnngh! I lift one hundred and eighty kilos... but this blanket... is too... HEAVY!`,QAS);
- await say(`Come on, Qassim! I'll help you! Press A and B, one after the other, as fast as you can!`,`Hamza`);
+ await say(`Come on, Abololy! I'll help you! Press A and B, one after the other, as fast as you can!`,`Hamza`);
  hideDlg();await liftGame();
  D.phase='free';D.flyT=clock;sfx('ok');await wt(1300);D.phase='stand';
  await say(`Bismillah! I'm up! I'm UP!`,QAS);
@@ -168,7 +168,7 @@ async function qassimDream(){const D=QD;Object.assign(D,{phase:'sleep',p:0,eyes:
 /* the night: sleepNight calls nightDream() between falling asleep and waking up */
 {const _nd=nightDream;nightDream=async function(){await _nd();if(G.f.qasDream&&!G.f.qasDreamt)await qassimDream()}}
 
-/* ---------- the morning: Fajr at the mosque, and Qassim is there ---------- */
+/* ---------- the morning: Fajr at the mosque, and Abololy is there ---------- */
 async function qassimFajr(){const f=G.f;
  await say(`Hamza remembers his dream and jumps out of bed — no blanket can hold him down today! He makes wudu and hurries through the cold to the mosque.`);
  await fadeOut();loadMap('mosque',6,7,'up');refreshNpcs(true);await fadeIn();
@@ -179,9 +179,9 @@ async function qassimFajr(){const f=G.f;
  await fadeOut();setCut(null);f.qasFajr=1;refreshNpcs(true);await fadeIn();
  f['cfajr'+gameNow().toDateString()]=1;
  emote('qassim','!',1400);emote('me','heart',2200);sfx('heal');
- await say(`It's Qassim!`);
+ await say(`It's Abololy!`);
  await say(`Hamza! I had the strangest dream... This morning, when I heard "as-salatu khayrun mina-n-nawm", I threw off my blanket — Bismillah — and here I am!`,QAS);
- await say(`Alhamdulillah! I'm so happy for you, Qassim!`,`Hamza`);
+ await say(`Alhamdulillah! I'm so happy for you, Abololy!`,`Hamza`);
  await say(`The heaviest lift of my life, little brother — and the best one. See you tomorrow at Fajr?`,QAS);
  await say(`In sha' Allah — every day!`,`Hamza`);
  await say(`The Prophet ﷺ said: "Whoever prays Fajr is under the protection of Allah." (Muslim 657)`);
@@ -190,7 +190,7 @@ async function qassimFajr(){const f=G.f;
 
 /* ---------- objectives ---------- */
 {const _o=objectives;objectives=function(){const o=_o(),f=G.f;if(G.ch<2||f.qasFajr)return o;
- if(f.qasDream&&!f.qasDreamt)o.push('Qassim looked puzzled... Get a good night\'s sleep tonight.');
+ if(f.qasDream&&!f.qasDreamt)o.push('Abololy looked puzzled... Get a good night\'s sleep tonight.');
  else if(!f.qasN)o.push('Side quest: someone is lifting weights at the street gym, north of the souk.');
- else if(f.qasN<4)o.push('Side quest: visit Qassim at the street gym again.');
+ else if(f.qasN<4)o.push('Side quest: visit Abololy at the street gym again.');
  return o}}

@@ -1,4 +1,6 @@
-# Hamza and the Five Pillars
+# GO GO Muslim
+
+*Hamza and the Five Pillars*
 
 A pocket adventure in the spirit of the classic handheld RPGs. Hamza, a boy from Nour Village (near Tangier), learns **Tawhid** and the **five pillars of Islam**: the Shahada, prayer, fasting, zakat and Hajj. He collects the branches of faith (the Iman Album), fights inner vices with good deeds, and grows from a child who repeats his grandfather's words into a young man who speaks with the Book of Allah.
 
@@ -76,4 +78,4 @@ On a free GitHub account, Pages works only for **public** repositories.
 
 ## Rights
 
-© 2026 Hamza and the Five Pillars. All rights reserved. Free to play for personal, family and educational use; not for sale, resale or redistribution without the author's written permission. See [LICENSE.txt](LICENSE.txt). Contributions are accepted on the understanding that they become part of the project under the same terms.
+© 2026 GO GO Muslim (Hamza and the Five Pillars). All rights reserved. Free to play for personal, family and educational use; not for sale, resale or redistribution without the author's written permission. See [LICENSE.txt](LICENSE.txt). Contributions are accepted on the understanding that they become part of the project under the same terms.
