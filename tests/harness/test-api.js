@@ -7,3 +7,5 @@ Object.assign(window.__T,{imamShahada,darsTalk,DARS,darihBattle,lessonRun,SHURUT
 Object.assign(window.__T,{scopeText,gnomonText,GPT,advanceBy,setClock,nightNeed,waitForNight,initClock,useScope});
 Object.assign(window.__T,{drissCollapse,drissHelp,janazaDay,istisqaMorning,tvNews,kusufEvent,bikeToSchool,goToBed,teacherCalls,visitSick,sellerTalk,congregation,salatDone,SELLERS,PATIENTS,
  npcDef:id=>NPCDEFS.find(n=>n.id===id),sweep2:()=>{WDAYS.forEach(tr);Object.values(HLABEL).forEach(tr)}});
+Object.assign(window.__T,{qassimTalk,qassimDream,qassimFajr,qasStep:async()=>{G.f.soukVisit=(G.f.soukVisit||0)+1;await qassimTalk()},
+ qasSweep:async()=>{for(const id of ['qassim','gymrack','saad'])await NPCDEFS.find(n=>n.id===id).talk()}});

@@ -96,6 +96,7 @@
   "features/metal-signs.js",
   "features/daily-life.js",
   "story/chapter2-missions.js",
+  "story/strongman-fajr.js",
   "world/map-fixes.js"
  ],
  "test": [

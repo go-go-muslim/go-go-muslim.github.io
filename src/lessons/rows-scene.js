@@ -13,7 +13,7 @@ function rowsPose(st){const a=st.an&&st.an.pose;if(!a)return {p:st.pose,k:1,from
 function backPerson(x,y,s,P,c,o={}){const pose=P.p,k=P.k,[ro,rd]=c,skin=o.skin||'#d9a57e',O='#2b2135';
  const H=(a,b)=>a+(b-a)*k;                                       /* blend from the previous pose */
  const lvl={stand:1,takbir:1,dua:1,dua2:1,salamR:1,salamL:1,ruku:.62,sit:.55,sujud:.3}, L=H(lvl[P.from]||1,lvl[pose]||1);
- const hT=34*s*L+6*s*(1-L),sh=Math.max(7,(28-(1-L)*14))*s,w=11*s;
+ const hT=34*s*L+6*s*(1-L),sh=Math.max(7,(28-(1-L)*14))*s,w=11*s*(o.wide||1);
  /* feet (soles show when sitting or in sujud) */
  if(L<.7){g.fillStyle='#e9d2b6';g.beginPath();g.ellipse(x-4*s,y-1.2*s,2.6*s,1.6*s,0,0,7);g.ellipse(x+4*s,y-1.2*s,2.6*s,1.6*s,0,0,7);g.fill()}
  /* robe: a rounded back, lower and wider when bowing or prostrating */
@@ -51,8 +51,8 @@ function rowsScene(st){return t=>{const P=rowsPose(st),out=st.place==='musalla';
  if(st.cloak){g.fillStyle='rgba(60,110,90,.9)';g.fillRect(73,st.bier?66:54,14,3)}
  /* the rows, far to near, shoulders touching */
  const rows=st.rows||3,gp=st.gap!=null?stV(st,'gap'):1;for(let r=0;r<rows;r++){const s=.9+r*.22,y=(st.bier?104:94)+r*19,per=Math.ceil(160/(22*s))+1,x0=80-((per-1)*22*s*gp)/2;
-  for(let i=0;i<per;i++){const x=x0+i*22*s*gp,me=r===rows-1&&i===Math.floor(per/2),c=me?['#fbfbf6','#dedbd0']:ROBES[(i*3+r*5)%ROBES.length];
-   backPerson(x,y,s,P,c,{cap:me||(i+r)%3===0,hood:!me&&(i+r)%4===1,hair:['#2b1d14','#3a2a20','#6a6a6a','#1e1a18'][(i+r)%4],me})}}
+  for(let i=0;i<per;i++){const x=x0+i*22*s*gp,me=r===rows-1&&i===Math.floor(per/2),qs=st.qassim&&r===rows-1&&i===Math.floor(per/2)+1,c=me?['#fbfbf6','#dedbd0']:qs?['#8a3030','#6e2424']:ROBES[(i*3+r*5)%ROBES.length];
+   backPerson(x,y,s,P,c,qs?{wide:1.35,hair:'#1a1414',skin:'#c98d62'}:{cap:me||(i+r)%3===0,hood:!me&&(i+r)%4===1,hair:['#2b1d14','#3a2a20','#6a6a6a','#1e1a18'][(i+r)%4],me})}}
  /* rain */
  if(st.rain){g.strokeStyle='rgba(200,225,255,.7)';g.lineWidth=.7;for(let i=0;i<70;i++){const x=(i*37+t*.12)%170-5,y=(i*53+t*.35)%150-6;g.beginPath();g.moveTo(x,y);g.lineTo(x-2,y+6);g.stroke()}}
  if(st.cap){g.fillStyle='rgba(43,33,53,.85)';g.fillRect(0,0,160,11);g.fillStyle='#ffd84a';g.font='bold 5.6px sans-serif';g.textAlign='center';g.direction=LANG==='ar'?'rtl':'ltr';g.fillText(tr(st.cap),80,7.6);g.direction='ltr';g.textAlign='left'}}}

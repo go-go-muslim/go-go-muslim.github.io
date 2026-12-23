@@ -64,13 +64,15 @@ async function bedTalk(){const f=G.f;if(G.map!=='bedroom')return say(`A neatly m
  const i=await ask(`Your bed. What do you want to do?`,[`Sleep until tomorrow (saves the game)`,`Just rest a little`,`Nothing`]);
  if(i===2)return;if(i===1)return heal(`Hamza takes a short rest. Nur restored.`);
  await sleepNight()}
+/* dreams in the night: other files wrap this (e.g. story/strongman-fajr.js) */
+async function nightDream(){}
 async function sleepNight(){
  await fadeOut();loadMap('bedroom',2,3,'down');P.bed=1;await fadeIn();
  if(has('salat'))await say(`Hamza makes wudu, prays Isha, and lies down on his right side.`);
  await say(`Before sleeping he whispers: "Bismika Allahumma amutu wa ahya" — In Your name, O Allah, I die and I live. (Bukhari 6324)`);
  await fadeOut();setCut(t=>{g.fillStyle='#0c1236';g.fillRect(0,0,160,144);g.fillStyle='#f3e9b0';g.beginPath();g.arc(118,34,11,0,7);g.fill();g.fillStyle='#0c1236';g.beginPath();g.arc(123,30,10,0,7);g.fill();
   g.fillStyle='rgba(255,255,255,.8)';for(const [x,y] of [[20,20],[44,40],[70,16],[90,52],[30,70],[140,70],[60,90],[120,96]])g.fillRect(x,y,1,1);
-  g.fillStyle='#fff';g.font='bold 9px sans-serif';const z=Math.floor(t/500)%3;g.fillText('z'.repeat(z+1),70+z*4,80-z*6)});await fadeIn();await sleep(1800);
+  g.fillStyle='#fff';g.font='bold 9px sans-serif';const z=Math.floor(t/500)%3;g.fillText('z'.repeat(z+1),70+z*4,80-z*6)});await fadeIn();await sleep(1800);await nightDream();
  {const ilm=G.f.ilmDay===G.day,qur=G.f.quranDay===G.day;if(!ilm&&!qur)imanAdd(-3,`no knowledge and no Qur'an today`);else if(qur&&(ilm||!kid()))imanAdd(1,`a day of knowledge and Qur'an`)}
  await fadeOut();setCut(null);G.day=(G.day||1)+1;wakeClock();G.dir='down';G.nur=maxNur();await fadeIn();emote('me','zzz',1400);await sleep(900);emote('me','!',700);sfx('heal');
  await say(`Morning! "Alhamdu lillahi lladhi ahyana ba'da ma amatana wa ilayhi n-nushur" — Praise be to Allah who gave us life after taking it, and to Him is the return. (Bukhari 6324)`);
