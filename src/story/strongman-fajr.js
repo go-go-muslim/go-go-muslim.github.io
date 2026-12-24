@@ -45,7 +45,14 @@ function strongman(x,y,o={}){const t=clock,O='#2b2135',sk='#c98d62',cx=x+8;
  /* the barbell */
  if(!o.noBar){g.fillStyle='#9a98a6';g.fillRect(cx-16,barY-.6,32,1.3);
   for(const sd of [-1,1]){const px=cx+sd*14.2-(sd<0?3:0);g.fillStyle=O;g.fillRect(px,barY-5,3,10);g.fillStyle='#3d3b48';g.fillRect(px+.5,barY-4.5,2,9);g.fillStyle='#55525e';g.fillRect(px+(sd<0?-1.6:2.6),barY-3.2,1.6,6.4)}}}
-N('qassim',{still:1,draw:(x,y)=>strongman(x,y),
+/* the creator's strongman sheet (features/people2.js loads it into ABO): at the gym he alternates
+   standing, lifting a heavy crate and flexing; in the mosque he is seen from behind */
+function aboDraw(x,y){const ph=(clock/1000)%6,k=G.map==='mosque'?'w_back':ph<2?'w_front':ph<3.6?'w_box':ph<4.3?'w_front':'w_flex',c=ABO[k];
+ if(!c)return strongman(x,y);
+ if(G.map!=='mosque'){g.fillStyle='#3e4a5a';g.fillRect(x-7,y+12.6,30,3.4)}
+ g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.ellipse(x+8,y+15,8,2.2,0,0,7);g.fill();
+ const w=c.width/2,h=c.height/2;g.drawImage(c,x+8-w/2,y+15.6-h,w,h)}
+N('qassim',{still:1,draw:(x,y)=>aboDraw(x,y),
  at:()=>{if(G.ch<2)return null;if(G.f.qasFajr&&G.map==='mosque'&&mosqueTime()==='fajr')return['mosque',7,7,'up'];return['souk',23,3,'down']},
  bang:()=>G.ch>=2&&!G.f.qasMet,talk:()=>qassimTalk()});
 N('gymrack',{still:1,draw:drawRack,at:()=>['souk',20,2,'down'],talk:async()=>say(`A heavy barbell rack. The plates say "20 kg" — each one!`)});
@@ -98,6 +105,10 @@ function qDream(t){const D=QD,O='#2b2135';
  if(D.phase==='lift'&&D.p<1){const now=clock;D.p=Math.max(0,D.p-(now-(D.lt||now))/1000*.06);D.lt=now}
  const e=D.phase==='free'||D.phase==='stand'?1:Math.min(1,D.p),hipX=66,hipY=99,a=Math.PI+e*Math.PI/2,c=Math.cos(a),s=Math.sin(a);
  const sx=hipX+15*c,sy=hipY+15*s,hx=hipX+21*c,hy=hipY+21*s,Hx=sx+7*e,Hy=sy-4-12*e;
+ const spr=ABO.d_sleep,up=D.phase==='free'||D.phase==='stand';let sx2=0,sy2=0;
+ if(spr){const k=up?null:D.eyes?(e>.55?'d_wake2':'d_wake'):'d_sleep',c=k&&ABO[k];
+  if(c){const bw=c.width,bh=c.height;g.drawImage(c,30,101-bh,bw,bh);sx2=30+bw*.42+8*e;sy2=101-bh*.5-30*e}}
+ if(!spr){
  /* legs under the blanket */
  g.lineCap='round';g.strokeStyle='#8d8f99';g.lineWidth=6;g.beginPath();g.moveTo(hipX,hipY);g.lineTo(112,101);g.stroke();
  /* torso and head */
@@ -106,20 +117,29 @@ function qDream(t){const D=QD,O='#2b2135';
  g.save();g.translate(hx,hy);g.rotate(a+Math.PI/2);g.fillStyle='#1a1414';g.beginPath();g.arc(0,-.6,4.1,Math.PI*1.05,Math.PI*1.95);g.fill();
  g.beginPath();g.moveTo(-3.8,.6);g.quadraticCurveTo(0,6,3.8,.6);g.lineTo(2.8,1.4);g.quadraticCurveTo(0,3.2,-2.8,1.4);g.fill();
  g.fillStyle=O;if(D.eyes){g.fillRect(-2.2,-1.2,1.1,1.3);g.fillRect(1.1,-1.2,1.1,1.3)}else{g.fillRect(-2.6,-.6,1.7,.5);g.fillRect(.9,-.6,1.7,.5)}g.restore();
+ }
  /* the warm blanket, held by his hands — or flying away */
- let Fx=118,Fy=100,bx=Hx,by=Hy,rot=0,al=1;
+ let Fx=118,Fy=100,bx=spr?sx2:Hx,by=spr?sy2:Hy,rot=0,al=1;
  if(D.phase==='free'||D.phase==='stand'){const k=Math.min(1,(clock-D.flyT)/1100);bx+=k*80;by-=k*30+Math.sin(k*3)*8;Fx+=k*70;Fy-=k*60;al=1-k}
- if(al>0){g.globalAlpha=al;g.fillStyle=O;g.beginPath();g.moveTo(bx-1,by-1);g.quadraticCurveTo((bx+Fx)/2,Math.min(by,Fy)-6*e+(1-e)*-2,Fx+1,Fy-1);g.lineTo(Fx+1,Fy+7);g.quadraticCurveTo((bx+Fx)/2,Math.min(by,Fy)+4,bx-1,by+7);g.closePath();g.fill();
+ if(al>0&&spr&&!up){const mid=(bx+Fx)/2,cy=Math.min(by,Fy)-6*e-2;
+  g.fillStyle=O;g.beginPath();g.moveTo(bx-1,by-1);g.quadraticCurveTo(mid,cy-1,Fx+1,Fy-1);g.lineTo(Fx+1,103);g.lineTo(bx-1,103);g.closePath();g.fill();
+  const bg2=g.createLinearGradient(bx,by,Fx,103);bg2.addColorStop(0,'#e0823a');bg2.addColorStop(1,'#b5502a');g.fillStyle=bg2;
+  g.beginPath();g.moveTo(bx,by);g.quadraticCurveTo(mid,cy,Fx,Fy);g.lineTo(Fx,102);g.lineTo(bx,102);g.closePath();g.fill();
+  g.fillStyle='rgba(255,230,160,.5)';for(let i=0;i<5;i++)for(let j=0;j<2;j++){const px=bx+(Fx-bx)*(i+.5)/5,py=(by+Fy)/2+4+j*5-4*e;if(py<101)g.fillRect(px-1,py,2,2)}
+  g.fillStyle='#f4e2c4';g.fillRect(bx,by-.5,1.4,102-by)}
+ else if(al>0){g.globalAlpha=al;g.fillStyle=O;g.beginPath();g.moveTo(bx-1,by-1);g.quadraticCurveTo((bx+Fx)/2,Math.min(by,Fy)-6*e+(1-e)*-2,Fx+1,Fy-1);g.lineTo(Fx+1,Fy+7);g.quadraticCurveTo((bx+Fx)/2,Math.min(by,Fy)+4,bx-1,by+7);g.closePath();g.fill();
   const bg=g.createLinearGradient(bx,by,Fx,Fy);bg.addColorStop(0,'#e0823a');bg.addColorStop(1,'#c0582a');g.fillStyle=bg;g.beginPath();g.moveTo(bx,by);g.quadraticCurveTo((bx+Fx)/2,Math.min(by,Fy)-6*e+(1-e)*-2,Fx,Fy);g.lineTo(Fx,Fy+6);g.quadraticCurveTo((bx+Fx)/2,Math.min(by,Fy)+4,bx,by+6);g.closePath();g.fill();
   g.fillStyle='rgba(255,230,160,.55)';for(let i=1;i<6;i++){const px=bx+(Fx-bx)*i/6,py=by+(Fy-by)*i/6-3*e;g.fillRect(px-1,py+1,2,2)}g.globalAlpha=1}
+ /* standing up after the dream lift: the flexing strongman beside the bed */
+ if(spr&&up&&ABO.d_flex){const c=ABO.d_flex,w=c.width*.6,h=c.height*.6;g.drawImage(c,74-w/2,110-h,w,h)}
  /* arms */
- if(D.phase!=='stand'||1){const up=D.phase==='free'||D.phase==='stand',ends=up?[[sx-7,sy-12],[sx+8,sy-13]]:[[Hx,Hy]];
+ if(!spr){const up=D.phase==='free'||D.phase==='stand',ends=up?[[sx-7,sy-12],[sx+8,sy-13]]:[[Hx,Hy]];
   for(const [ax,ay] of ends){const ex=up?(sx+ax)/2+(ax<sx?-4:4):(sx+ax)/2+2,ey=up?sy+1:(sy+ay)/2+1;
    g.strokeStyle=O;g.lineWidth=5.4;g.beginPath();g.moveTo(sx,sy);g.lineTo(ex,ey);g.lineTo(ax,ay);g.stroke();
    g.strokeStyle='#c98d62';g.lineWidth=4.2;g.beginPath();g.moveTo(sx,sy);g.lineTo(ex,ey);g.lineTo(ax,ay);g.stroke();
    g.fillStyle='#c98d62';g.beginPath();g.arc(ax,ay,2.4,0,7);g.fill()}}
  /* snoring */
- if(!D.eyes){g.fillStyle='#fff';g.font='bold 7px sans-serif';const z=Math.floor(t/500)%3;g.fillText('z'.repeat(z+1),hx+4+z*3,hy-6-z*4)}
+ if(!D.eyes){g.fillStyle='#fff';g.font='bold 7px sans-serif';const z=Math.floor(t/500)%3,zx=spr?40:hx,zy=spr?70:hy;g.fillText('z'.repeat(z+1),zx+4+z*3,zy-6-z*4)}
  /* Hamza, the visitor from another dream, glowing softly */
  const L=playerLook(),hc=charImg(L,'left',false,0);if(hc){const rg=g.createRadialGradient(138,92,2,138,92,16);rg.addColorStop(0,'rgba(255,240,180,.45)');rg.addColorStop(1,'rgba(255,240,180,0)');g.fillStyle=rg;g.fillRect(120,72,36,40);g.drawImage(hc,130,82,hc.width/2,hc.height/2)}
  g.restore();
@@ -138,7 +158,7 @@ function qDream(t){const D=QD,O='#2b2135';
   for(const [k,bx2] of [['a',64],['b',96]]){const on=k===next;g.fillStyle=on?'#c9374b':'#5c4f6b';g.beginPath();g.arc(bx2,139,(on?4.2*pulse:3.6),0,7);g.fill();g.fillStyle='#fff';g.font='bold 5px sans-serif';g.fillText(k.toUpperCase(),bx2,140.8)}
   g.font='4px sans-serif';g.fillStyle='#cfc7dd';g.fillText('(Z / X)',80,140.5);
   if(D.wrongT&&clock-D.wrongT<700){g.fillStyle='#ffd84a';g.font='bold 6px sans-serif';g.fillText(tr(`A, then B, then A...!`),80,112)}g.textAlign='left'}
- if(D.grunt&&clock-D.gruntT<1300){g.fillStyle='#fff';g.font='bold 7px sans-serif';g.textAlign='center';g.direction=LANG==='ar'?'rtl':'ltr';g.fillText(tr(D.grunt),hx,hy-36);g.direction='ltr';g.textAlign='left'}
+ if(D.grunt&&clock-D.gruntT<1300){g.fillStyle='#fff';g.font='bold 7px sans-serif';g.textAlign='center';g.direction=LANG==='ar'?'rtl':'ltr';g.fillText(tr(D.grunt),spr?60:hx,spr?36:hy-36);g.direction='ltr';g.textAlign='left'}
  if(D.fadeT){g.fillStyle=`rgba(235,225,255,${Math.min(.85,(clock-D.fadeT)/2500)})`;g.fillRect(0,0,160,144)}}
 async function liftGame(){const D=QD;D.p=0;D.last=null;D.lt=clock;D.phase='lift';D.g1=D.g2=0;
  if(window.__TEST){D.p=1;return}

@@ -51,7 +51,7 @@ function rowsScene(st){return t=>{const P=rowsPose(st),out=st.place==='musalla';
  if(st.cloak){g.fillStyle='rgba(60,110,90,.9)';g.fillRect(73,st.bier?66:54,14,3)}
  /* the rows, far to near, shoulders touching */
  const rows=st.rows||3,gp=st.gap!=null?stV(st,'gap'):1;for(let r=0;r<rows;r++){const s=.9+r*.22,y=(st.bier?104:94)+r*19,per=Math.ceil(160/(22*s))+1,x0=80-((per-1)*22*s*gp)/2;
-  for(let i=0;i<per;i++){const x=x0+i*22*s*gp,me=r===rows-1&&i===Math.floor(per/2),qs=st.qassim&&r===rows-1&&i===Math.floor(per/2)+1,c=me?['#fbfbf6','#dedbd0']:qs?['#8a3030','#6e2424']:ROBES[(i*3+r*5)%ROBES.length];
+  for(let i=0;i<per;i++){const x=x0+i*22*s*gp,me=r===rows-1&&i===Math.floor(per/2),qs=st.qassim&&r===rows-1&&i===Math.floor(per/2)+1,c=me?['#fbfbf6','#dedbd0']:qs?['#7d6e4f','#6a5c40']:ROBES[(i*3+r*5)%ROBES.length];
    backPerson(x,y,s,P,c,qs?{wide:1.35,hair:'#1a1414',skin:'#c98d62'}:{cap:me||(i+r)%3===0,hood:!me&&(i+r)%4===1,hair:['#2b1d14','#3a2a20','#6a6a6a','#1e1a18'][(i+r)%4],me})}}
  /* rain */
  if(st.rain){g.strokeStyle='rgba(200,225,255,.7)';g.lineWidth=.7;for(let i=0;i<70;i++){const x=(i*37+t*.12)%170-5,y=(i*53+t*.35)%150-6;g.beginPath();g.moveTo(x,y);g.lineTo(x-2,y+6);g.stroke()}}

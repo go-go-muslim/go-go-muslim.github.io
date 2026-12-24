@@ -81,3 +81,9 @@ Only the first pillar is open at the start. Each chapter unlocks only after the 
 - More cards, toward the 70+ branches.
 - The evil eye and ruqyah done right; horoscopes; superstitions about days and birds.
 - Side-view sprites for characters; painted Hajj backdrops.
+
+## Art sheets
+
+- `assets/art/atlas.png` holds the original sprites and buildings. The game cuts them by exact positions, so **never replace this file**. Add new sheets under new names instead.
+- `assets/art/atlas2.png`: the creator's second sheet. The game takes the hospital, the ambulance and the bicycle from it (`src/world/atlas2-art.js`).
+- `assets/art/people2.png` (15 villagers × 5 poses) and `assets/art/strongman.png` (Abololy): run `python3 tools/cut-people2.py` after changing them. It writes `people2-sprites.png`, `abololy.png` and `src/graphics/people2-data.js`: the cut-outs, the back views and the leg measurements for walking. `src/features/people2.js` says who each villager plays.

@@ -98,6 +98,8 @@
   "story/chapter2-missions.js",
   "story/strongman-fajr.js",
   "world/atlas2-art.js",
+  "graphics/people2-data.js",
+  "features/people2.js",
   "world/map-fixes.js"
  ],
  "test": [
