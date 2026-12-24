@@ -97,6 +97,7 @@
   "features/daily-life.js",
   "story/chapter2-missions.js",
   "story/strongman-fajr.js",
+  "world/atlas2-art.js",
   "world/map-fixes.js"
  ],
  "test": [
