@@ -102,6 +102,8 @@
   "features/people2.js",
   "graphics/cast-data.js",
   "features/cast.js",
+  "graphics/staff-data.js",
+  "world/hospital2.js",
   "world/map-fixes.js"
  ],
  "test": [
