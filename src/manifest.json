@@ -100,6 +100,8 @@
   "world/atlas2-art.js",
   "graphics/people2-data.js",
   "features/people2.js",
+  "graphics/cast-data.js",
+  "features/cast.js",
   "world/map-fixes.js"
  ],
  "test": [

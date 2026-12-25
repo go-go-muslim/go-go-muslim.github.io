@@ -132,6 +132,9 @@ def back_view(img, hair_rgb=None):
     if hair_rgb is not None:
         hair = np.array(hair_rgb)
     m = skin.copy(); m[head:] = False
+    # the whole face, eyes and mouth included (they are holes inside the skin area)
+    m = ndimage.binary_fill_holes(ndimage.binary_closing(m, iterations=2)) & (a[..., 3] > 120)
+    m[head:] = False
     a[m, 0], a[m, 1], a[m, 2] = hair[0], hair[1], hair[2]
     # a slightly darker band where the face was, so the head is not a flat blob
     return Image.fromarray(a[:, ::-1].copy(), 'RGBA')
