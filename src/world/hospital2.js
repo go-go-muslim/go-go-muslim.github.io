@@ -26,8 +26,8 @@ const HOSP={
  hosp1:{w:82,h:22,img:'hosp2',src:'art/hosp-2.jpg',name:'Hospital — level 2',
   open:[[4,6,21,14],[5,14,7,18],[22,11,70,12],[27,8,29,10],[24,7,33,7],[37,7,39,10],[55,8,56,10],[62,8,63,10],[53,6,57,7],[61,4,63,7],
    [41,13,42,20],[42,19,49,20],[56,13,57,15],[63,13,64,15],[55,16,56,20],[62,16,64,20],[69,10,69,13],[70,4,81,20]],
-  block:[/* intensive care */[3,6,5,7],[10,6,12,7],[17,6,19,7],[8,6,10,9],[15,6,17,9],[7,6,7,9],[4,10,5,13],[4,17,5,19],[9,10,17,13],
-   /* stairs */[72,5,79,16],[70,4,70,6],[79,4,80,6],[70,17,71,20],[80,17,81,20]],
+  block:[/* intensive care */[3,6,5,7],[10,6,12,7],[17,6,19,7],[8,6,9,8],[15,6,16,8],[7,6,7,8],[4,10,5,13],[4,17,5,19],[9,10,17,12],
+   /* stairs */[72,5,79,16],[70,4,70,6],[79,4,80,6],[70,17,70,20],[80,17,81,20]],
   warps:[[[77,16],[78,16],'hosp0',78,17,'up']]}};
 for(const [id,H] of Object.entries(HOSP)){const m=mk(id,H.w,H.h,'#',{name:H.name,enc:false,outdoor:false});
  m.t=gridFrom(H.w,H.h,H.open,H.block);m.paint={img:H.img,sx:0,sy:0};m.signs={};
@@ -77,8 +77,8 @@ const STAFF=[
 for(const [id,look,map,x,y,name,lines] of STAFF)N(id,{look,wander:1,at:()=>[map,x,y,'down'],talk:async()=>say(pick(lines),name)});
 const PROPS=[
  ['pr_ivMan','hosp0',53,13,spDraw('ivMan'),`Si Moussa`,`I walk with my drip — it goes everywhere with me!`],
- ['pr_wheel','hosp0',25,15,spDraw('wheelWoman',1,0,0,true),`Lalla Khadouj`,`My grandson pushes my wheelchair when he visits. May Allah bless him.`],
- ['pr_ivWoman','hosp0',53,16,spDraw('ivWoman'),`Lalla Rkia`,`Make du'a for me, my child. The du'a of a child is pure.`],
+ ['pr_wheel','hosp0',34,13,spDraw('wheelWoman',1,0,0,true),`Lalla Khadouj`,`My grandson pushes my wheelchair when he visits. May Allah bless him.`],
+ ['pr_ivWoman','hosp0',53,16,spDraw('ivWoman'),`Lalla Rkia`,`Make du'a for me, my child. Your du'a means so much to me.`],
  ['pr_push','hosp1',24,12,spDraw('pushBed',1,6),`Nurse Yassir`,`Taking this stretcher to the X-ray room. Excuse me!`],
  ['pr_clip','hosp1',13,14,spDraw('clipDoc'),`Dr. Mansour`,`Intensive care: we watch every heartbeat on these screens.`],
  ['pr_desk','hosp1',62,5,spDraw('deskDoc',1,8),`Dr. Leila`,`Come in! I'm writing the reports for today's patients.`],

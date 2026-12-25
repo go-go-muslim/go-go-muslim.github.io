@@ -106,6 +106,8 @@
   "world/hospital2.js",
   "world/village2-data.js",
   "world/village2.js",
+  "world/quarter2.js",
+  "world/souk2.js",
   "world/map-fixes.js"
  ],
  "test": [
