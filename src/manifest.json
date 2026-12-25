@@ -104,6 +104,8 @@
   "features/cast.js",
   "graphics/staff-data.js",
   "world/hospital2.js",
+  "world/village2-data.js",
+  "world/village2.js",
   "world/map-fixes.js"
  ],
  "test": [
