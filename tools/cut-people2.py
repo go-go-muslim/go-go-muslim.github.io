@@ -140,6 +140,67 @@ def back_view(img, hair_rgb=None):
     return Image.fromarray(a[:, ::-1].copy(), 'RGBA')
 
 
+def shrink_head(img, f=.84):
+    """Chibi figures have very big heads: cut at the neck (the narrowest row between 28% and 50% of the
+    height), shrink the head by f, put it back on the shoulders and rescale to the original height."""
+    a = np.array(img)
+    op = a[..., 3] > 100
+    h, w = op.shape
+    widths = op.sum(axis=1)
+    lo, hi = int(h * .28), int(h * .5)
+    r = lo + int(np.argmin(widths[lo:hi]))
+    head = img.crop((0, 0, w, r))
+    nh = head.resize((max(1, round(w * f)), max(1, round(r * f))), Image.LANCZOS)
+    body = img.crop((0, r, w, h))
+    out = Image.new('RGBA', (w, nh.size[1] + h - r), (0, 0, 0, 0))
+    out.paste(body, (0, nh.size[1]))
+    out.alpha_composite(nh, ((w - nh.size[0]) // 2, 1 if nh.size[1] > 1 else 0))
+    out = trim(out)
+    k = h / out.size[1]
+    out = out.resize((max(1, round(out.size[0] * k)), h), Image.LANCZOS)
+    b = np.array(out)
+    b[..., 3] = np.where(b[..., 3] < 60, 0, np.where(b[..., 3] > 200, 255, b[..., 3]))
+    return Image.fromarray(b, 'RGBA')
+
+
+def add_beard(img, colour=(52, 38, 30), short=False):
+    """A beard on the chin and jaw: the lower part of the face takes the beard colour with a little
+    texture, darker at its edges; a small moustache and a mouth line are kept."""
+    a = np.array(img).copy()
+    h, w = a.shape[:2]
+    r, g, b = a[..., 0].astype(int), a[..., 1].astype(int), a[..., 2].astype(int)
+    skin = (r > 110) & (r > g + 10) & (g > b + 2) & (r - b > 30) & (a[..., 3] > 120)
+    head = int(h * .45)
+    rows = [y for y in range(head) if skin[y].sum() >= 2]
+    if not rows:
+        return img
+    top, bot = rows[0], rows[-1]
+    start = top + int((bot - top) * (.8 if short else .7))
+    xs = np.where(skin[top:bot + 1].any(axis=0))[0]
+    cx = (xs.min() + xs.max()) / 2
+    M = np.zeros((h, w), bool)
+    for y in range(start, min(h, bot + (1 if short else 3))):
+        for x in range(xs.min(), xs.max() + 1):
+            if a[y, x, 3] >= 120 and (skin[y, x] or (y > bot and abs(x - cx) < (xs.max() - xs.min()) * .3)):
+                M[y, x] = True
+    my = start - 1                      # the moustache, just above
+    for x in range(int(cx) - 2, int(cx) + 3):
+        if 0 <= my < h and 0 <= x < w and skin[my, x]:
+            M[my, x] = True
+    edge = M & ~ndimage.binary_erosion(M)
+    rng = np.random.default_rng(7)
+    col = np.array(colour)
+    for y, x in zip(*np.where(M)):
+        v = rng.integers(-12, 12)
+        c = col * (.72 if edge[y, x] else 1) + v
+        a[y, x, :3] = np.clip(c, 0, 255)
+    mouth = start + (0 if short else 1)  # a small mouth line in the beard
+    for x in (int(cx) - 1, int(cx), int(cx) + 1):
+        if 0 <= mouth < h and M[mouth, x]:
+            a[mouth, x, :3] = (96, 52, 48)
+    return Image.fromarray(a, 'RGBA')
+
+
 def pack(items, width=1024):
     """Shelf packing; returns the sheet and name -> [x, y, w, h]."""
     x = y = rowh = 0
@@ -176,7 +237,7 @@ def main():
         assert len(bs) == 15, (r, len(bs))
         for k in range(3):
             front, lying, cross, chair, side = bs[k * 5:(k + 1) * 5]
-            cf = trim(scale(cut(arr, front), F))
+            cf = shrink_head(trim(scale(cut(arr, front), F)))
             items += [('pf%d' % n, cf), ('pb%d' % n, back_view(cf, HAIR.get(n))), ('pl%d' % n, trim(scale(cut(arr, lying), F)))]
             legs['pf%d' % n] = m = legs_meta(cf)
             w = cf.size[0]

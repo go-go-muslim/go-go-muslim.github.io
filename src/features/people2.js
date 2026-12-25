@@ -11,21 +11,16 @@
    (All files share one scope and load in the order of src/manifest.json.) */
 const P2F=n=>100+n;
 /* role -> villager number */
-const P2ROLES={bilal:1,guide:2,teacher:3,fatima:5,anas:6,stuB:7,adam:8,ilyas:10,nurse:13,seller_meat:14};
-function p2Apply(){const set=(id,n)=>{const d=NPCDEFS.find(x=>x.id===id);if(d)d.look={f:P2F(n)}};
- for(const k of ['bilal','guide','teacher','fatima'])Object.assign(LK[k],{f:P2F(P2ROLES[k])});
- LK.anas=()=>({f:P2F(P2ROLES.anas)});LK.adam=()=>({f:P2F(P2ROLES.adam)});LK.ilyas=()=>({f:P2F(P2ROLES.ilyas)});LK.stuB={f:P2F(P2ROLES.stuB)};
- for(const id of ['anas','anasF'])set(id,P2ROLES.anas);
- set('adam',P2ROLES.adam);set('ilyas',P2ROLES.ilyas);set('stuB',P2ROLES.stuB);set('nurse',P2ROLES.nurse);
- set('seller_meat',P2ROLES.seller_meat);
- /* look numbers re-cast by features/cast.js */
- Object.assign(LK_HASSAN,{f:39});const v=NPCDEFS.find(x=>x.id==='seller_veg2');if(v)v.look={f:14};const sd=NPCDEFS.find(x=>x.id==='saad');if(sd)sd.look={f:1}}
+/* the detailed villagers are no longer used in the world: their finer style did not match the rest
+   (the small figures of atlas2.png are used for everyone, see features/cast.js); a few looks are re-cast */
+function p2Apply(){Object.assign(LK_HASSAN,{f:39});const set=(id,f)=>{const d=NPCDEFS.find(x=>x.id===id);if(d)d.look={f}};
+ set('seller_veg2',14);set('saad',36);set('nurse',23);set('seller_meat',9)}
 ARTP.then(()=>loadImg('people2','art/people2-sprites.png')).then(()=>{const im=IMG.people2;if(!im)return;const P=P2DATA.people;
  const cutR=r=>{const [x,y,w,h]=r,c=mkc(w,h);c.getContext('2d').drawImage(im,x,y,w,h,0,0,w,h);return c};
  for(let n=0;n<P.count;n++){const f=P2F(n);
   SP['cf'+f]=cutR(P.rects['pf'+n]);SP['cb'+f]=cutR(P.rects['pb'+n]);SP['pl'+n]=cutR(P.rects['pl'+n]);
   ARTM.legs['cf'+f]=P.legs['pf'+n];ARTM.legs['cb'+f]=P.legs['pb'+n]}
- p2Apply();if(typeof refreshNpcs==='function'&&G&&G.map)refreshNpcs(true)});
+ p2Apply()});
 /* Abololy's own sheet (assets/art/abololy.png): world frames 'w_*', dream close-ups 'd_*' */
 const ABO={};
 ARTP.then(()=>loadImg('abololy','art/abololy.png')).then(()=>{const im=IMG.abololy;if(!im)return;

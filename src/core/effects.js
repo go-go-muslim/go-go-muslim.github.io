@@ -21,8 +21,9 @@ function update(dt){
   if(d&&held[d]){if(d!==G.dir&&clock-(P.lastEnd||0)>140&&!P.turning){G.dir=d;P.turning=clock}else if(!P.turning||clock-P.turning>110){P.turning=0;tryStep(d)}}else P.turning=0}
  for(const n of npcs){if(n.moving){n.t+=dt/(n.spd||320);if(n.t>=1){n.t=1;n.moving=false}continue}
   if(busy||menuOpen)continue;
-  const sitN=n.def.sit&&(typeof n.def.sit==='function'?n.def.sit():n.def.sit);const wr=n.def.wander!=null?n.def.wander:((n.def.obj||n.def.draw||n.def.still||sitN||G.ch>=5)?0:1);
-  if(wr&&!busy&&!n.moving){n.wt=(n.wt==null?2+R()*4:n.wt)-dt/1000;if(n.wt<=0){n.wt=2.5+R()*4.5;const d=pick(['up','down','left','right']);n.dir=d;const [dx,dy]=DIRS[d],nx=n.x+dx,ny=n.y+dy;if(Math.abs(nx-n.hx)<=wr&&Math.abs(ny-n.hy)<=wr&&isFree(nx,ny)&&!noWander(nx,ny)){n.fx=n.x;n.fy=n.y;n.x=nx;n.y=ny;n.t=0;n.moving=true}}}
+  if(n.def.route&&!n.moving){routeStep(n,dt);continue}
+  const sitN=n.def.sit&&(typeof n.def.sit==='function'?n.def.sit():n.def.sit);const wr=n.def.wander!=null?n.def.wander:((n.def.obj||n.def.draw||n.def.still||sitN||G.ch>=5)?0:2);
+  if(wr&&!busy&&!n.moving){n.wt=(n.wt==null?1+R()*2.5:n.wt)-dt/1000;if(n.wt<=0){n.wt=1.1+R()*2.6;const d=pick(['up','down','left','right']);n.dir=d;const [dx,dy]=DIRS[d],nx=n.x+dx,ny=n.y+dy;if(Math.abs(nx-n.hx)<=wr&&Math.abs(ny-n.hy)<=wr&&isFree(nx,ny)&&!noWander(nx,ny)){n.fx=n.x;n.fy=n.y;n.x=nx;n.y=ny;n.t=0;n.moving=true}}}
   else if(n.def.look){n.wt-=dt/1000;if(n.wt<=0){n.wt=2.5+R()*4;const dx=G.x-n.x,dy=G.y-n.y;if(Math.abs(dx)+Math.abs(dy)<=3)n.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');else n.dir=R()<.7?n.hd:pick(['left','right','down'])}}}
  for(const p of PARTS){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=p.g*dt;p.life-=dt}PARTS=PARTS.filter(p=>p.life>0);
  for(const pr of PROJ){if(clock-pr.t0>=pr.dur){pr.done=1;pr.res()}}PROJ=PROJ.filter(p=>!p.done);

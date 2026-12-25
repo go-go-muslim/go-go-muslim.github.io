@@ -65,6 +65,7 @@ async function settingsPanel(){
  <div class="row"><button id="s_gm1">${T('− 1 hour')}</button><button id="s_gp1">${T('+ 1 hour')}</button><button id="s_gnx">${T('Next prayer time ⏭')}</button></div>
  <label>${T('Length of a full game day')}<select id="s_dl">${[30,45,60,90,120,180].map(n=>opt(String(n),fmt(`{n} minutes`,{n}),String(S.daylen||60))).join('')}</select></label>
  <label>${T('Adhan in the game: Bilal on the minaret')}<select id="s_ga">${opt('on',tr('On'),S.gadhan===false?'off':'on')}${opt('off',tr('Off'),S.gadhan===false?'off':'on')}</select></label>
+ <label>${T('Your own voice for the two takbirs in the game')}</label><div class="row"><button id="s_rec">${T('● Record')}</button><button id="s_rp">${T('▶ Listen')}</button><button id="s_rx">${T('Remove')}</button></div><label>${T('…or choose a sound file')}<input id="s_tf" type="file" accept="audio/*"></label><p id="s_ts">${T(takbirBlob?'Your takbirs are saved.':'Not recorded yet: the game uses your adhan recording, an Arabic voice or a melody.')}</p>
  <label>${T('Length of the two takbirs in your adhan recording')}<select id="s_tk">${[8,10,12,14,16,20].map(n=>opt(String(n),fmt('{n} seconds',{n}),String(S.tkSec||14))).join('')}</select></label>
  <label>${T('Day and night light (game clock)')}<select id="s_tn">${opt('on',tr('On'),S.tint?'on':'off')}${opt('off',tr('Off'),S.tint?'on':'off')}</select></label>
  <p>${T('The village, the sky and the telescopes follow the game clock. The adhan pause follows your real clock.')}</p>
@@ -78,6 +79,10 @@ async function settingsPanel(){
  $('#s_gnx').onclick=()=>{if(!G)return;initClock();const [k,t]=nextPrayer();advanceBy(((t-G.gm)%1440+1440)%1440+.5);if(k!=='sunrise')GC.pend=k;showGT()};
  $('#s_lang').addEventListener('change',()=>{setLang(v('#s_lang'));relang=true;if(keyWait){const w=keyWait;keyWait=null;w('b')}});
  $('#s_f').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;adhanBlob=f;adhanBuf=null;try{await IDB.put('adhan',f);$('#s_fs').textContent=tr('Saved:')+' '+f.name}catch(err){$('#s_fs').textContent=tr('Loaded for this session (could not store it in this browser):')+' '+f.name}});
+ $('#s_rec').onclick=()=>takbirRecord($('#s_rec'),$('#s_ts'));
+ $('#s_rp').onclick=async()=>{if(!takbirBlob){$('#s_ts').textContent=tr('Not recorded yet: the game uses your adhan recording, an Arabic voice or a melody.');return}await playMyTakbir()};
+ $('#s_rx').onclick=async()=>{takbirBlob=null;takbirBuf=null;try{await IDB.del('takbir')}catch(e){}$('#s_ts').textContent=tr('Recording removed.')};
+ $('#s_tf').addEventListener('change',async e=>{const f=e.target.files[0];if(f)await saveTakbir(f,$('#s_ts'))});
  $('#s_rm').onclick=async()=>{adhanBlob=null;adhanBuf=null;try{await IDB.del('adhan')}catch(e){}$('#s_fs').textContent=tr('Recording removed.')};
  let prev=false;$('#s_t').onclick=async()=>{if(prev)return;prev=true;audioInit();pan.hidden=true;const src=await adhanPhrases('dhuhr',false);try{src&&src.stop()}catch(e){}$('#adh').hidden=true;pan.hidden=false;prev=false};
  let wantNew=false;$('#s_new').onclick=()=>{wantNew=true;if(keyWait){const w=keyWait;keyWait=null;w('b')}};

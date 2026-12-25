@@ -102,12 +102,15 @@
   "features/people2.js",
   "graphics/cast-data.js",
   "features/cast.js",
-  "graphics/staff-data.js",
   "world/hospital2.js",
   "world/village2-data.js",
   "world/village2.js",
   "world/quarter2.js",
   "world/souk2.js",
+  "features/my-takbir.js",
+  "world/kitchen.js",
+  "features/iqama.js",
+  "features/daily-people.js",
   "world/map-fixes.js"
  ],
  "test": [

@@ -85,7 +85,7 @@ async function drissHelp(){
  await say(`The doctor arrives with a nurse and a stretcher. He kneels down, listens to Ammi Driss's heart, and frowns.`);
  await say(`His heart is very weak. We must take him to the hospital — now.`,DOC);
  await say(`Gently, they lift Ammi Driss onto the stretcher and carry him to the ambulance. Lalla Fatima goes with them.`);
- await fadeOut();G.f.drissHosp=1;G.f.docHere=0;G.f.drissInER=1;loadMap('hosp0',7,13,'down');refreshNpcs(true);await fadeIn();
+ await fadeOut();G.f.drissHosp=1;G.f.docHere=0;G.f.drissInER=1;loadMap('hosp0',...hp(7,13),'down');refreshNpcs(true);await fadeIn();
  await say(`At the hospital, in the emergency room...`);
  await say(`We are doing everything we can. Now everything is in the hands of Allah. Go home, Hamza, and make du'a for him.`,DOC);
  await say(`Thank you, my son. You ran so fast. May Allah reward you.`,`Lalla Fatima`);
