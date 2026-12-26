@@ -1,7 +1,7 @@
 
 /* ---- debug: reachability + overlays ---- */
 window.__D={G:()=>G,MAPS,loadMap,refreshNpcs,npcs:()=>npcs,
- entries(id){const E=[];const T={arafah:[[9,10]],bedroom:[[4,5]],dream:[[7,9]],haram:[[10,16]],home:[[6,6]],mina:[[9,10]]};if(T[id])E.push(...T[id]);for(const k in MAPS){for(const w of MAPS[k].warps)if(w.to===id)E.push([w.tx,w.ty])}return E},
+ entries(id){const E=[];const T={arafah:[[9,10]],bedroom:[[4,5]],dream:[[7,9]],haram:[[10,16]],home:[[6,6]],mina:[[9,10]]};if(T[id])E.push(...T[id]);for(const k in MAPS){for(const w of MAPS[k].warps)if(w.to===id)E.push(w.tx<0?[-w.tx,-w.ty]:REMAP[id]?REMAP[id](w.tx,w.ty):[w.tx,w.ty])}return E},
  reach(id,extra){const save=G.map,sx=G.x,sy=G.y;G.map=id;G.x=-99;G.y=-99;refreshNpcs();const m=MAPS[id];
   const block=(x,y)=>{if(x<0||y<0||x>=m.w||y>=m.h)return true;if(!WALK.has(m.t[y][x]))return true;const n=npcs.find(n=>n.x===x&&n.y===y);return !!(n&&!n.def.wander)};
   const E=this.entries(id).concat(extra||[]);const seen=new Set(),q=[];for(const [x,y] of E){if(!block(x,y)){seen.add(x+','+y);q.push([x,y])}}

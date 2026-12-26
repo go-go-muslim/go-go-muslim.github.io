@@ -20,8 +20,8 @@ async function teacherTalk(){const T_=`Ms. Salma`;
 async function readerTalk(){await say(pick([`(The old man looks up from his mushaf and smiles.) I have read the Qur'an every day for sixty years, and each time I find something new.`,`The Prophet ﷺ said: "The best of you are those who learn the Qur'an and teach it." (Bukhari 5027)`,`Sit with the Qur'an a little every day, my son. A little that lasts is better than a lot that stops.`]),`Old Hajj Abdallah`)}
 async function omarTalk(){await say(`Hamza! Play football with us! Kick it!`,`Omar`);
  const a=await ask(`Kick the ball?`,[`Kick!`,`Maybe later`]);if(a)return;
- hideDlg();const [bx,by]=mePix();sfx('sel');await throwArc('ball',[bx+8,by+12],[54,174],760,30);
- sfx('crash');shake(500,2);flash('#ffffff',100);G.f.window=1;applyDyn();puff(54,176,18,['#cfefff','#a8daf5','#ffffff','#6b4a2e'],.07,.0004,800,1);
+ hideDlg();const [bx,by]=mePix();sfx('sel');await throwArc('ball',[bx+8,by+12],[WIN_X,WIN_Y],760,30);
+ sfx('crash');shake(500,2);flash('#ffffff',100);G.f.window=1;applyDyn();puff(WIN_X,WIN_Y+2,18,['#cfefff','#a8daf5','#ffffff','#6b4a2e'],.07,.0004,800,1);
  emote('omar','!',1600);emote('me','sweat',3000);await sleep(800);
  G.f._jout=1;refreshNpcs(true);sfx('door');emote('josephOut','anger',9000);anim('josephOut','shake',9000);await walkNpc('josephOut','d',300);
  await say(`MY WINDOW!!! WHO DID THIS?!`,`Mr. Joseph`);hideDlg();

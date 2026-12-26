@@ -103,15 +103,18 @@
   "graphics/cast-data.js",
   "features/cast.js",
   "world/hospital2.js",
-  "world/village2-data.js",
-  "world/village2.js",
   "world/quarter2.js",
   "world/souk2.js",
   "features/my-takbir.js",
   "world/kitchen.js",
   "features/iqama.js",
   "features/daily-people.js",
-  "world/map-fixes.js"
+  "world/map-fixes.js",
+  "graphics/cast2-data.js",
+  "features/cast2.js",
+  "world/mosque3.js",
+  "world/souk3.js",
+  "world/village3.js"
  ],
  "test": [
   "test-mocks.js",

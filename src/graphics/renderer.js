@@ -14,7 +14,7 @@ function render(){
  const f=Math.floor(clock/550)%2;
  if(m.paint){if(IMG.atlas)paintedObjs(m);const im=IMG[m.paint.img];if(im)g.drawImage(im,m.paint.sx,m.paint.sy,m.w*32,m.h*32,-cx,-cy,mw,mh)}
  else{if(!m.pre&&IMG.atlas)buildPre(m);if(m.pre)g.drawImage(m.pre,-cx,-cy,mw,mh)}
- if(m.id==='village'&&G.f.window&&!has('sidq')&&SP.brokenWin)g.drawImage(SP.brokenWin,47.5-cx,168-cy,13,12);
+ if(m.id==='village'&&G.f.window&&!has('sidq')&&SP.brokenWin)g.drawImage(SP.brokenWin,WIN_X-6.5-cx,WIN_Y-6-cy,13,12);
  fxBefore(cx,cy);
  const list=[];
  for(const o of (m.objs||[])){list.push({y:o.y,draw:()=>{if(o.crop)g.drawImage(o.c,0,0,Math.min(o.c.width,48),o.c.height,o.x-o.w/2-cx,o.y-o.h-cy,o.w,o.h);else g.drawImage(o.c,o.x-o.w/2-cx,o.y-o.h-cy,o.w,o.h)}})}

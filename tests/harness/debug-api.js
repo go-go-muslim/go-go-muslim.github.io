@@ -2,3 +2,4 @@ window.__S={QD,qassimTalk,qassimDream,qassimFajr,strongman,MAPS,busy:()=>busy,CU
 /* debug only: answer every quiz correctly (window.__AUTOQ=1) so long scenes can be filmed */
 {const _q=quiz;quiz=async(q,opts,ok,right,wrong,name)=>{if(!window.__AUTOQ)return _q(q,opts,ok,right,wrong,name);sfx('ok');await say(q,name);if(right)await say(right,name);return true}}
 Object.assign(window.__S,{NPCDEFS,choreAt,prayerWin,prayAlone,duePrayer,congregation,GPT,MAPS});
+Object.assign(window.__S,{vraw:(id,x,y,d)=>{LM_RAW=1;loadMap(id,x,y,d)},VM});
