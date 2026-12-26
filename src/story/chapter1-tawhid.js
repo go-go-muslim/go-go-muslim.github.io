@@ -58,7 +58,7 @@ async function birdsTalk(){if(G.ch===1&&G.f.stars&&!knows('razzaq')){
   await quiz(`So what should Hamza do for his own future?`,[`Nothing — food will fall from the sky.`,`Work hard, like the birds fly out, and trust Allah for the result.`],1,null,`The birds don't stay in their nests — they go out! Effort, then trust.`);
   await giveName('razzaq');return}
  await say(`Tweet tweet! The birds flutter away and land again a bit further.`)}
-async function bedTalk(){const f=G.f;if(G.map!=='bedroom')return say(`A neatly made bed.`);
+async function bedTalk(){const f=G.f;if(!inBedroom())return say(`A neatly made bed.`);
  if(G.ch===1&&f.stars&&f.creator&&!f.dream){const a=await ask(`Go to sleep?`,[`Yes`,`Not yet`]);if(a)return;
   await story([`At dinner, Grandpa told the story of Prophet Ibrahim — peace be upon him — and the idols of his people.`,`Hamza falls asleep... and dreams.`]);await go('dream',7,9,'up');return}
  const i=await ask(`Your bed. What do you want to do?`,[`Sleep until tomorrow (saves the game)`,`Just rest a little`,`Nothing`]);

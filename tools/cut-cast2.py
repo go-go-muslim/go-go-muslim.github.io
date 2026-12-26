@@ -8,7 +8,15 @@ from PIL import Image, ImageOps
 from scipy import ndimage as nd
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHEETS=[('main-characters.jpg',[('hamza',46),('dad',54),('mom',53),('grandpa',52),('imam',53),('bilal',54)]),
- ('other-characters.jpg',[('joseph',54),('fatima',51),('driss',52),('adam',46),('adamdad',55),('karim',47),('abololy',58)])]
+ ('other-characters.jpg',[('joseph',54),('fatima',51),('driss',52),('adam',46),('adamdad',55),('karim',47),('abololy',58)]),
+ ('medical-staff.jpg',[('docm',54),('docf',53),('nursef',53),('nursem',54),('param',54),('paraf',53)]),
+ ('merchants.jpg',[('butcher',54),('vegf',53),('spice',52),('bread',53),('carpet',54),('msemen',53)])]
+# colour variants for the crowds: (new name, from, hue shift, pick(h,s,v) -> recolour this pixel?)
+import colorsys
+VARIANTS=[('spice2','spice',.30,lambda h,s,v:abs(h-.075)<.085 and v<.82 and s>.28),
+ ('spice3','spice',.55,lambda h,s,v:abs(h-.075)<.085 and v<.82 and s>.28),
+ ('carpet2','carpet',.58,lambda h,s,v:(h>.9 or h<.03) and s>.35),
+ ('nursem2','nursem',.20,lambda h,s,v:abs(h-.42)<.09 and s>.15)]
 frames={};ORDER=[]
 for fname,rows in SHEETS:
   im=ImageOps.exif_transpose(Image.open(os.path.join(ROOT,'tools/src-art',fname))).convert('RGB')
@@ -38,6 +46,18 @@ for fname,rows in SHEETS:
         cr=Image.fromarray(cells[c]).crop((bx0,by0,bx1,by1))
         sm=cr.resize((max(1,round(cr.width*F)),max(1,round(cr.height*F))),Image.LANCZOS)
         al=np.array(sm);al[...,3]=np.where(al[...,3]>110,255,0);frames[(name,c)]=Image.fromarray(al)
+for nn,src,dh,pick in VARIANTS:
+  ORDER.append(nn)
+  for c in range(9):
+    arr=np.array(frames[(src,c)]).copy();h0,w0=arr.shape[:2]
+    for yy in range(h0):
+      for xx in range(w0):
+        r_,g_,b_,a_=arr[yy,xx]
+        if not a_ or yy<h0*(.40 if src=='spice' else .28): continue
+        h,s,v=colorsys.rgb_to_hsv(r_/255,g_/255,b_/255)
+        if pick(h,s,v):
+          rr,gg,bb=colorsys.hsv_to_rgb((h+dh)%1,s,v);arr[yy,xx,:3]=[int(rr*255),int(gg*255),int(bb*255)]
+    frames[(nn,c)]=Image.fromarray(arr)
 # pack
 x=0;y=0;rowh=0;rects={};out=[]
 for name in ORDER:

@@ -68,9 +68,13 @@ function VM(x,y){const k=x+','+y;if(VM_TABLE[k])return VM_TABLE[k].slice();
 /* loadMap: the old code's village squares are converted; a save made with this village is not */
 let LM_RAW=0;
 /* every redrawn map converts the old code's squares to its own */
-const REMAP={village:VM};if(typeof MQ==='function')REMAP.mosque=MQ;if(typeof SK==='function')REMAP.souk=SK;
-{const _lm=loadMap;loadMap=function(id,x,y,dir){if(x!=null&&x<0){x=-x;y=-y}else if(REMAP[id]&&!LM_RAW&&x!=null){[x,y]=REMAP[id](x,y)}LM_RAW=0;const r=_lm(id,x,y,dir);if(G&&G.f)G.f.v3=1;return r}}
+const REMAP={village:VM};if(typeof MQ==='function')REMAP.mosque=MQ;if(typeof SK==='function')REMAP.souk=SK;if(typeof HM3==='function')REMAP.home=HM3;
+/* the old bedroom and kitchen maps are rooms of the one house now */
+const ALIAS=typeof BR3==='function'?{bedroom:['home',BR3],kitchen:['home',KT3]}:{};const HOMEIDS=new Set(['home','bedroom','kitchen']);
+{const _lm=loadMap;loadMap=function(id,x,y,dir){let raw=LM_RAW;LM_RAW=0;if(raw&&HOMEIDS.has(id)&&!(G&&G.f&&G.f.v4))raw=0;
+ if(x!=null&&x<0){x=-x;y=-y}else if(ALIAS[id]){const [to,f]=ALIAS[id];if(!raw&&x!=null)[x,y]=f(x,y);id=to}else if(REMAP[id]&&!raw&&x!=null){[x,y]=REMAP[id](x,y)}
+ const r=_lm(id,x,y,dir);if(G&&G.f){G.f.v3=1;G.f.v4=1}return r}}
 /* NPCs: positions on a redrawn map go through its converter, except those already written for this village (nv) */
-for(const d of NPCDEFS){if(d.nv)continue;const at0=d.at;d.at=function(){const a=at0.apply(this,arguments);if(a&&REMAP[a[0]]&&!d.nv){const [x,y]=REMAP[a[0]](a[1],a[2]);return [a[0],x,y,...a.slice(3)]}return a}}
+for(const d of NPCDEFS){if(d.nv)continue;const at0=d.at;d.at=function(){const a=at0.apply(this,arguments);if(!a||d.nv)return a;if(ALIAS[a[0]]){const [to,f]=ALIAS[a[0]],[x,y]=f(a[1],a[2]);return [to,x,y,...a.slice(3)]}if(REMAP[a[0]]){const [x,y]=REMAP[a[0]](a[1],a[2]);return [a[0],x,y,...a.slice(3)]}return a}}
 /* the two village walkers follow routes written in new squares */
 for(const id of ['walkerA','walkerB']){const d=NPCDEFS.find(n=>n.id===id);if(!d)continue;for(let i=0;i<d.route.length;i++)d.route[i]=VM(d.route[i][0],d.route[i][1]);d.nv=1}

@@ -12,7 +12,7 @@ async function intro(){
  getUp(4,4,'down');await sleep(450);
  await say(`Come to the kitchen, quickly — your father and I are waiting for you!`,`Mom (from the kitchen)`);
  G.f.wake=1;
- await say(`(Walk with the arrow keys or the D-pad. Go out through the doorway at the bottom of your room.)`);
+ await say(`(Walk with the arrow keys or the D-pad. Go through the arched doorways to the living room.)`);
 }
 async function familyScene(){if(G.f.introDone)return;const mom=npcs.find(n=>n.id==='mom');
  if(mom)mom.dir='left';emote('mom','heart',1600);

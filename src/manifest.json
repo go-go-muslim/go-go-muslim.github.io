@@ -114,6 +114,9 @@
   "features/cast2.js",
   "world/mosque3.js",
   "world/souk3.js",
+  "graphics/home3-data.js",
+  "world/home3.js",
+  "features/cast3.js",
   "world/village3.js"
  ],
  "test": [
