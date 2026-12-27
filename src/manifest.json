@@ -126,7 +126,9 @@
   "graphics/sit2-data.js",
   "features/sit2.js",
   "features/facing.js",
-  "world/village3.js"
+  "world/village3.js",
+  "graphics/farm-data.js",
+  "world/fields3.js"
  ],
  "test": [
   "test-mocks.js",

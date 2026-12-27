@@ -261,8 +261,8 @@ setInterval(()=>{if(!dailyFree()||G.ch!==2)return;const f=G.f,gm=G.gm,p=GPT();
 
 /* ---------- weather on the outdoor maps: drought in the fields, then the rain ---------- */
 {const _fa=fxAfter;fxAfter=(cx,cy)=>{_fa(cx,cy);const m=MAPS[G.map];if(!m||!m.outdoor||!G.f)return;
- if(G.map==='fields'&&G.f.drought&&!G.f.istisqa){g.fillStyle='rgba(170,120,50,.35)';g.fillRect(24*16-cx,9*16-cy,10*16,4*16);g.strokeStyle='rgba(90,60,30,.5)';g.lineWidth=.5;
-  for(let i=0;i<14;i++){const x=24*16+(i*23)%160-cx,y=9*16+(i*13)%64-cy;g.beginPath();g.moveTo(x,y);g.lineTo(x+4,y+2);g.lineTo(x+3,y+5);g.stroke()}}
+ if(G.map==='fields'&&G.f.drought&&!G.f.istisqa){g.fillStyle='rgba(170,120,50,.42)';g.fillRect(4*16-cx,17*16-cy,16*16,7*16);g.strokeStyle='rgba(90,60,30,.5)';g.lineWidth=.5;
+  for(let i=0;i<40;i++){const x=4*16+(i*23)%256-cx,y=17*16+(i*13)%112-cy;g.beginPath();g.moveTo(x,y);g.lineTo(x+4,y+2);g.lineTo(x+3,y+5);g.stroke()}}
  if(G.f.rainDay===G.day&&G.gm>=GPT().dhuhr-60){g.fillStyle='rgba(60,70,90,.18)';g.fillRect(0,0,160,144);g.strokeStyle='rgba(200,225,255,.6)';g.lineWidth=.6;
   for(let i=0;i<60;i++){const x=(i*37+clock*.12)%170-5,y=(i*53+clock*.35)%150-6;g.beginPath();g.moveTo(x,y);g.lineTo(x-1.6,y+5);g.stroke()}}}}
 

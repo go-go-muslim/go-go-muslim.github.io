@@ -1,5 +1,5 @@
 """Reachability audit: on every map, at several story moments, can every NPC, door and object be reached?
-(The fenced sheep in the fields are unreachable on purpose.)"""
+(The fenced sheep, cows and calf in the fields are unreachable on purpose.)"""
 # Run with the dev server running (node tools/dev-server.js), then:
 #   pip install playwright && python -m playwright install chromium
 #   python tests/reachability.py 

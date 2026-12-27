@@ -17,7 +17,7 @@ JS = r"""
 async()=>{
  const T=window.__T, log=[]; const G=()=>T.G();
  const at=(m,x,y)=>{T.loadMap(m,x,y,'down')};
- const st=(l)=>{sw();const r=window.__D.all().filter(s=>!/^fields: (NPC sheep\d@[\d,]+( \| )?)+$/.test(s));return log.push(l+' | ch='+G().ch+' cards='+G().cards.length+' names='+G().names.length+' map='+G().map+(r.length?'\n   REACH: '+r.join(' ;; '):''))};
+ const st=(l)=>{sw();const r=window.__D.all().filter(s=>!/^fields: (NPC (sheep|cow|calf)\d@[\d,]+( \| )?)+$/.test(s));return log.push(l+' | ch='+G().ch+' cards='+G().cards.length+' names='+G().names.length+' map='+G().map+(r.length?'\n   REACH: '+r.join(' ;; '):''))};
  T.setTitle(false);T.setLang(window.__LANG);const sw=()=>T.sweep();
  await T.intro(); T.loadMap('home',5,2,'up'); await T.momTalk(); st('intro'); log.push('REGION-ARRIVALS '+T.REGIONS.map(r=>{const [m,x,y]=r[2];const ok=window.__D?1:1;const M=T.MAPS[m];return m+':'+(M.t[y]&&'.,:FzfkygYc'.includes(M.t[y][x])?'ok':'BLOCKED '+M.t[y][x])}).join(' '));
  at('hill',6,4); await T.grandpaTalk(); await T.scopeTalk(); st('stars');
