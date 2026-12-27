@@ -57,7 +57,7 @@ function drawNpc(n,x,y,f){const d=n.def;let ox=0,oy=0,rot=0;
  let head=y-17;const sitting=n.sit||(typeof d.sit==='function'?d.sit():d.sit);if(d.draw){d.draw(x,y);head=y-4}else if(!sitting)drawShadow(x,y,d.obj?6:5.5);
  if(d.draw){}else if(d.obj){const kind=typeof d.obj==='function'?d.obj():d.obj;const img=objSpr(kind,(n.moving||(n.anim&&n.anim.k==='wag'&&clock<n.anim.until))?Math.floor(clock/120)%2:f,d.w||'');head=y-(d.big?21:11);
   if(rot){g.save();g.translate(x+8,y+15);g.rotate(rot);g.drawImage(img,-8,-15);if(d.big)g.drawImage(objSpr('idol',0),-8,-25);g.restore()}else{g.drawImage(img,x+ox,y+oy);if(d.big)g.drawImage(objSpr('idol',0),x+ox,y-10+oy)}}
- else{const L=typeof d.look==='function'?d.look():d.look;head=drawChar(L,sitting?(typeof sitting==='string'?sitting:'down'):n.dir,n.moving,((n.x+n.y)&1)+Math.min(n.t,.999),x,y,ox,oy,sitting?1:0)}
+ else{const L=typeof d.look==='function'?d.look():d.look;head=drawChar(L,sitting?(n.talkSit||(typeof sitting==='string'?sitting:'down')):n.dir,n.moving,((n.x+n.y)&1)+Math.min(n.t,.999),x,y,ox,oy,sitting?1:0)}
  if(n.emote&&clock<n.emote.until)drawEmote(n.emote.k,x+3+ox,head+oy,clock-n.emote.t0);
  else if(d.bang&&d.bang())drawEmote('!',x+3,head-(Math.floor(clock/420)%2),999);
  /* ✦ a Name of Allah can be discovered here: a small golden star with a soft glow, right on the

@@ -121,6 +121,7 @@
   "graphics/hill3-data.js",
   "world/hill3.js",
   "features/cast3.js",
+  "features/facing.js",
   "world/village3.js"
  ],
  "test": [
