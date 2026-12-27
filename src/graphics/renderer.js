@@ -12,7 +12,7 @@ function render(){
  if(clock<SHAKE.until){cx+=rint(-SHAKE.mag,SHAKE.mag);cy+=rint(-SHAKE.mag,SHAKE.mag)}
  cx=Math.round(cx*2)/2;cy=Math.round(cy*2)/2;
  const f=Math.floor(clock/550)%2;
- if(m.paint){if(IMG.atlas)paintedObjs(m);const im=IMG[m.paint.img];if(im)g.drawImage(im,m.paint.sx,m.paint.sy,m.w*32,m.h*32,-cx,-cy,mw,mh)}
+ if(m.paint){if(m.skyDraw)m.skyDraw(cx,cy);if(IMG.atlas)paintedObjs(m);const im=IMG[m.paint.img];if(im)g.drawImage(im,m.paint.sx,m.paint.sy,m.w*32,m.h*32,-cx,-cy,mw,mh)}
  else{if(!m.pre&&IMG.atlas)buildPre(m);if(m.pre)g.drawImage(m.pre,-cx,-cy,mw,mh)}
  if(m.id==='village'&&G.f.window&&!has('sidq')&&SP.brokenWin)g.drawImage(SP.brokenWin,WIN_X-6.5-cx,WIN_Y-6-cy,13,12);
  fxBefore(cx,cy);

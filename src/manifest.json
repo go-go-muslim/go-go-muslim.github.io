@@ -118,6 +118,8 @@
   "world/home3.js",
   "graphics/hosp3-data.js",
   "world/hosp3.js",
+  "graphics/hill3-data.js",
+  "world/hill3.js",
   "features/cast3.js",
   "world/village3.js"
  ],
