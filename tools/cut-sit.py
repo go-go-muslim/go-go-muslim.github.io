@@ -7,15 +7,18 @@ from PIL import Image, ImageOps
 from scipy import ndimage as nd
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHEETS=[('sit-main.jpg',[('hamza',46),('dad',54),('mom',53),('grandpa',52),('imam',53),('bilal',54)]),
- ('sit-other.jpg',[('joseph',54),('fatima',51),('driss',52),('adam',46),('adamdad',55),('karim',47),('abololy',58)])]
+ ('sit-other.jpg',[('joseph',54),('fatima',51),('driss',52),('adam',46),('adamdad',55),('karim',47),('abololy',58)]),
+ ('sit-merchants.jpg',[('butcher',54),('vegf',53),('spice',52),('bread',53),('carpet',54),('msemen',53)])]
+# sheets with more columns: which columns hold the 6 poses (the merchants sheet starts with a standing figure)
+COLS={'sit-merchants.jpg':(8,[1,2,3,4,5,6])}
 frames={};ORDER=[]
 for fn,rows in SHEETS:
   im=ImageOps.exif_transpose(Image.open(os.path.join(ROOT,'tools/src-art',fn))).convert('RGB');a=np.array(im).astype(int);H,W=a.shape[:2]
   r,g,b=a[...,0],a[...,1],a[...,2];fg=nd.binary_opening(~((r>150)&(b>150)&(g<120)&(abs(r-b)<90)),iterations=1)
-  cw,ch=W/6,H/len(rows)
+  ncol,use=COLS.get(fn,(6,[0,1,2,3,4,5]));cw,ch=W/ncol,H/len(rows)
   for ri,(name,target) in enumerate(rows):
     ORDER.append(name);cells=[]
-    for c in range(6):
+    for c in use:
       x0,y0,x1,y1=int(c*cw),int(ri*ch),int((c+1)*cw),int((ri+1)*ch)
       m=fg[y0:y1,x0:x1];lab,n=nd.label(m);sz=nd.sum(m,lab,range(1,n+1));k=int(np.argmax(sz))+1;mm=lab==k
       for j in range(1,n+1):
@@ -28,6 +31,19 @@ for fn,rows in SHEETS:
     for c,im2 in enumerate(cells):
       sm=im2.resize((max(1,round(im2.width*F)),max(1,round(im2.height*F))),Image.LANCZOS);al=np.array(sm);al[...,3]=np.where(al[...,3]>110,255,0)
       frames[(name,c)]=Image.fromarray(al)
+import colorsys
+for nn,src,dh,pick,ytop in [('spice2','spice',.30,lambda h,s,v:abs(h-.075)<.085 and v<.82 and s>.28,.52),('spice3','spice',.55,lambda h,s,v:abs(h-.075)<.085 and v<.82 and s>.28,.52),
+  ('carpet2','carpet',.58,lambda h,s,v:(h>.9 or h<.03) and s>.35,.38)]:
+  ORDER.append(nn)
+  for c in range(6):
+    arr=np.array(frames[(src,c)]).copy();h0=arr.shape[0]
+    for yy in range(int(h0*ytop),h0):
+      for xx in range(arr.shape[1]):
+        r_,g_,b_,a_=arr[yy,xx]
+        if not a_: continue
+        h,s,v=colorsys.rgb_to_hsv(r_/255,g_/255,b_/255)
+        if pick(h,s,v): rr,gg,bb=colorsys.hsv_to_rgb((h+dh)%1,s,v);arr[yy,xx,:3]=[int(rr*255),int(gg*255),int(bb*255)]
+    frames[(nn,c)]=Image.fromarray(arr)
 x=0;y=0;rects={};pl=[]
 for name in ORDER:
   x=0;rh=0
