@@ -116,6 +116,8 @@
   "world/souk3.js",
   "graphics/home3-data.js",
   "world/home3.js",
+  "graphics/hosp3-data.js",
+  "world/hosp3.js",
   "features/cast3.js",
   "world/village3.js"
  ],

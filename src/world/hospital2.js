@@ -46,7 +46,8 @@ delete MAPS.hosp2;
 MAPS.souk.warps=MAPS.souk.warps.filter(w=>w.to!=='hosp0');{const [x,y]=hp(41,21);warp(MAPS.souk,7,5,'hosp0',x,y-1,'up')}
 {const r=REGIONS.find(x=>x[0]==='Souk & Hospital');if(r)r[1]=['souk','hosp0','hosp1']}
 /* the painted floors, enlarged once with smoothing */
-ARTP.then(()=>Promise.all(Object.values(HOSP).map(H=>loadImg(H.img+'_src',H.src).then(()=>{const s=IMG[H.img+'_src'];if(!s)return;
+/* replaced by hosp3.js: the old painted plan is no longer loaded */
+if(0)ARTP.then(()=>Promise.all(Object.values(HOSP).map(H=>loadImg(H.img+'_src',H.src).then(()=>{const s=IMG[H.img+'_src'];if(!s)return;
  const c=mkc(H.W*32,H.H*32),x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(s,0,0,s.width*HSC,s.height*HSC);IMG[H.img]=c}))));
 
 /* ---------- patients in bed: a head on the pillow, under the bed's own blanket ---------- */

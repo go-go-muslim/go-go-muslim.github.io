@@ -68,7 +68,7 @@ function VM(x,y){const k=x+','+y;if(VM_TABLE[k])return VM_TABLE[k].slice();
 /* loadMap: the old code's village squares are converted; a save made with this village is not */
 let LM_RAW=0;
 /* every redrawn map converts the old code's squares to its own */
-const REMAP={village:VM};if(typeof MQ==='function')REMAP.mosque=MQ;if(typeof SK==='function')REMAP.souk=SK;if(typeof HM3==='function')REMAP.home=HM3;
+const REMAP={village:VM};if(typeof MQ==='function')REMAP.mosque=MQ;if(typeof SK==='function')REMAP.souk=SK;if(typeof HM3==='function')REMAP.home=HM3;if(typeof HQ0==='function'){REMAP.hosp0=HQ0;REMAP.hosp1=HQ1}
 /* the old bedroom and kitchen maps are rooms of the one house now */
 const ALIAS=typeof BR3==='function'?{bedroom:['home',BR3],kitchen:['home',KT3]}:{};const HOMEIDS=new Set(['home','bedroom','kitchen']);
 {const _lm=loadMap;loadMap=function(id,x,y,dir){let raw=LM_RAW;LM_RAW=0;if(raw&&HOMEIDS.has(id)&&!(G&&G.f&&G.f.v4))raw=0;
