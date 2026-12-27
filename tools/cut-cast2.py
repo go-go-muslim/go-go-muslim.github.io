@@ -16,7 +16,8 @@ import colorsys
 VARIANTS=[('spice2','spice',.30,lambda h,s,v:abs(h-.075)<.085 and v<.82 and s>.28),
  ('spice3','spice',.55,lambda h,s,v:abs(h-.075)<.085 and v<.82 and s>.28),
  ('carpet2','carpet',.58,lambda h,s,v:(h>.9 or h<.03) and s>.35),
- ('nursem2','nursem',.20,lambda h,s,v:abs(h-.42)<.09 and s>.15)]
+ ('nursem2','nursem',.20,lambda h,s,v:abs(h-.42)<.09 and s>.15),
+ ('brahim','adamdad',-.17,lambda h,s,v:abs(h-.25)<.1 and s>.2)]
 frames={};ORDER=[]
 for fname,rows in SHEETS:
   im=ImageOps.exif_transpose(Image.open(os.path.join(ROOT,'tools/src-art',fname))).convert('RGB')

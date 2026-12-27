@@ -33,7 +33,7 @@ for fn,rows in SHEETS:
       frames[(name,c)]=Image.fromarray(al)
 import colorsys
 for nn,src,dh,pick,ytop in [('spice2','spice',.30,lambda h,s,v:abs(h-.075)<.085 and v<.82 and s>.28,.52),('spice3','spice',.55,lambda h,s,v:abs(h-.075)<.085 and v<.82 and s>.28,.52),
-  ('carpet2','carpet',.58,lambda h,s,v:(h>.9 or h<.03) and s>.35,.38)]:
+  ('carpet2','carpet',.58,lambda h,s,v:(h>.9 or h<.03) and s>.35,.38),('brahim','adamdad',-.17,lambda h,s,v:abs(h-.25)<.1 and s>.2,.38)]:
   ORDER.append(nn)
   for c in range(6):
     arr=np.array(frames[(src,c)]).copy();h0=arr.shape[0]
