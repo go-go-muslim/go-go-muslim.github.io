@@ -18,10 +18,7 @@ async function trainPurity(){PR.dress='casual';PR.view='fig';PR.pose='stand';PR.
  await quiz(`What should Hamza wear to pray?`,[`Clean clothes that cover at least from the navel to the knees.`,`Only his swimming shorts.`,`It doesn't matter at all.`],0,`Yes. For boys and men: at least from the navel to the knees. For girls and women: the whole body except the face and the hands. Wearing your best clothes is even better (7:31).`,`Covering the body properly is a condition of the prayer.`,BIL);
  /* 4. time */
  PR.title=`4 · The prayer time`;PR.view='sky';PR.extra=skyTime('dawn');
- await quiz(`The sky is getting light but the sun hasn't risen yet. Which prayer's time is it?`,[`Fajr`,`Dhuhr`,`Isha`],0,null,`Look again: it's before sunrise — the dawn prayer.`,BIL);
- PR.extra=skyTime('sunset');
- await quiz(`The sun has just set and the sky is still red. Which prayer's time is it?`,[`Asr`,`Maghrib`,`Isha`],1,null,`Maghrib means "sunset" — its time starts right after the sun sets.`,BIL);
- await quiz(`Can Hamza pray Dhuhr before its time has started?`,[`Yes, to get it done early.`,`No — each prayer has its own time.`],1,`Exactly: "Prayer has been prescribed for the believers at fixed times." (4:103) The game's adhan follows the real times of your city.`,`A prayer prayed before its time is not valid. Think again.`,BIL);
+ await say(`Each prayer has its own time, announced by the adhan: "Prayer has been prescribed for the believers at fixed times." (4:103) You will learn the five times little by little at the mosque.`,BIL);
  /* 5. qibla, then the white qamis and kufi (lessons/qibla-scene.js) */
  await qiblaLesson();
  /* 6. intention */
@@ -46,11 +43,8 @@ async function trainPrayer(){PR.dress='qamis';PR.view='fig';PR.pose='stand';PR.f
  await quiz(`Which picture shows the hands placed as in the hadith?`,[`A`,`B`,`C`],0,`Correct: the right hand over the left. (Many Malikis in Morocco pray with their arms at their sides — both practices are known. Follow your teacher.)`,[``,`Look carefully: in B the LEFT hand is on top.`,`In C the arms are crossed up on the shoulders — that's not it.`],IMM);
  PR.view='fig';
  /* Fatiha */
- PR.title=`Al-Fatiha`;PR.sub=`Al-ḥamdu lillāhi rabbi l-ʿālamīn`;PR.hl=[];
- await say(`In every rak'ah we recite al-Fatiha. "There is no prayer for whoever does not recite the Opening of the Book." (Bukhari 756) Let's put it in order.`,IMM);
- await say(RAW(tr(recite(FATIHA[0]))+mean(FATIHA[0])),IMM);
- await orderChallenge(FATIHA,`Which verse comes next?`,IMM,async i=>{PR.sub=FATIHA[i][1];await say(RAW(tr(recite(FATIHA[i]))+mean(FATIHA[i])),IMM)});
- await say(`Then we say "Amin", and in the first two rak'ahs we add another surah — for example al-Ikhlas.`,IMM);
+ PR.title=`Al-qiyam (standing)`;PR.sub='';PR.hl=[];
+ await say(`Standing, we recite al-Fatiha in every rak'ah — "There is no prayer for whoever does not recite the Opening of the Book." (Bukhari 756) — then another surah. You will learn them by heart in your lessons at the mosque.`,IMM);
  /* ruku */
  PR.title=`Ar-rukuʿ (bowing)`;PR.sub=`Subḥāna Rabbiya l-ʿAẓīm`;await toPose('ruku',800);
  hl([{p:[78,51],r:7,label:`Back straight and level`},{p:[71,66],r:5,label:`Hands on the knees`,ly:70}]);
@@ -58,15 +52,20 @@ async function trainPrayer(){PR.dress='qamis';PR.view='fig';PR.pose='stand';PR.f
  picks((i,x)=>miniFig(['rukuHigh','ruku','rukuRound'][i],x,80,.6));PR.hl=[];
  await quiz(`Which picture shows a correct ruku'?`,[`A`,`B`,`C`],1,null,[`In A he has barely bent down.`,``,`In C the back is rounded and the head hangs down.`],IMM);
  PR.view='fig';
+ PR.hl=[];await quiz(`In ruku', what do you say?`,[`Subhana Rabbiya l-'Azim`,`Subhana Rabbiya l-A'la`,`Rabbana wa laka l-hamd`],0,`Yes: "Subhana Rabbiya l-'Azim" — Glory be to my Lord, the Most Great. In sujud we will say "Subhana Rabbiya l-A'la".`,`In ruku' we glorify Allah, the Most Great: "Subhana Rabbiya l-'Azim".`,IMM);
  /* rising */
- PR.title=`Al-iʿtidal (rising)`;PR.sub=`Samiʿa Llāhu li-man ḥamidah`;await toPose('itidal',800);hl([{p:[70,40],r:9,label:`Stand up straight and still`}]);
- await quiz(`While rising from ruku', what do you say?`,[`Allahu Akbar`,`Sami'a Allahu liman hamidah`,`As-salamu 'alaykum`],1,`Yes: "Allah hears the one who praises Him." Then, standing straight: "Rabbana wa laka l-hamd" — Our Lord, all praise is Yours. (Bukhari 796)`,`Listen to the words above the picture.`,IMM);
- PR.sub=`Rabbanā wa laka l-ḥamd`;await sleep(400);
+ PR.title=`Al-iʿtidal (rising)`;PR.sub=`Samiʿa Llāhu li-man ḥamidah`;PR.hl=[];await toPose('ruku',300);
+ await say(`While rising from ruku', say "Sami'a Allahu liman hamidah" — Allah hears the one who praises Him.`,IMM);
+ await toPose('itidal',1800);PR.sub=`Rabbanā wa laka l-ḥamd`;hl([{p:[70,40],r:9,label:`Stand up straight and still`}]);
+ await say(`Once you are standing straight and still, say "Rabbana wa laka l-hamd" — Our Lord, all praise is Yours. (al-Bukhari 789)`,IMM);
+ await quiz(`While rising from ruku', what do you say?`,[`Allahu Akbar`,`Sami'a Allahu liman hamidah`,`As-salamu 'alaykum`],1,null,`Listen to the words above the picture.`,IMM);
+ await quiz(`And once you stand straight, what do you say?`,[`Rabbana wa laka l-hamd`,`Sami'a Allahu liman hamidah`,`Subhana Rabbiya l-A'la`],0,`Yes: "Rabbana wa laka l-hamd". "Sami'a Allahu liman hamidah" is said while rising, "Rabbana wa laka l-hamd" once standing.`,`"Sami'a Allahu liman hamidah" was said while rising. Standing, we praise our Lord.`,IMM);
  /* sujud */
  PR.title=`As-sujud (prostration)`;PR.sub=`Subḥāna Rabbiya l-Aʿlā`;PR.hl=[];PR.opt={hand:'flat'};await toPose('sujud',900);
  const parts=[{p:[93,87.5],r:6,label:`Forehead and nose`,lx:96,ly:60},{p:[80.5,87],r:4,label:`Both hands`,lx:104,ly:72},{p:[68,86],r:4.5,label:`Both knees`,lx:56,ly:62},{p:[55,87],r:4.5,label:`Toes of both feet`,lx:4,ly:72}];
  for(let i=0;i<parts.length;i++){hl(parts.slice(0,i+1));sfx('blip');await sleep(650)}
  await quiz(`On how many body parts do we prostrate?`,[`5`,`7`,`9`],1,`Seven: the forehead (with the nose), both hands, both knees and the toes of both feet. (Bukhari 812) We say "Subhana Rabbiya l-A'la" — Glory be to my Lord, the Most High. (Muslim 772)`,`Count again: forehead with nose, two hands, two knees, two feet.`,IMM);
+ PR.hl=[];await quiz(`In sujud, what do you say?`,[`Subhana Rabbiya l-A'la`,`Subhana Rabbiya l-'Azim`,`Rabbana wa laka l-hamd`],0,`Yes: "Subhana Rabbiya l-A'la" — Glory be to my Lord, the Most High. (Muslim 772)`,`In sujud, the lowest position, we glorify Allah, the Most High: "Subhana Rabbiya l-A'la".`,IMM);
  /* sitting */
  PR.title=`Sitting between the two prostrations`;PR.sub=`Rabbi ghfir lī`;PR.hl=[];PR.opt={};await toPose('jalsa',900);hl([{p:[66,74],r:8,label:`Sit calmly`}]);
  await quiz(`Between the two prostrations, we...`,[`sit up calmly and ask Allah's forgiveness: "Rabbi ghfir li".`,`jump straight into the second prostration.`],0,`Yes. (Abu Dawud 874) Calm in every position is essential: the Prophet ﷺ told a man who rushed his prayer, "Go back and pray, for you have not prayed." (Bukhari 757)`,`Rushing breaks the calm (tuma'nina) that the prayer needs.`,IMM);
@@ -75,23 +74,13 @@ async function trainPrayer(){PR.dress='qamis';PR.view='fig';PR.pose='stand';PR.f
  PR.title=`At-tashahhud`;PR.sub=`At-taḥiyyātu lillāh`;PR.opt={finger:1};await toPose('tash',900);
  hl([{p:[87,76],r:5,label:`Right index finger pointing`,ly:62},{p:[78,80],r:4,label:`Hands on the thighs`,lx:8,ly:60}]);
  await say(`In the sitting at the end, put your hands on your thighs. Close the fingers of the right hand and point with the index finger. (Muslim 580)`,IMM);
- picks((i,x)=>kneeHand(x,54,i));PR.hl=[];
- await quiz(`Which picture shows the right hand in the tashahhud?`,[`A`,`B`,`C`],0,null,[``,`In B all the fingers are spread — close them and point only the index.`,`In C it's the thumb that is raised, not the index finger.`],IMM);
- PR.view='fig';PR.hl=[];
- await say(`Now the words of the tashahhud, as Ibn Mas'ud learned them from the Prophet ﷺ. (Bukhari 831)`,IMM);
- await say(recite(TASH[0]),IMM);
- await orderChallenge(TASH,`What comes next in the tashahhud?`,IMM,async i=>{PR.sub=TASH[i][1]});
- await say(`In the last sitting we add the prayer upon the Prophet ﷺ: "Allahumma salli 'ala Muhammad wa 'ala ali Muhammad, kama sallayta 'ala Ibrahim wa 'ala ali Ibrahim, innaka Hamidun Majid..." (Bukhari 3370)`,IMM);
+ await quiz(`In the tashahhud, how is the right hand?`,[`The fingers closed, the index finger pointing`,`All the fingers spread open`,`The thumb raised up`],0,`Yes: the right hand closed, the index finger pointing. (Muslim 580)`,[``,`Close the fingers and point only with the index.`,`It's the index finger that points, not the thumb.`],IMM);
+ PR.hl=[];await say(`The words of the tashahhud, "At-tahiyyatu lillah...", and the prayer upon the Prophet ﷺ — you will learn them by heart in your lessons at the mosque.`,IMM);
  /* taslim */
  PR.title=`At-taslim`;PR.sub=`As-salāmu ʿalaykum wa raḥmatu llāh`;PR.opt={turn:1};hl([{p:[69,44],r:8,label:`Turn the head to the right`}]);
  await quiz(`How do we end the prayer?`,[`Turn the head to the right saying "As-salamu 'alaykum wa rahmatullah".`,`Simply stand up and walk away.`,`Say "Allahu Akbar" one last time.`],0,`Yes — and many also turn to the left saying it again.`,`The prayer ends with the salam.`,IMM);
  PR.opt={};PR.hl=[];
- /* sorting: pillars, sunnah, recommended */
- PR.title=`Pillars, Sunnah and recommended acts`;PR.sub='';PR.view='fig';await toPose('stand',600);
- await say(`Some parts of the prayer are pillars: without them the prayer isn't valid. Others are Sunnah, and others are recommended. Let's sort them, following the Maliki school taught in Morocco. (Other schools classify a few of them differently — for example, Hanbalis count the tasbih of ruku' as obligatory.)`,IMM);
- const CAT=[`Pillar`,`Sunnah`,`Recommended`];
- const ITEMS=[[`The opening "Allahu Akbar" (takbirat al-ihram)`,0],[`Reciting al-Fatiha`,0],[`The ruku' and the sujud, done calmly`,0],[`The final salam`,0],[`Reciting another surah after al-Fatiha`,1],[`Saying "Sami'a Allahu liman hamidah"`,1],[`The tashahhud`,1],[`Raising the hands with the opening takbir`,2],[`Saying "Subhana Rabbiya l-'Azim" in ruku'`,2]];
- for(const [it,c] of ITEMS){await quiz(RAW(tr(`Pillar, Sunnah or recommended?`)+'\n— '+tr(it)),CAT,c,null,c===0?`Without this one, the prayer is not valid — it's a pillar.`:c===1?`It's a confirmed Sunnah in the Maliki school: very important, but not a pillar.`:`It's recommended: rewarded, but not a pillar.`,IMM)}
+ PR.title='';PR.sub='';PR.view='fig';await toPose('stand',600);
  /* full practice */
  PR.title=`Practice: tahiyyat al-masjid`;PR.sub='';
  await say(`Last challenge: you have just come into the mosque. Before sitting down, pray the two rak'ahs of tahiyyat al-masjid with me — the greeting of the mosque. Choose each next position.`,IMM);

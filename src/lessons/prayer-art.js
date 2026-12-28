@@ -22,7 +22,10 @@ function paFrame(pose){const casual=PR.dress==='casual',o=PR.opt||{};
  return {stand:'m11',itidal:'m22',takbir:'m12',ruku:'m21',sujud:'m24',rukuHigh:'m41',rukuRound:'m42'}[pose]||'m11'}
 const PA_X=60,PA_Y=128,PA_S=.56;               /* where Hamza stands in the side view, and his size */
 function paNow(){const to=paFrame(PR.pose);if(!PR.from||!PR.fromName)return to;const k=Math.min(1,(clock-PR.t0)/PR.dur),from=paFrame(PR.fromName);
- const low=p=>p==='sujud';if(low(PR.pose)!==low(PR.fromName))return k<.34?from:k<.68?'m23':to;return k<.5?from:to}
+ const low=p=>p==='sujud',up=p=>['stand','itidal','qiyam','takbir'].includes(p);
+ if(low(PR.pose)!==low(PR.fromName))return k<.34?from:k<.68?'m23':to;
+ if((PR.pose==='ruku'&&up(PR.fromName))||(PR.fromName==='ruku'&&up(PR.pose)))return k<.34?from:k<.68?'m41':to;   /* half-way up (or down) */
+ return k<.5?from:to}
 const _toPose=toPose;
 toPose=async function(p,ms=700){PR.fromName=PR.pose;return _toPose(p,ms)};
 
@@ -95,4 +98,4 @@ const PA_SCR=document.getElementById('scr');
 const _setCutPA=setCut;
 setCut=function(d,o){PA_SCR&&PA_SCR.classList.remove('dtop');return _setCutPA(d,o)};
 const _prSceneTop=prScene;
-prScene=function(){const f=_prSceneTop();return t=>{PA_SCR&&PA_SCR.classList.toggle('dtop',PR.view==='fig');f(t)}};
+prScene=function(){const f=_prSceneTop();return t=>{PA_SCR&&PA_SCR.classList.toggle('dtop',PR.view==='fig'||(PR.view==='qibla'&&!!W.bilHold));f(t)}};
