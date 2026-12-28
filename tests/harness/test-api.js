@@ -5,7 +5,7 @@ window.__T.sleepNight=sleepNight;window.__T.jumuaKhutba=jumuaKhutba;window.__T.c
 Object.assign(window.__T,{brahimTalk,mehdiTalk,grandpaInvite,grandpaShrineTalk,roosterTalk,hmadTalk,sahirTalk,TILE_TALK,readerTalk:NPCDEFS.find(n=>n.id==='reader').talk,imanAdd});
 Object.assign(window.__T,{imamShahada,darsTalk,DARS,darihBattle,lessonRun,SHURUT,ch1Ready,CH1N,knows:(n)=>knows(n)});
 Object.assign(window.__T,{scopeText,gnomonText,GPT,advanceBy,setClock,nightNeed,waitForNight,initClock,useScope});
-Object.assign(window.__T,{drissCollapse,drissHelp,janazaDay,istisqaMorning,tvNews,kusufEvent,bikeToSchool,goToBed,teacherCalls,visitSick,sellerTalk,congregation,salatDone,SELLERS,PATIENTS,
+Object.assign(window.__T,{drissCollapse,drissHelp,drissVisit,drissDeath,janazaDay,istisqaMorning,tvNews,kusufEvent,bikeToSchool,goToBed,teacherCalls,visitSick,sellerTalk,congregation,salatDone,SELLERS,PATIENTS,
  npcDef:id=>NPCDEFS.find(n=>n.id===id),sweep2:()=>{WDAYS.forEach(tr);Object.values(HLABEL).forEach(tr)}});
 Object.assign(window.__T,{qassimTalk,qassimDream,qassimFajr,qasStep:async()=>{G.f.soukVisit=(G.f.soukVisit||0)+1;await qassimTalk()},
  qasSweep:async()=>{for(const id of ['qassim','gymrack','saad'])await NPCDEFS.find(n=>n.id===id).talk()}});

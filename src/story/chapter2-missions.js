@@ -21,7 +21,7 @@ const drissLying=lyingDraw(LK.driss);
  const t0=d.talk;d.talk=async()=>{if(G.f.drissFell)return say(`Ammi Driss doesn't answer. He is breathing, but very weakly. Quick — fetch Lalla Fatima and get help!`);return t0()};
  d.sit=()=>G.f.drissFell?0:'down'}
 {const d=NPCDEFS.find(n=>n.id==='fatima');
- d.at=()=>{const f=G.f;if(f.drissHelp&&!f.drissHosp)return['village',14,13,'right'];if(G.ch>=2||f.drissDied)return['driss',1,5,'down'];return null};
+ d.at=()=>{const f=G.f;if(f.drissHelp&&!f.drissHosp)return['village',14,13,'right'];if(f.drissICU&&!f.drissDied&&drissDay())return null;if(G.ch>=2||f.drissDied)return['driss',1,5,'down'];return null};
  d.sit=()=>G.f.drissHelp&&!G.f.drissHosp?'right':'down';
  d.bang=()=>(G.f.drissFell&&!G.f.drissHelp)||(G.f.janazaPrayed&&!has('janaza'));
  const t0=d.talk;d.talk=async()=>{if(G.f.drissFell&&!G.f.drissHelp)return drissHelp();if(G.f.drissFell&&!G.f.drissDied)return say(`Driss is in good hands, my son. Make du'a for him.`,`Lalla Fatima`);return t0()};fatimaTalk=d.talk}
@@ -64,7 +64,7 @@ N('tv',{still:1,at:()=>['home',6,2,'down'],draw:(x,y)=>{const c=G.f.tvOn?SP.tvOn
  talk:async()=>G.f.istisqa&&!G.f.tvNews?tvNews():say(pick([`A cartoon about the stars and the planets.`,`The weather forecast: sunny all week.`,`A documentary about the bees. "And your Lord inspired the bee..." (16:68)`]))});
 
 /* ---------- 1. after the prayer lessons ---------- */
-async function salatDone(){G.f.salatDay=G.day;await codeReveal(0,3)}
+async function salatDone(){G.f.salatDay=G.day;G.f.salatGm=G.gm;await codeReveal(0,3)}
 
 /* ---------- 2. Ammi Driss ---------- */
 async function drissCollapse(){G.f.drissFell=1;refreshNpcs(true);
@@ -90,13 +90,31 @@ async function drissHelp(){
  await say(`We are doing everything we can. Now everything is in the hands of Allah. Go home, Hamza, and make du'a for him.`,DOC);
  await say(`Thank you, my son. You ran so fast. May Allah reward you.`,`Lalla Fatima`);
  imanAdd(2,`helping someone in need`);
- await fadeOut();G.f.drissInER=0;loadMap('home',6,6,'up');refreshNpcs(true);if(G.gm<1140)advanceBy(1140-G.gm);await fadeIn();
+ /* he stays about a week in intensive care (first floor of the hospital), where Hamza can visit him */
+ await fadeOut();G.f.drissInER=0;G.f.drissICU=1;G.f.drissHospDay=G.day;loadMap('home',6,6,'up');refreshNpcs(true);await fadeIn();
+ await say(`Hamza tells his parents everything. Mom holds him close.`);
+ await say(`You did exactly what a believer should do, habibi. Tomorrow you can visit him at the hospital: the Prophet ﷺ said that whoever visits a sick person is in the garden of Paradise until he comes back. (Muslim 2568)`,`Mom`);
+ saveGame()}
+/* about a week later, in the evening at home */
+async function drissDeath(){G.f.drissICU=0;refreshNpcs(true);
  await say(`That evening, the phone rings. Dad listens in silence, then slowly puts it down.`);
  await say(`Inna lillahi wa inna ilayhi raji'un. Ammi Driss passed away at the hospital, a little while ago.`,`Dad`);
- emote('me','sweat',1500);await say(`Hamza's eyes fill with tears. Only a few hours ago, he was sitting on his bench.`);
+ emote('me','sweat',1500);await say(`Hamza's eyes fill with tears. Only a few days ago, he was smiling at him from his hospital bed.`);
  await say(`Cry if you need to, habibi. When his son Ibrahim died, the Prophet ﷺ wept and said: "The eyes shed tears and the heart grieves, but we say only what pleases our Lord." (al-Bukhari 1303)`,`Mom`);
  await say(`The funeral prayer will be tomorrow, after Dhuhr, at the mosque. We will go together, the three of us: your father, you and me.`,`Grandpa`);
  G.f.drissDied=1;G.f.janazaDay=G.day+1;refreshNpcs(true);saveGame()}
+/* Ammi Driss in intensive care during his week at the hospital (placed in world/hosp3.js), Lalla Fatima beside him by day */
+async function drissVisit(){const f=G.f;
+ if(f.drissVisited===G.day)return say(`Ammi Driss sleeps, very pale. A machine beeps softly beside him.`);
+ const first=!f.drissVisited;f.drissVisited=G.day;
+ await say(`Ammi Driss slowly opens his eyes and smiles when he sees Hamza.`);
+ await say(`Hamza... my little hero. Lalla Fatima told me how fast you ran.`,`Ammi Driss`);
+ if(first){await say(`Hamza puts his hand on the old man's hand and says the du'a the Prophet ﷺ said for the sick: "Allahumma Rabba n-nas, adhhibi l-ba's, ishfi anta sh-Shafi, la shifa'a illa shifa'uk, shifa'an la yughadiru saqama." (al-Bukhari 5743)`);imanAdd(2,`visiting the sick`)}
+ else await say(`Hamza stays a little while beside him, and makes du'a for him again.`);
+ await say(`Ameen... May Allah reward you, my son.`,`Ammi Driss`)}
+const drissDay=()=>{const p=GPT();return G.gm>=p.sunrise&&G.gm<p.maghrib};
+N('drissICU',{still:1,at:()=>null,talk:drissVisit});
+N('fatimaICU',{look:LK.fatima,still:1,at:()=>null,talk:async()=>say(`Thank you for coming, my son. Seeing you makes him happy.`,`Lalla Fatima`)});
 /* Ammi Driss in the emergency room, just for that scene */
 N('drissER',{draw:patientDraw('#9a9a9a'),still:1,at:()=>G.f.drissInER?['hosp0',1,1,'down']:null,talk:async()=>say(`Ammi Driss sleeps, very pale. A machine beeps softly beside him.`)});
 N('fatimaER',{look:LK.fatima,still:1,at:()=>G.f.drissInER?['hosp0',2,2,'left']:null,talk:async()=>say(`Thank you, my son. You ran so fast.`,`Lalla Fatima`)});
@@ -252,8 +270,11 @@ congregation=async function(k){const I=IMM2;
 
 /* ---------- when the missions start (the game clock decides) ---------- */
 setInterval(()=>{if(!dailyFree()||G.ch!==2)return;const f=G.f,gm=G.gm,p=GPT();
- if(has('salat')&&f.salatDay==null)f.salatDay=G.day;
- if(has('khushu')&&!f.drissFell&&f.salatDay!=null&&G.day>f.salatDay&&G.map==='village'&&gm>=p.sunrise+60&&gm<p.maghrib-30){run(drissCollapse);return}
+ if(has('salat')&&f.salatDay==null){f.salatDay=G.day;f.salatGm=gm}
+ /* Ammi Driss falls ill about an hour after Dhuhr, once the prayer lesson is done (the same day if it ended before then) */
+ if(!f.drissFell&&f.salatDay!=null&&(G.day>f.salatDay||(f.salatGm!=null&&f.salatGm<p.dhuhr+60))&&G.map==='village'&&gm>=p.dhuhr+60&&gm<p.maghrib-30){run(drissCollapse);return}
+ /* after about a week in the hospital, the phone call in the evening at home */
+ if(f.drissICU&&!f.drissDied&&G.day>=f.drissHospDay+6&&['home','bedroom'].includes(G.map)&&gm>=p.maghrib&&gm<bedtime()-10){run(drissDeath);return}
  if(f.drissDied&&!f.janazaGo&&(G.day>f.janazaDay||(G.day===f.janazaDay&&gm>=p.dhuhr+15))){run(janazaDay);return}
  if(f.istisqaDay&&!f.istisqaGo&&(G.day>f.istisqaDay||(G.day===f.istisqaDay&&gm>=p.sunrise+40))){run(istisqaMorning);return}
  if(f.istisqa&&!f.tvNews&&G.day>f.rainDay&&G.map==='home'&&gm>=p.sunrise&&gm<bedtime()-30){run(tvNews);return}
@@ -270,10 +291,10 @@ setInterval(()=>{if(!dailyFree()||G.ch!==2)return;const f=G.f,gm=G.gm,p=GPT();
 {const _o=objectives;objectives=function(){if(G.ch!==2)return _o();const f=G.f,o=[];
  if(!has('taharah'))o.push('Learn wudu with Uncle Bilal at the fountain inside the mosque.');
  else if(!has('salat'))o.push("Answer Imam Yusuf's questions about the five prayers.");
- else if(!has('khushu'))o.push('Check on Anas at the back of the mosque.');
- else if(!f.drissFell)o.push('Mission 2 — tomorrow: go about your day in the village (and keep an eye on Ammi Driss).');
+ else if(!has('khushu')&&!f.drissFell)o.push('Check on Anas at the back of the mosque.');
+ else if(!f.drissFell)o.push('Mission 2: after Dhuhr, go about your day in the village (and keep an eye on Ammi Driss).');
  else if(!f.drissHelp)o.push('Run to the house of Ammi Driss in the quarter (south) and fetch Lalla Fatima!');
- else if(!f.drissDied)o.push('Ammi Driss is in the hospital. Make du\'a for him.');
+ else if(!f.drissDied)o.push('Ammi Driss is in the hospital (first floor, intensive care). Visit him and make du\'a for him.');
  else if(!f.janazaPrayed)o.push('Tomorrow after Dhuhr: the funeral prayer of Ammi Driss at the mosque (Dad and Grandpa will come for you).');
  else if(!has('janaza'))o.push('Comfort Lalla Fatima in the house of Ammi Driss.');
  else if(!f.drought)o.push('Mission 3: visit Ilyas in his cornfield on Fields Road (east).');

@@ -59,4 +59,9 @@ function HQ1(x,y){const t=HQ1_T[x+','+y];return t?t.slice():hqSnap('hosp1',Math.
  set('fatimaER',()=>G.f.drissInER?['hosp0',4,5,'left']:null);
  set('st_nurseT',()=>['hosp0',15,5,'down']);set('st_mnurse',()=>['hosp0',13,11,'left']);set('st_para',()=>['hosp0',8,13,'right']);
  set('st_docF',()=>['hosp1',19,11,'down']);
- [['pr_icu1',2,'#9a9a9a'],['pr_icu2',5,'#2b1d14'],['pr_icu3',8,'#5a3a2a']].forEach(([id,bx,hair])=>set(id,()=>['hosp1',bx,16,'down'],headOnPillow(hair,8,-10.9)))}
+ [['pr_icu1',2,'#9a9a9a'],['pr_icu2',5,'#2b1d14'],['pr_icu3',8,'#5a3a2a']].forEach(([id,bx,hair])=>set(id,()=>['hosp1',bx,16,'down'],headOnPillow(hair,8,-10.9)));
+ /* Ammi Driss's week in intensive care: he takes the first bed, Lalla Fatima sits beside him by day */
+ const icu=()=>G.f.drissICU&&!G.f.drissDied;
+ {const d=NPCDEFS.find(n=>n.id==='pr_icu1');if(d){const a=d.at;d.at=()=>icu()?null:a()}}
+ set('drissICU',()=>icu()?['hosp1',2,16,'down']:null,headOnPillow('#e8e8e8',8,-10.9));
+ set('fatimaICU',()=>icu()&&drissDay()?['hosp1',1,17,'up']:null)}

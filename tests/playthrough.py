@@ -29,7 +29,7 @@ async()=>{
  at('home',7,4); await T.momTalk(); at('village',12,8); await T.omarTalk(); await T.josephTalk(); await T.teacherTalk(); await T.drissTalk(); st('side1');
  at('mosque',6,4); await T.imamTalk(); st('tawhid->ch2');
  await T.bilalTalk(); await T.imamTalk(); await T.anasTalk(); st('khushu');
- await T.salatDone(); at('village',15,15); await T.drissCollapse(); await T.drissHelp(); await T.janazaDay(); at('driss',1,6); await T.fatimaTalk(); st('janaza');
+ await T.salatDone(); at('village',15,15); await T.drissCollapse(); await T.drissHelp(); at('hosp1',2,17); await T.drissVisit(); await T.drissVisit(); await T.drissDeath(); await T.janazaDay(); at('driss',1,6); await T.fatimaTalk(); st('janaza');
  at('fields',27,7); await T.ilyasTalk(); at('mosque',6,4); await T.imamTalk(); await T.istisqaMorning(); at('fields',27,7); await T.ilyasTalk(); st('istisqa');
  for(const k of Object.keys(T.SELLERS)) await T.sellerTalk(k); for(const p of T.PATIENTS) await T.visitSick(p[0],p[4]); for(const id of ['nurse','doctor','tv','stall0','buyer0']) await T.npcDef(id).talk(); await T.congregation('asr'); await T.bikeToSchool(); await T.teacherCalls(); await T.goToBed(); T.sweep2(); st('daily life');
  at('souk',23,5); await T.qasSweep(); for(let i=0;i<5;i++) await T.qasStep(); await T.qassimDream(); await T.qassimFajr(); await T.qasSweep(); st('strongman');
