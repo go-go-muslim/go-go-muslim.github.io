@@ -74,7 +74,9 @@ async function trainPrayer(){PR.dress='qamis';PR.view='fig';PR.pose='stand';PR.f
  PR.title=`At-tashahhud`;PR.sub=`At-taḥiyyātu lillāh`;PR.opt={finger:1};await toPose('tash',900);
  hl([{p:[87,76],r:5,label:`Right index finger pointing`,ly:62},{p:[78,80],r:4,label:`Hands on the thighs`,lx:8,ly:60}]);
  await say(`In the sitting at the end, put your hands on your thighs. Close the fingers of the right hand and point with the index finger. (Muslim 580)`,IMM);
- await quiz(`In the tashahhud, how is the right hand?`,[`The fingers closed, the index finger pointing`,`All the fingers spread open`,`The thumb raised up`],0,`Yes: the right hand closed, the index finger pointing. (Muslim 580)`,[``,`Close the fingers and point only with the index.`,`It's the index finger that points, not the thumb.`],IMM);
+ picks((i,x)=>kneeHand(x,54,i));PR.hl=[];
+ await quiz(`Which picture shows the right hand in the tashahhud?`,[`A`,`B`,`C`],0,`Yes: the right hand closed, the index finger pointing. (Muslim 580)`,[``,`In B all the fingers are spread — close them and point only the index.`,`In C it's the thumb that is raised, not the index finger.`],IMM);
+ PR.view='fig';
  PR.hl=[];await say(`The words of the tashahhud, "At-tahiyyatu lillah...", and the prayer upon the Prophet ﷺ — you will learn them by heart in your lessons at the mosque.`,IMM);
  /* taslim */
  PR.title=`At-taslim`;PR.sub=`As-salāmu ʿalaykum wa raḥmatu llāh`;PR.opt={turn:1};hl([{p:[69,44],r:8,label:`Turn the head to the right`}]);
