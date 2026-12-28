@@ -60,6 +60,7 @@ async function settingsPanel(){
  <label>${T('Your own adhan recording (MP3 / WAV, stays in this browser)')}<input id="s_f" type="file" accept="audio/*"></label><p id="s_fs">${T(adhanBlob?'A custom adhan is saved.':'No recording: a soft chime plays with each phrase.')}</p>
  <div class="row"><button id="s_t">${T('Preview adhan')}</button><button id="s_rm">${T('Remove recording')}</button></div>
  <label>${T('Sound effects')}<select id="s_snd">${opt('on',tr('On'),S.sound?'on':'off')}${opt('off',tr('Off'),S.sound?'on':'off')}</select></label>
+ <label>${T('Game view')}<select id="s_zm">${[[.6,'Very wide'],[.8,'Wide'],[1,'Normal'],[1.2,'Close'],[1.4,'Closer'],[1.6,'Very close']].map(([v,t])=>opt(String(v),tr(t),String(S.zoom||1))).join('')}</select></label>
  <label>${T('Text speed')}<select id="s_sp">${[['slow','Slow'],['normal','Normal'],['fast','Fast']].map(([v,t])=>opt(v,tr(t),S.speed)).join('')}</select></label>
  <h3>${T('GAME CLOCK')}</h3><p id="s_gt"></p>
  <div class="row"><button id="s_gm1">${T('− 1 hour')}</button><button id="s_gp1">${T('+ 1 hour')}</button><button id="s_gnx">${T('Next prayer time ⏭')}</button></div>
@@ -71,7 +72,7 @@ async function settingsPanel(){
  <p>${T('The village, the sky and the telescopes follow the game clock. The adhan pause follows your real clock.')}</p>
  <div class="row"><button id="s_new">${T('Start a new game')}</button></div>`;
  pan.hidden=false;pan.scrollTop=0;const v=id=>$(id).value;let relang=false;
- const apply=()=>{S.city=v('#s_city');$('#s_cus').hidden=S.city!=='custom';S.lat=parseFloat(v('#s_lat'))||0;S.lon=parseFloat(v('#s_lon'))||0;S.method=v('#s_m');S.asr=v('#s_asr');S.adhan=v('#s_ad')==='on';S.pause=+v('#s_p');S.early=+v('#s_e');S.sound=v('#s_snd')==='on';S.speed=v('#s_sp');S.tint=v('#s_tn')==='on';S.daylen=+v('#s_dl')||60;S.gadhan=v('#s_ga')==='on';S.tkSec=+v('#s_tk')||14;store(SET_KEY,S);showGT()};
+ const apply=()=>{S.city=v('#s_city');$('#s_cus').hidden=S.city!=='custom';S.lat=parseFloat(v('#s_lat'))||0;S.lon=parseFloat(v('#s_lon'))||0;S.method=v('#s_m');S.asr=v('#s_asr');S.adhan=v('#s_ad')==='on';S.pause=+v('#s_p');S.early=+v('#s_e');S.sound=v('#s_snd')==='on';S.speed=v('#s_sp');S.zoom=+v('#s_zm')||1;S.tint=v('#s_tn')==='on';S.daylen=+v('#s_dl')||60;S.gadhan=v('#s_ga')==='on';S.tkSec=+v('#s_tk')||14;store(SET_KEY,S);showGT()};
  pan.querySelectorAll('select,input:not([type=file])').forEach(e=>e.addEventListener('change',apply));
  const showGT=()=>{const el=$('#s_gt');if(!el||!G)return;initClock();const [k,t]=nextPrayer();el.textContent=fmt(tr('Game time {t} · day {d} · next: {p} {h}'),{t:HM(G.gm),d:G.day||1,p:pName(k),h:HM(t)})};showGT();
  $('#s_gm1').onclick=()=>{if(!G)return;initClock();G.gm=Math.max(0,G.gm-60);showGT()};

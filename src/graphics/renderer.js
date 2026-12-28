@@ -8,7 +8,9 @@ function render(){
  if(CUT&&!CUT.overlay){CUT.draw(clock-CUT.t0);drawFlash();return}
  const m=MAPS[G.map];if(!m)return;
  const [ppx,ppy]=mePix();
- const mw=m.w*16,mh=m.h*16;let cx=mw<=160?(mw-160)/2:clamp(ppx-72,0,mw-160),cy=mh<=144?(mh-144)/2:clamp(ppy-64,0,mh-144);
+ /* the view setting: the world is drawn closer or farther (S.zoom), the HUD stays the same size */
+ const Z=S.zoom||1,VW=160/Z,VH=144/Z;g.setTransform(2*Z,0,0,2*Z,0,0);ZFILL=Z!==1?[VW,VH]:null;
+ const mw=m.w*16,mh=m.h*16;let cx=mw<=VW?(mw-VW)/2:clamp(ppx-(VW/2-8),0,mw-VW),cy=mh<=VH?(mh-VH)/2:clamp(ppy-(VH/2-8),0,mh-VH);
  if(clock<SHAKE.until){cx+=rint(-SHAKE.mag,SHAKE.mag);cy+=rint(-SHAKE.mag,SHAKE.mag)}
  cx=Math.round(cx*2)/2;cy=Math.round(cy*2)/2;
  const f=Math.floor(clock/550)%2;
@@ -34,6 +36,7 @@ function render(){
  if(m.dim){const dv=m.dim();if(dv){g.fillStyle=`rgba(6,18,12,${dv})`;g.fillRect(0,0,160,144)}}
  if(m.night||m.dream){g.fillStyle=m.dream?'rgba(120,60,140,.18)':'rgba(10,16,58,.42)';g.fillRect(0,0,160,144);if(m.night){for(let i=0;i<10;i++){const sx=(i*37+11)%160,sy=(i*17)%30;if((i+Math.floor(clock/700))%4){g.fillStyle='#fff';g.fillRect(sx,sy,1,1)}}if(G.ch===3&&!G.f.sawm){g.fillStyle='#fff7d0';g.beginPath();g.arc(118,14,6,0,7);g.fill();g.fillStyle='#0f1a45';g.beginPath();g.arc(121,12,6,0,7);g.fill()}}}
  else if(S.tint)dayTint(m);
+ g.setTransform(2,0,0,2,0,0);ZFILL=null;
  drawClockHud();
  if(G&&G.ch>=1&&G.ch<6&&!onTitle){const v=G.iman==null?50:G.iman,x0=111,y0=3;g.fillStyle='rgba(43,33,53,.82)';g.fillRect(x0,y0,46,10);
   g.fillStyle='#fff';g.font='bold 4px sans-serif';g.fillText(tr('Iman')+' · '+tr(imanLevel()),x0+2,y0+4.5);g.fillStyle='#555';g.fillRect(x0+2,y0+6,42,2.4);
