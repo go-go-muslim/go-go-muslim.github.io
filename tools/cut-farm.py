@@ -38,17 +38,32 @@ def grid(name,cols,rows):
   return out
 def scaled(im,s):return im.resize((max(1,round(im.width*s)),max(1,round(im.height*s))),Image.LANCZOS)
 OUT={}
-# ---- animals: one row per animal, scale from the front view height ----
-A1=grid('farm-animals.jpg',6,6)
-for row,(nm,h) in zip(A1,[('cow',42),('calf',29),('goat',29),('donkey',42),('ram',32),('wolf',32)]):
+# ---- animals (Dec 28, in the people's style): one row per animal, scaled from the front view height ----
+A1=grid('farm-animals.jpg',6,6)            # cow, calf, goat, donkey, ram, (wolf, unused)
+for row,(nm,h) in zip(A1,[('cow',42),('calf',29),('goat',29),('donkey',42),('ram',32)]):
   s=h/row[0].height
   for i,im in enumerate(row):OUT[f'{nm}{i}']=scaled(im,s)
-A2=grid('farm-animals2.jpg',6,5)
-for row,(nm,h) in zip(A2,[('hen',17),('stork',38),('sdog',27),('scorp',14),('snake',14)]):
+A2=grid('farm-animals2.jpg',6,5)           # hen, stork, (sheepdog), scorpion, snake
+for row,(nm,h) in [(r,x) for r,x in zip(A2,[("hen",17),("stork",38),None,("scorp",14),("snake",15)]) if x]:
   s=h/row[0].height
   for i,im in enumerate(row):OUT[f'{nm}{i}']=scaled(im,s)
+A3=grid('farm-animals3.jpg',6,5)           # sheepdog, cat, sheep, wolf, rooster
+for row,(nm,h) in zip(A3,[('sdog',29),('cat',22),('sheep',29),('wolf',32),('rooster',23)]):
+  s=h/row[0].height
+  for i,im in enumerate(row):OUT[f'{nm}{i}']=scaled(im,s)
+# the thirsty dog: one row of 8 (front, back, side, walk, walk, lying thirsty, drinking, happy wagging)
+a=np.array(load('thirsty-dog.jpg')).astype(int);fg,mag=fgmask(a)
+lab,n=nd.label(fg);big=[];small=[]
+for i,sl in enumerate(nd.find_objects(lab)):
+  m=(lab==i+1)&fg;(big if m.sum()>1500 else small).append([sl,m])
+for sl,m in small:   # wag lines and drops join the nearest dog
+  cx=(sl[1].start+sl[1].stop)/2;b=min(big,key=lambda b:abs((b[0][1].start+b[0][1].stop)/2-cx));b[1]=b[1]|m
+parts=[(b[0][1].start,b[1]) for b in big]
+parts.sort(key=lambda p:p[0]);assert len(parts)==8,len(parts)
+T=[clean(a,m,mag) for _,m in parts];s=30/T[0].height
+for i,im in enumerate(T):OUT[f'tdog{i}']=scaled(im,s)
 # battle pictures (the danger battles draw their foe in a 48 x 48 box, i.e. 96 art px)
-OUT['wolfB']=scaled(A1[5][5],92/A1[5][5].width);OUT['scorpB']=scaled(A2[3][5],80/A2[3][5].width)
+OUT['wolfB']=scaled(A3[3][5],92/A3[3][5].width);OUT['scorpB']=scaled(A2[3][5],80/A2[3][5].width)
 # ---- vehicles and rocks: separate objects, matched by position ----
 a=np.array(load('farm-vehicles.jpg')).astype(int);fg,mag=fgmask(a)
 lab,n=nd.label(nd.binary_dilation(fg,iterations=14))
