@@ -128,7 +128,9 @@
   "features/facing.js",
   "world/village3.js",
   "graphics/farm-data.js",
-  "world/fields3.js"
+  "world/fields3.js",
+  "graphics/bike-data.js",
+  "features/bike-pickup.js"
  ],
  "test": [
   "test-mocks.js",

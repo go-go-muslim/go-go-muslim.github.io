@@ -20,7 +20,7 @@ function render(){
  for(const o of (m.objs||[])){list.push({y:(o.z!=null?o.z:o.y)-cy,draw:()=>{if(o.crop)g.drawImage(o.c,0,0,Math.min(o.c.width,48),o.c.height,o.x-o.w/2-cx,o.y-o.h-cy,o.w,o.h);else g.drawImage(o.c,o.x-o.w/2-cx,o.y-o.h-cy,o.w,o.h)}})}
  for(const n of npcs){const x=(n.fx+(n.x-n.fx)*n.t)*16-cx,y=(n.fy+(n.y-n.fy)*n.t)*16-cy;list.push({y:y+15,draw:()=>drawNpc(n,x,y,f)})}
  if(G.map==='haram'){const kx=10*16+8,ky=8*16+8,ls=[LK.pilgrim,LK.pilgrim3,LK.pilgrim2];for(let i=0;i<14;i++){const r=i%2?42:54,a=-(clock/(i%2?2400:2900))-i*(Math.PI*2/14),x=kx+Math.cos(a)*r-8-cx,y=ky+Math.sin(a)*r*.82-8-cy,vx=Math.sin(a),vy=-Math.cos(a),dir=Math.abs(vx)>Math.abs(vy)?(vx>0?'right':'left'):(vy>0?'down':'up');list.push({y:y+15,draw:()=>{drawShadow(x,y);drawChar(ls[i%3],dir,true,(clock/560+i*.37)%2,x,y)}})}}
- if(P.bed)list.push({y:LYING_Y-cy,draw:()=>drawLying(cx,cy)});else
+ if(P.bed)list.push({y:LYING_Y-cy,draw:()=>drawLying(cx,cy)});else if(!P.hide)
  list.push({y:ppy-cy+15,draw:()=>{const x=ppx-cx,y=ppy-cy;drawShadow(x,y);const head=drawChar(playerLook(),P.sit?P.sit:G.dir,P.moving,((G.x+G.y)&1)+Math.min(P.t,.999),x,y,0,0,P.sit?1:0);if(!P.moving&&tileAt(G.x,G.y)===','&&m.pre)g.drawImage(m.pre,G.x*32,G.y*32+18,32,14,x,y+9,16,7);if(P.emote&&clock<P.emote.until)drawEmote(P.emote.k,x+3,head,clock-P.emote.t0)}});
  list.sort((a,b)=>a.y-b.y).forEach(o=>o.draw());fxAfter(cx,cy);
  if(G.map==='school'&&SCH.board){g.save();g.fillStyle='rgba(244,242,228,.92)';g.font='bold 5px sans-serif';g.textAlign='center';g.fillStyle='#1d4fa0';g.font='bold 6px sans-serif';const t=tr(SCH.board);g.fillText(t,5.5*16-cx,1*16+12-cy,56);g.restore()}
