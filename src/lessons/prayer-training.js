@@ -81,7 +81,7 @@ async function trainPrayer(){PR.dress='qamis';PR.view='fig';PR.pose='stand';PR.f
  /* taslim */
  PR.title=`At-taslim`;PR.sub=`As-salāmu ʿalaykum wa raḥmatu llāh`;PR.opt={turn:1};hl([{p:[69,44],r:8,label:`Turn the head to the right`}]);
  await quiz(`How do we end the prayer?`,[`Turn the head to the right saying "As-salamu 'alaykum wa rahmatullah".`,`Simply stand up and walk away.`,`Say "Allahu Akbar" one last time.`],0,`Yes — and many also turn to the left saying it again.`,`The prayer ends with the salam.`,IMM);
- PR.opt={};PR.hl=[];
+ PR.hl=[];PR.opt={turn:2};await sleep(1400);PR.opt={};
  PR.title='';PR.sub='';PR.view='fig';await toPose('stand',600);
  /* full practice */
  PR.title=`Practice: tahiyyat al-masjid`;PR.sub='';
@@ -96,7 +96,7 @@ async function trainPrayer(){PR.dress='qamis';PR.view='fig';PR.pose='stand';PR.f
  await quiz(`After the second sujud of the second rak'ah, what comes next?`,[`The tashahhud, sitting`,`A third rak'ah`,`Leave the mat`],0,null,`Tahiyyat al-masjid has two rak'ahs — so now we sit for the tashahhud.`,IMM);
  PR.opt={finger:1};PR.sub=`At-taḥiyyātu lillāh`;await toPose('tash',700);
  await quiz(`And to finish?`,[`The salam`,`Another sujud`,`The takbir`],0,null,`We end with the salam.`,IMM);
- PR.opt={turn:1};PR.sub=`As-salāmu ʿalaykum wa raḥmatu llāh`;await sleep(900);PR.opt={};
+ PR.opt={turn:1};PR.sub=`As-salāmu ʿalaykum wa raḥmatu llāh`;await sleep(1000);PR.opt={turn:2};await sleep(1000);PR.opt={};
  await fadeOut();setCut(null);PR.title='';await fadeIn()}
 
 /* Arabic captions for the transliterated words (and identity in French) */

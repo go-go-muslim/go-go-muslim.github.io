@@ -21,9 +21,9 @@ function paDraw(k,X,Y,s,o={}){if(k.endsWith('!')){o=Object.assign({},o,{flip:1})
 function paFrame(pose){const casual=PR.dress==='casual',o=PR.opt||{},talk=Math.floor(clock/420)%2;
  if(casual)return /^6 ·/.test(PR.title)?'c13':'c11';
  if(pose==='qiyam')return PR.title===`Al-Fatiha`&&talk?'m14':'m13';
- /* the salam: Hamza faces us, so turning to HIS right is turning to OUR left (the sheet's frame turns to his left: mirrored) */
- if(o.turn)return o.turn===2?'m33':'m33!';
- if(pose==='tash'||pose==='taslim')return o.finger?(PR.sub===`At-taḥiyyātu lillāh`&&talk?'r23':'r22'):'r21';
+ /* the salam (the creator's frames): s1 to HIS right (our left), s2 to his left; the tashahhud hand: t1 */
+ if(o.turn)return o.turn===2?'s2':'s1';
+ if(pose==='tash'||pose==='taslim')return o.finger?'t1':'r21';
  if(pose==='jalsa')return 'r24';
  if(pose==='ruku')return PR.sub===`Subḥāna Rabbiya l-ʿAẓīm`&&talk?'r12':'r11';
  return {stand:'m11',itidal:'r14',takbir:'m12',sujud:'m24',rukuHigh:'m41',rukuRound:'m42'}[pose]||'m11'}
@@ -56,8 +56,8 @@ const PA_HL={
  'Stand up straight and still':['r14',.5,.5,12,92,72],
  'Forehead and nose':['m24',.9,.82,5,100,84],'Both hands':['m24',.68,.9,4,104,92],'Both knees':['m24',.34,.9,4.5,36,84],'Toes of both feet':['m24',.06,.9,4.5,4,92],
  'Sit calmly':['r24',.5,.55,14,92,72],
- 'Right index finger pointing':['r22',.47,.6,5,4,76],'Hands on the thighs':['r22',.7,.78,4,96,96],
- 'Turn the head to the right':['m33',.5,.2,9,92,72],
+ 'Right index finger pointing':['t1',.42,.74,5,4,76],'Hands on the thighs':['t1',.76,.78,4,96,96],
+ 'Turn the head to the right':['s1',.45,.22,10,92,72],
  'Heart':['c13',.42,.43,5]};
 const _hl=hl;
 hl=function(list){if(!PA.m11)return _hl(list);
