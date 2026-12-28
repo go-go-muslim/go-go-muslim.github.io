@@ -52,7 +52,7 @@ for i,c in enumerate(cells(load('wudu-bilal.jpg'),2,2)):
   ys,xs=np.where(c[...,3]>0);im=Image.fromarray(c).crop((xs.min(),ys.min(),xs.max()+1,ys.max()+1));s=170/im.height
   out[f'b{i}']=im.resize((round(im.width*s),round(im.height*s)),Image.LANCZOS)
 # the animation frames (Dec 28): 3 sheets of 4 x 4 (wudu2-a: water, hands, mouth, nose; wudu2-b: face, right arm,
-# left arm, head, with a stool to erase; wudu2-c: ears, right foot, left foot, ending), all at one scale so that the
+# left arm, head (redrawn barefoot and with no stool, Dec 28 evening); wudu2-c: ears, right foot, left foot, ending), all at one scale so that the
 # seated Hamza (c, row 4, cell 1) is 168 px tall. Keys f<sheet><row><col>; extra numbers: x of the feet, and the
 # leftmost point (where the hands reach towards the tap)
 EXTRA={}
@@ -60,7 +60,6 @@ frames={}
 for sh in 'abc':
   cs=cells(load(f'wudu2-{sh}.jpg'),4,4)
   for i,c in enumerate(cs):
-    if sh=='b':c=erase_stool(c)
     ys,xs=np.where(c[...,3]>0);frames[f'f{sh.upper()}{i//4+1}{i%4+1}']=Image.fromarray(c).crop((xs.min(),ys.min(),xs.max()+1,ys.max()+1))
 s2=168/frames['fC41'].height
 for k,im in frames.items():
