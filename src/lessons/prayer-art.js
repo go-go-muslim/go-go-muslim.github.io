@@ -40,13 +40,13 @@ prScene=function(){const old=_prScene();return t=>{if(!PA.m11||!IMG.prayBg)retur
 /* the yellow circles: placed on the frame they point at (fx, fy = fractions of it; lx, ly = where the label goes) */
 const PA_HL={
  'Hands up to the shoulders or ears':['m12',.84,.3,6],
- 'Right hand over the left':['m13',.5,.55,6,8,64],'Eyes on the place of sujud':['m13',.5,.2,5,96,40],
- 'Back straight and level':['m21',.28,.36,6,40,52],'Hands on the knees':['m21',.4,.62,5,8,96],
- 'Stand up straight and still':['m22',.5,.5,12,40,52],
- 'Forehead and nose':['m24',.9,.82,5,100,80],'Both hands':['m24',.68,.9,4,104,92],'Both knees':['m24',.34,.9,4.5,40,80],'Toes of both feet':['m24',.06,.9,4.5,4,92],
- 'Sit calmly':['m31',.5,.55,14,52,52],
- 'Right index finger pointing':['m32',.2,.42,5,4,64],'Hands on the thighs':['m32',.66,.66,4,96,96],
- 'Turn the head to the right':['m33',.5,.2,9,52,52],
+ 'Right hand over the left':['m13',.5,.55,6,6,72],'Eyes on the place of sujud':['m13',.5,.2,5,96,72],
+ 'Back straight and level':['m21',.28,.36,6,92,72],'Hands on the knees':['m21',.4,.62,5,8,96],
+ 'Stand up straight and still':['m22',.5,.5,12,92,72],
+ 'Forehead and nose':['m24',.9,.82,5,100,84],'Both hands':['m24',.68,.9,4,104,92],'Both knees':['m24',.34,.9,4.5,36,84],'Toes of both feet':['m24',.06,.9,4.5,4,92],
+ 'Sit calmly':['m31',.5,.55,14,92,72],
+ 'Right index finger pointing':['m32',.2,.42,5,4,76],'Hands on the thighs':['m32',.66,.66,4,96,96],
+ 'Turn the head to the right':['m33',.5,.2,9,92,72],
  'Heart':['c13',.42,.43,5]};
 const _hl=hl;
 hl=function(list){if(!PA.m11)return _hl(list);
@@ -89,3 +89,10 @@ backPerson=function(x,y,s,P,c,o={}){if(!o.me||!PA.k11)return _backPerson(x,y,s,P
  const pick=p=>({takbir:'k12',dua:'k12',dua2:'k12',ruku:'k14',sujud:'k21',sit:'k22',salamR:'k24',salamL:'k24'}[p]||'k11'),p=P.k<.5?P.from:P.p,k=pick(p),sc=36*s/104;
  const r=paDraw(k,x,y+1*s,sc,{mid:1,flip:p==='salamL'});
  if(r){g.fillStyle='#ffd84a';g.beginPath();g.moveTo(x,r.y-3);g.lineTo(x-2.4,r.y-7);g.lineTo(x+2.4,r.y-7);g.closePath();g.fill()}};
+
+/* while Hamza shows a position, the dialogue box goes to the top so it never hides his body (#scr.dtop, game.css) */
+const PA_SCR=document.getElementById('scr');
+const _setCutPA=setCut;
+setCut=function(d,o){PA_SCR&&PA_SCR.classList.remove('dtop');return _setCutPA(d,o)};
+const _prSceneTop=prScene;
+prScene=function(){const f=_prSceneTop();return t=>{PA_SCR&&PA_SCR.classList.toggle('dtop',PR.view==='fig');f(t)}};

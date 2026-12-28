@@ -146,3 +146,6 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 /* the control highlighted with the joystick or arrows in Settings */
 #pan .navsel{outline:.9cqw solid #e8b923;outline-offset:.3cqw;box-shadow:0 0 0 1.6cqw rgba(232,185,35,.25)}
 #pan .navhint{font-size:.85em;opacity:.75;margin:.4cqw 0 1cqw}
+/* prayer lessons: the dialogue at the top, under the title ribbon, so Hamza's whole body stays visible */
+.dtop #dlg{top:18%;bottom:auto;min-height:0;font-size:5cqw;padding:2.2cqw 4cqw 2.6cqw}.rtl.dtop #dlg,.rtl .dtop #dlg{font-size:3.9cqw;line-height:1.45}
+.dtop #cho{bottom:2.5%}
