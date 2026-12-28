@@ -13,7 +13,7 @@ Available in **Arabic, French and English**. It plays in any modern browser, on 
 - **Online:** the GitHub Pages address of this repository (see *Deploy* below).
 - **On your computer:** run `node tools/build.js`, then open `dist/index.html`.
 
-Controls: arrow keys or the on-screen D-pad to move, **Z / Space / Enter** for A, **X / Esc** for B, **Enter** for START (menu).
+Controls: arrow keys or the on-screen joystick to move (8 directions), **Z / Space / Enter** for A, **X / Esc** for B, **Enter** for START (menu).
 
 ---
 

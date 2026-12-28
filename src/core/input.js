@@ -1,5 +1,5 @@
 /* src/core/input.js
-   Keyboard and on-screen buttons.
+   Keyboard and on-screen buttons (the joystick is in core/joystick.js).
    (All files share one scope and load in the order of src/manifest.json.) */
 /* ---------- INPUT ---------- */
 const held={};let dirOrder=[];let typing=false,skipType=false,keyWait=null;

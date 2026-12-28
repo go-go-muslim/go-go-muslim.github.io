@@ -50,3 +50,4 @@ window.__mapShot=function(id){const m=MAPS[id];if(!m)return null;
  x.fillStyle='#000';x.font='bold 9px monospace';for(let i=0;i<m.w;i++)x.fillText(i,i*32+2,m.h*32-2);for(let j=0;j<m.h;j++)x.fillText(j,m.w*32-14,j*32+20);
  return c.toDataURL('image/png')};
 window.__maps=()=>Object.keys(MAPS).map(k=>[k,MAPS[k].w,MAPS[k].h,!!MAPS[k].paint]);
+window.__D.ev=(s,a)=>eval(s)(a);   /* tests: run code inside the game's scope (tests/joystick.py) */

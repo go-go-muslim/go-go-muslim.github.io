@@ -16,6 +16,7 @@
   "core/npcs.js",
   "core/script-runner.js",
   "core/player.js",
+  "core/joystick.js",
   "core/game-loop.js",
   "core/effects.js",
   "core/battle.js",

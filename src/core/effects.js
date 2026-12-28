@@ -16,9 +16,10 @@ const blinkOf=id=>(clock+hashId(id)*37)%4300<140;
 function mePix(){let x=G.x*16,y=G.y*16;if(P.moving){x=(P.fx+(G.x-P.fx)*P.t)*16;y=(P.fy+(G.y-P.fy)*P.t)*16}return[x,y]}
 function npcPix(id){const n=npcs.find(n=>n.id===id);if(!n)return[0,0];return[(n.fx+(n.x-n.fx)*n.t)*16,(n.fy+(n.y-n.fy)*n.t)*16]}
 function update(dt){
- if(P.moving){P.t+=dt/(held.b?150:290);if(held.b&&R()<.2){const [x,y]=mePix();puff(x+8,y+14,1,['#d9c9a0','#efe4c8','#ffffff'],.02,0,320)}if(P.t>=1){P.t=1;P.moving=false;P.lastEnd=clock;onStep()}}
+ if(P.moving){P.t+=dt/((held.b?150:290)*(P.len||1));if(held.b&&R()<.2){const [x,y]=mePix();puff(x+8,y+14,1,['#d9c9a0','#efe4c8','#ffffff'],.02,0,320)}if(P.t>=1){P.t=1;P.moving=false;P.lastEnd=clock;onStep()}}
  if(!P.moving&&!busy&&!menuOpen&&!onTitle&&!CUT){const d=dirOrder[dirOrder.length-1];
-  if(d&&held[d]){if(d!==G.dir&&clock-(P.lastEnd||0)>140&&!P.turning){G.dir=d;P.turning=clock}else if(!P.turning||clock-P.turning>110){P.turning=0;tryStep(d)}}else P.turning=0}
+  if(d&&held[d]){if(d!==G.dir&&clock-(P.lastEnd||0)>140&&!P.turning){G.dir=d;P.turning=clock}else if(!P.turning||clock-P.turning>110){P.turning=0;tryStep(d)}}else if(stick.on)stickStep();else P.turning=0}
+ stickMenus();
  for(const n of npcs){if(n.moving){n.t+=dt/(n.spd||320);if(n.t>=1){n.t=1;n.moving=false}continue}
   if(busy||menuOpen)continue;
   if(n.def.route&&!n.moving){routeStep(n,dt);continue}
