@@ -13,6 +13,9 @@ SHEETS=[('main-characters.jpg',[('hamza',46),('dad',54),('mom',53),('grandpa',52
  ('merchants.jpg',[('butcher',54),('vegf',53),('spice',52),('bread',53),('carpet',54),('msemen',53)])]
 # the same people BAREFOOT (Dec 28): worn inside the mosque. Names end in B.
 SHEETS+=[(f,[(n+'B',h) for n,h in rows]) for f,rows in (('barefoot-main.jpg',SHEETS[0][1]),('barefoot-other.jpg',SHEETS[1][1]),('barefoot-merchants.jpg',SHEETS[3][1]))]
+# the village children (Dec 28) and one old man in a beanie, to replace the last old-style figures
+SHEETS+=[('kids1.jpg',[('kidCurly',45),('kidPigtails',44),('kidCap',46),('kidHijab',44),('kidGlasses',46),('kidTurban',46),('kidSpiky',46)]),
+ ('kids2.jpg',[('kidQamis',45),('kidScarf',45),('kidKufi',46),('kidMint',45),('oldBeanie',50),('kidApron',46),('kidHat',45)])]
 # colour variants for the crowds: (new name, from, hue shift, pick(h,s,v) -> recolour this pixel?)
 import colorsys
 VARIANTS=[('spice2','spice',.30,lambda h,s,v:abs(h-.075)<.085 and v<.82 and s>.28),
@@ -20,6 +23,10 @@ VARIANTS=[('spice2','spice',.30,lambda h,s,v:abs(h-.075)<.085 and v<.82 and s>.2
  ('carpet2','carpet',.58,lambda h,s,v:(h>.9 or h<.03) and s>.35),
  ('nursem2','nursem',.20,lambda h,s,v:abs(h-.42)<.09 and s>.15),
  ('brahim','adamdad',-.17,lambda h,s,v:abs(h-.25)<.1 and s>.2)]
+# more villagers for the crowds (Dec 28): recoloured clothes
+VARIANTS+=[('vegf2','vegf',.55,lambda h,s,v:.3<h<.52 and s>.2),('msemen2','msemen',.25,lambda h,s,v:.55<h<.74 and s>.2),
+ ('fatima2','fatima',-.35,lambda h,s,v:.78<h<.97 and s>.18),('carpet3','carpet',.3,lambda h,s,v:(h>.9 or h<.03) and s>.35),
+ ('adamdad2','adamdad',.35,lambda h,s,v:abs(h-.25)<.1 and s>.2),('adamdad3','adamdad',.6,lambda h,s,v:abs(h-.25)<.1 and s>.2)]
 VARIANTS+=[(n+'B',f+'B',d,p) for n,f,d,p in VARIANTS if f!='nursem']
 frames={};ORDER=[]
 for fname,rows in SHEETS:
@@ -57,7 +64,7 @@ for nn,src,dh,pick in VARIANTS:
     for yy in range(h0):
       for xx in range(w0):
         r_,g_,b_,a_=arr[yy,xx]
-        if not a_ or yy<h0*(.40 if src=='spice' else .28): continue
+        if not a_ or yy<h0*(.40 if src.startswith('spice') else 0 if src.rstrip('B') in ('vegf','msemen','fatima') else .28): continue
         h,s,v=colorsys.rgb_to_hsv(r_/255,g_/255,b_/255)
         if pick(h,s,v):
           rr,gg,bb=colorsys.hsv_to_rgb((h+dh)%1,s,v);arr[yy,xx,:3]=[int(rr*255),int(gg*255),int(bb*255)]
