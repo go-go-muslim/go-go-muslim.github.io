@@ -11,6 +11,8 @@ SHEETS=[('main-characters.jpg',[('hamza',46),('dad',54),('mom',53),('grandpa',52
  ('other-characters.jpg',[('joseph',54),('fatima',51),('driss',52),('adam',46),('adamdad',55),('karim',47),('abololy',58)]),
  ('medical-staff.jpg',[('docm',54),('docf',53),('nursef',53),('nursem',54),('param',54),('paraf',53)]),
  ('merchants.jpg',[('butcher',54),('vegf',53),('spice',52),('bread',53),('carpet',54),('msemen',53)])]
+# the same people BAREFOOT (Dec 28): worn inside the mosque. Names end in B.
+SHEETS+=[(f,[(n+'B',h) for n,h in rows]) for f,rows in (('barefoot-main.jpg',SHEETS[0][1]),('barefoot-other.jpg',SHEETS[1][1]),('barefoot-merchants.jpg',SHEETS[3][1]))]
 # colour variants for the crowds: (new name, from, hue shift, pick(h,s,v) -> recolour this pixel?)
 import colorsys
 VARIANTS=[('spice2','spice',.30,lambda h,s,v:abs(h-.075)<.085 and v<.82 and s>.28),
@@ -18,6 +20,7 @@ VARIANTS=[('spice2','spice',.30,lambda h,s,v:abs(h-.075)<.085 and v<.82 and s>.2
  ('carpet2','carpet',.58,lambda h,s,v:(h>.9 or h<.03) and s>.35),
  ('nursem2','nursem',.20,lambda h,s,v:abs(h-.42)<.09 and s>.15),
  ('brahim','adamdad',-.17,lambda h,s,v:abs(h-.25)<.1 and s>.2)]
+VARIANTS+=[(n+'B',f+'B',d,p) for n,f,d,p in VARIANTS if f!='nursem']
 frames={};ORDER=[]
 for fname,rows in SHEETS:
   im=ImageOps.exif_transpose(Image.open(os.path.join(ROOT,'tools/src-art',fname))).convert('RGB')
@@ -59,6 +62,22 @@ for nn,src,dh,pick in VARIANTS:
         if pick(h,s,v):
           rr,gg,bb=colorsys.hsv_to_rgb((h+dh)%1,s,v);arr[yy,xx,:3]=[int(rr*255),int(gg*255),int(bb*255)]
     frames[(nn,c)]=Image.fromarray(arr)
+# Anas (Dec 28): Karim's figure with a white knitted cap (the top of his black hair) and a beige qamis to the ankles
+def anas_from(src,dst):
+  ORDER.append(dst)
+  for c in range(9):
+    arr=np.array(frames[(src,c)]).copy();h0,w0=arr.shape[:2]
+    for yy in range(h0):
+      for xx in range(w0):
+        r_,g_,b_,a_=arr[yy,xx]
+        if not a_:continue
+        h,s,v=colorsys.rgb_to_hsv(r_/255,g_/255,b_/255)
+        if yy<h0*.215 and v<.45 and v>.08:            # the crown of the hair -> white cap
+          t=.80+.2*min(1,v/.4);arr[yy,xx,:3]=[int(244*t),int(244*t),int(236*t)]
+        elif yy>h0*.55 and .52<h<.75 and s>.2:      # navy trousers -> the qamis goes down to the ankles
+          rr,gg,bb=colorsys.hsv_to_rgb(.1,.3,min(1,.45+v*1.3));arr[yy,xx,:3]=[int(rr*255),int(gg*255),int(bb*255)]
+    frames[(dst,c)]=Image.fromarray(arr)
+anas_from('karim','anas');anas_from('karimB','anasB')
 # pack
 x=0;y=0;rowh=0;rects={};out=[]
 for name in ORDER:

@@ -10,7 +10,7 @@ const T5ok=()=>false;
 const T6ok=()=>has('nasiha')&&!has('ruqya')&&G.ch>=3&&G.ch<5;
 N('brahim',{look:LK.brahim,still:1,at:()=>G.ch>=1&&G.ch<5?['village',17,13,'right']:null,bang:T1ok,talk:brahimTalk});
 N('mehdi',{look:LK.mehdi,still:1,at:()=>{if(!T2ok())return null;return G.f.t2s?['forest',5,9,'right']:['home',8,6,'left']},bang:T2ok,talk:mehdiTalk});
-N('anasF',{look:{f:3},still:1,at:()=>T2ok()&&G.f.t2s?['forest',7,10,'left']:null,talk:mehdiTalk});
+N('anasF',{look:{f:147},still:1,at:()=>T2ok()&&G.f.t2s?['forest',7,10,'left']:null,talk:mehdiTalk});
 N('yousF',{look:{f:34},still:1,at:()=>T2ok()&&G.f.t2s?['forest',4,10,'right']:null,talk:mehdiTalk});
 N('picnic',{draw:drawPicnic,at:()=>T2ok()&&G.f.t2s?['forest',5,10,'down']:null,talk:mehdiTalk});
 N('zohra',{look:LK.zohra,still:1,at:()=>G.ch>=1&&G.ch<5&&!has('dua')?['shrine',12,5,'up']:null,talk:zohraTalk});
