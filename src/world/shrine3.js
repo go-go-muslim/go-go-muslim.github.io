@@ -2,9 +2,9 @@
    The shrine of Sidi Lahcen from the creator's painting (assets/art/shrine3.png, 37×21 squares): the path from the
    Fields Road (the only exit, to the west), the whitewashed darih with its green roof and the old fig tree, the
    walled courtyard in front of its door, the simple graves of the cemetery, the visitors' bench and tap.
-   The creator's shrine objects (assets/art/shrine-obj.png, cut by tools/cut-shrine.py): Si Hmad's money jar,
+   The creator's shrine objects (assets/art/shrine-obj.png, cut by tools/cut-shrine.py): Ssi Kharkhouri's money jar,
    Lalla Shama's candle stall, the tray of candles, the incense burner and the green flag stand in the courtyard
-   only while Si Hmad keeps the shrine; once he is gone the courtyard is quiet and clean, and visitors simply make
+   only while Ssi Kharkhouri keeps the shrine; once he is gone the courtyard is quiet and clean, and visitors simply make
    du'a at the graves. The debate and the Tawhid battle use the creator's backdrop of the darih (darih-bg.png).
    Old shrine squares go through SH3. (All files share one scope and load in the order of src/manifest.json.) */
 const SHO={};

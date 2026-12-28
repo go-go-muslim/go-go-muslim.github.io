@@ -59,19 +59,20 @@ function darihBattleScene(st){return _t=>{const t=clock;
  /* the two sides of the screen */
  g.fillStyle='rgba(255,226,120,.10)';g.fillRect(0,0,80,144);g.fillStyle='rgba(80,40,110,.10)';g.fillRect(80,0,80,144);
  /* aura of tawhid around Grandpa */
- if(st.aura>t){const k=(st.aura-t)/900;g.strokeStyle=`rgba(255,226,120,${.8*k})`;g.lineWidth=2;g.beginPath();g.ellipse(36,50,20+6*(1-k),28+6*(1-k),0,0,7);g.stroke()}
- g.save();g.translate(36,78);g.scale(.7,.7);bigGrandpa(0,0,t,st);g.restore();g.save();g.translate(124,78);g.scale(.7,.7);bigHmad(0,0,t,st);g.restore();
+ if(st.aura>t){const k=(st.aura-t)/900;g.strokeStyle=`rgba(255,226,120,${.8*k})`;g.lineWidth=2;g.beginPath();g.ellipse(47,90,16+6*(1-k),25+6*(1-k),0,0,7);g.stroke()}
+ /* standing on the courtyard ground of the backdrop: Grandpa left of the door, the keeper under the fig tree */
+ g.save();g.translate(47,112);g.scale(.55,.55);bigGrandpa(0,0,t,st);g.restore();g.save();g.translate(115,113);g.scale(.6,.6);bigHmad(0,0,t,st);g.restore();
  /* bars */
  const bar=(x,y,w,v,c,lab,al)=>{g.fillStyle='rgba(20,15,30,.8)';g.fillRect(x-1,y-1,w+2,10);g.fillStyle='#444';g.fillRect(x,y+5,w,3);g.fillStyle=c;g.fillRect(al?x+w*(1-v/100):x,y+5,w*Math.max(0,v)/100,3);g.fillStyle='#fff';g.font='bold 4.4px sans-serif';g.textAlign=al?'right':'left';g.fillText(tr(lab),al?x+w-1:x+1,y+3.6);g.textAlign='left'};
  bar(3,2,58,100,'#ffd84a',`Tawhid`);bar(99,2,58,st.foeHP,'#9a4ad0',`Shirk`,1);
  /* effects */
  for(const f of st.fx){const k=(t-f.t0)/f.d;if(k<0||k>1)continue;
-  if(f.k==='beam'){const sx=30,sy=12,ex=120,ey=38;g.save();g.globalAlpha=1-k*.5;g.strokeStyle='#fff3b0';g.lineWidth=4*(1-k)+1;g.beginPath();g.moveTo(sx,sy);g.quadraticCurveTo(80,-10,ex,ey);g.stroke();
-   g.strokeStyle='#ffd84a';g.lineWidth=1.4;g.beginPath();g.moveTo(sx,sy);g.quadraticCurveTo(80,-10,ex,ey);g.stroke();
-   for(let i=0;i<10;i++){const p=(k*1.6+i/10)%1,px=(1-p)*(1-p)*sx+2*(1-p)*p*80+p*p*ex,py=(1-p)*(1-p)*sy+2*(1-p)*p*-10+p*p*ey;g.fillStyle=i%2?'#fff':'#ffd84a';g.fillRect(px-1,py-1,2,2)}
+  if(f.k==='beam'){const sx=50,sy=66,ex=112,ey=84;g.save();g.globalAlpha=1-k*.5;g.strokeStyle='#fff3b0';g.lineWidth=4*(1-k)+1;g.beginPath();g.moveTo(sx,sy);g.quadraticCurveTo(80,30,ex,ey);g.stroke();
+   g.strokeStyle='#ffd84a';g.lineWidth=1.4;g.beginPath();g.moveTo(sx,sy);g.quadraticCurveTo(80,30,ex,ey);g.stroke();
+   for(let i=0;i<10;i++){const p=(k*1.6+i/10)%1,px=(1-p)*(1-p)*sx+2*(1-p)*p*80+p*p*ex,py=(1-p)*(1-p)*sy+2*(1-p)*p*30+p*p*ey;g.fillStyle=i%2?'#fff':'#ffd84a';g.fillRect(px-1,py-1,2,2)}
    g.globalAlpha=Math.min(1,(1-k)*2);g.fillStyle='rgba(60,40,10,.75)';g.fillRect(44,16,72,11);g.fillStyle='#ffe27a';g.font='bold 6px serif';g.textAlign='center';g.fillText('﴿ '+(f.ref||'')+' ﴾',80,24);g.textAlign='left';g.restore()}
-  if(f.k==='ring'){g.strokeStyle=`rgba(255,240,180,${1-k})`;g.lineWidth=2;g.beginPath();g.arc(120,40,6+k*24,0,7);g.stroke()}
-  if(f.k==='smoke'){for(let i=0;i<7;i++){const p=(k+i/7)%1,px=108-52*p,py=42+Math.sin(i*2+t/90)*6;if(px<60){g.fillStyle=`rgba(255,226,120,${.6*(1-p)})`;g.beginPath();g.arc(60,py,2+p*3,0,7);g.fill();continue}g.fillStyle=`rgba(90,40,110,${.55*(1-p)})`;g.beginPath();g.arc(px,py,4+p*5,0,7);g.fill()}}
+  if(f.k==='ring'){g.strokeStyle=`rgba(255,240,180,${1-k})`;g.lineWidth=2;g.beginPath();g.arc(115,84,6+k*24,0,7);g.stroke()}
+  if(f.k==='smoke'){for(let i=0;i<7;i++){const p=(k+i/7)%1,px=104-44*p,py=82+Math.sin(i*2+t/90)*6;if(px<64){g.fillStyle=`rgba(255,226,120,${.6*(1-p)})`;g.beginPath();g.arc(64,py,2+p*3,0,7);g.fill();continue}g.fillStyle=`rgba(90,40,110,${.55*(1-p)})`;g.beginPath();g.arc(px,py,4+p*5,0,7);g.fill()}}
   if(f.k==='flash'){g.fillStyle=`rgba(255,255,230,${.7*(1-k)})`;g.fillRect(0,0,160,144)}}
  /* the title card */
  const tk=(t-st.t0)/2200;if(tk<1){const a=tk<.15?tk/.15:tk>.8?(1-tk)/.2:1;g.save();g.globalAlpha=a;
@@ -80,7 +81,7 @@ function darihBattleScene(st){return _t=>{const t=clock;
   g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(92,0);g.lineTo(76,60);g.lineTo(86,64);g.lineTo(68,144);g.stroke();
   g.textAlign='center';g.fillStyle='#5a3a08';g.font='bold 15px serif';g.fillText('التوحيد',38,40);g.font='bold 7px sans-serif';g.fillText(tr(`Tawhid`).toUpperCase(),38,52);
   g.fillStyle='#d9b6ff';g.font='bold 15px serif';g.fillText('الشرك',124,64);g.font='bold 7px sans-serif';g.fillText(tr(`Shirk`).toUpperCase(),124,76);g.textAlign='left';g.restore()}}}
-async function darihBattle(){const H=`Si Hmad`,GP=`Grandpa`,st={foeHP:100,fx:[],hitFoe:0,glow:0,aura:0,t0:clock,who:'',vanish:0};
+async function darihBattle(){const H=`Ssi Kharkhouri`,GP=`Grandpa`,st={foeHP:100,fx:[],hitFoe:0,glow:0,aura:0,t0:clock,who:'',vanish:0};
  await fadeOut();setCut(darihBattleScene(st));await fadeIn();sfx('lvl');shake(500,3);st.t0=clock;await sleep(2300);
  const R=[
   {c:`Sidi Lahcen is a wali, close to Allah. He carries your du'a up to Him — that's why people come!`,ref:'2:186 · 39:3',ok:`Allah is near — no one carries our du'a`,
@@ -96,19 +97,19 @@ async function darihBattle(){const H=`Si Hmad`,GP=`Grandpa`,st={foeHP:100,fx:[],
    a:`Allah says about those called upon besides Him: "They do not own even the thin skin of a date-stone. If you call them, they do not hear your call; and if they heard, they could not answer you." (35:13-14)`,
    w:[`Maybe he is just sleeping`,`Only on Fridays`]},
   {c:`Without the baraka of the darih, misfortune will fall on the village! Fill the jar!`,ref:'6:17 · 9:34',ok:`Harm and good are only from Allah`,
-   a:`"If Allah touches you with harm, none can remove it but He." (6:17) And Allah warns of men who "devour people's wealth unjustly and turn them away from the way of Allah." (9:34) The poor of this village are hungry, Si Hmad, while your jar grows fat.`,
+   a:`"If Allah touches you with harm, none can remove it but He." (6:17) And Allah warns of men who "devour people's wealth unjustly and turn them away from the way of Allah." (9:34) The poor of this village are hungry, Ssi Kharkhouri, while your jar grows fat.`,
    w:[`The village has enough money`,`Misfortune comes from black cats`]},
   {c:`Shrines over graves are a good tradition! The Prophet himself loved them!`,ref:'al-Bukhari 1330 · Muslim 970',ok:`The Prophet ﷺ forbade building over graves`,
-   a:`No, Si Hmad. In his final illness the Prophet ﷺ said: "Allah cursed the Jews and the Christians: they took the graves of their prophets as places of worship." (al-Bukhari 1330) And he forbade plastering graves and building over them. (Muslim 970) He protected tawhid until his last breath.`,
+   a:`No, Ssi Kharkhouri. In his final illness the Prophet ﷺ said: "Allah cursed the Jews and the Christians: they took the graves of their prophets as places of worship." (al-Bukhari 1330) And he forbade plastering graves and building over them. (Muslim 970) He protected tawhid until his last breath.`,
    w:[`Tradition is always right`,`The dome is very pretty`]}];
  await say(`Enough, old man! You chase away my visitors, you stop the sacrifices... You are ruining Sidi Lahcen's baraka!`,H);st.who='gp';
- await say(`Si Hmad, I have no quarrel with you — only with what pulls people away from their Lord. Speak, and let the Book of Allah answer.`,GP);
+ await say(`Ssi Kharkhouri, I have no quarrel with you — only with what pulls people away from their Lord. Speak, and let the Book of Allah answer.`,GP);
  for(let r=0;r<R.length;r++){const X=R[r];st.who='foe';st.fx.push({k:'smoke',t0:clock,d:1200});await say(X.c,H);st.aura=clock+900;
   st.who='';const opts=[X.ok,...X.w],ord=window.__TEST?[0,1,2]:shuffle([0,1,2]);const i=await ask(`Hamza watches Grandpa. Which answer fits this claim?`,ord.map(k=>opts[k]));
   if(ord[i]!==0){sfx('no');G.mistakes++;await say(`(Grandpa glances at Hamza and smiles.) That doesn't answer him, my son. Listen...`,GP)}else{sfx('ok');emote('me','!',600)}
   st.who='gp';st.glow=clock+900;st.fx.push({k:'beam',t0:clock,d:1300,ref:X.ref});st.fx.push({k:'flash',t0:clock+400,d:400});st.fx.push({k:'ring',t0:clock+450,d:700});setTimeout(()=>{st.hitFoe=clock+600;shake(300,2)},450);sfx('hit');
   await say(X.a,GP);st.foeHP=Math.max(0,Math.round(100*(1-(r+1)/R.length)));st.who=''}
- st.who='foe';await say(`I... I... (Si Hmad looks at the crowd. Everyone has heard. His voice trembles.)`,H);st.who='';
+ st.who='foe';await say(`I... I... (Ssi Kharkhouri looks at the crowd. Everyone has heard. His voice trembles.)`,H);st.who='';
  st.vanish=clock;sfx('lvl');await sleep(1800);
- await say(`(Si Hmad grabs his tarboosh and hurries away through the crowd... He is never seen at the darih again.)`);
+ await say(`(Ssi Kharkhouri grabs his tarboosh and hurries away through the crowd... He is never seen at the darih again.)`);
  await fadeOut();setCut(null);await fadeIn();return true}

@@ -5,7 +5,7 @@
    Given to the people of the fields and of the darih of Sidi Lahcen:
    - Fields Road: Ilyas the farmer (man in the brown waistcoat), Yassine the shepherd (the boy with brown hair while
      Hamza is a child, the bearded man in blue with a keffiyeh when they are grown up);
-   - the darih: Si Hmad the keeper (the man with the moustache and the apron, so he never looks like Grandpa), Si Kaddour (bearded man in green), Lalla Fatna
+   - the darih: Ssi Kharkhouri the keeper (the man with the moustache and the apron, so he never looks like Grandpa), Si Kaddour (bearded man in green), Lalla Fatna
      (navy hijab), Lalla Zohra (pink hijab), Lalla Shama the candle seller (old woman in the white hijab), and the
      two visitors (the old man in the white turban, who comes once Grandpa has gone home, and the man in blue).
    (All files share one scope and load in the order of src/manifest.json.) */
