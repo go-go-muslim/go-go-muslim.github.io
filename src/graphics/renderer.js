@@ -23,7 +23,7 @@ function render(){
  if(P.bed)list.push({y:LYING_Y-cy,draw:()=>drawLying(cx,cy)});else if(!P.hide)
  list.push({y:ppy-cy+15,draw:()=>{const x=ppx-cx,y=ppy-cy;drawShadow(x,y);const head=drawChar(playerLook(),P.sit?P.sit:G.dir,P.moving,((G.x+G.y)&1)+Math.min(P.t,.999),x,y,0,0,P.sit?1:0);if(!P.moving&&tileAt(G.x,G.y)===','&&m.pre)g.drawImage(m.pre,G.x*32,G.y*32+18,32,14,x,y+9,16,7);if(P.emote&&clock<P.emote.until)drawEmote(P.emote.k,x+3,head,clock-P.emote.t0)}});
  list.sort((a,b)=>a.y-b.y).forEach(o=>o.draw());fxAfter(cx,cy);
- if(G.map==='school'&&SCH.board){g.save();g.fillStyle='rgba(244,242,228,.92)';g.font='bold 5px sans-serif';g.textAlign='center';g.fillStyle='#1d4fa0';g.font='bold 6px sans-serif';const t=tr(SCH.board);g.fillText(t,5.5*16-cx,1*16+12-cy,56);g.restore()}
+ if(G.map==='school'&&SCH.board){g.save();g.fillStyle='rgba(244,242,228,.92)';g.font='bold 5px sans-serif';g.textAlign='center';g.fillStyle='#1d4fa0';g.font='bold 6px sans-serif';const t=tr(SCH.board);g.fillText(t,(SCH.bx||5.5*16)-cx,(SCH.by||1*16+12)-cy,SCH.bw||56);g.restore()}
  for(const p of PARTS){const a=Math.min(1,p.life/p.max*1.6);g.globalAlpha=a;g.fillStyle=p.c;if(p.leaf){const k=1-p.life/p.max,x=p.x+Math.sin(k*9)*5-cx,y=p.y-cy;g.fillRect(x,y,2,1);g.fillRect(x+1,y+1,1,1)}else g.fillRect(p.x-cx,p.y-cy,p.s,p.s)}g.globalAlpha=1;
  for(const pr of PROJ){const k=Math.min(1,(clock-pr.t0)/pr.dur),x=pr.x0+(pr.x1-pr.x0)*k-cx,y=pr.y0+(pr.y1-pr.y0)*k-Math.sin(k*Math.PI)*pr.hgt-cy;
   g.fillStyle='rgba(0,0,0,.18)';g.fillRect(pr.x0+(pr.x1-pr.x0)*k-cx-2,pr.y0+(pr.y1-pr.y0)*k-cy+3,5,2);

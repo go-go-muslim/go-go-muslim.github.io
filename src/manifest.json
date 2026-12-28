@@ -137,7 +137,9 @@
   "world/shrine3.js",
   "graphics/darih-battle-data.js",
   "features/kharkhouri.js",
-  "world/quarter3.js"
+  "world/quarter3.js",
+  "graphics/rooms3-data.js",
+  "world/rooms3.js"
  ],
  "test": [
   "test-mocks.js",

@@ -10,7 +10,7 @@ async function teacherTalk(){const T_=`Ms. Salma`;
  if(kid()){const sub=todaySubject();
   if(G.f.lessonDay!==G.day){const L={math:`Today is mathematics day!`,read:`Today is reading day!`,sci:`Today is science day!`}[sub];
    await say(RAW(tr(L)+' '+tr(`Take your seat, Hamza.`)),T_);
-   await fadeOut();G.x=2;G.y=5;G.dir='up';P.moving=false;P.sit='up';refreshNpcs(true);await fadeIn();
+   await fadeOut();G.x=6;G.y=7;P.fx=6;P.fy=7;P.t=1;G.dir='up';P.moving=false;P.sit='up';refreshNpcs(true);await fadeIn();
    const key=sub+'N',n=G.f[key]||0;if(sub==='math')await mathLesson(n);else if(sub==='read')await readLesson(n);else await sciLesson(n);
    G.f[key]=n+1;G.f.lessonDay=G.day;G.f.ilmDay=G.day;imanAdd(1,`seeking knowledge`);
    if(!has('ilm')){await say(`"Seeking knowledge is an obligation on every Muslim." (Ibn Majah 224) And the very first word revealed in the Qur'an was "Read!" (96:1)`,T_);await giveCard('ilm')}
