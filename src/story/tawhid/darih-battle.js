@@ -61,7 +61,7 @@ function darihBattleScene(st){return _t=>{const t=clock;
  /* aura of tawhid around Grandpa */
  if(st.aura>t){const k=(st.aura-t)/900;g.strokeStyle=`rgba(255,226,120,${.8*k})`;g.lineWidth=2;g.beginPath();g.ellipse(47,90,16+6*(1-k),25+6*(1-k),0,0,7);g.stroke()}
  /* standing on the courtyard ground of the backdrop: Grandpa left of the door, the keeper under the fig tree */
- g.save();g.translate(47,112);g.scale(.55,.55);bigGrandpa(0,0,t,st);g.restore();g.save();g.translate(115,113);g.scale(.6,.6);bigHmad(0,0,t,st);g.restore();
+ if(!drawBattleFigures(t,st)){g.save();g.translate(47,112);g.scale(.55,.55);bigGrandpa(0,0,t,st);g.restore();g.save();g.translate(115,113);g.scale(.6,.6);bigHmad(0,0,t,st);g.restore();}
  /* bars */
  const bar=(x,y,w,v,c,lab,al)=>{g.fillStyle='rgba(20,15,30,.8)';g.fillRect(x-1,y-1,w+2,10);g.fillStyle='#444';g.fillRect(x,y+5,w,3);g.fillStyle=c;g.fillRect(al?x+w*(1-v/100):x,y+5,w*Math.max(0,v)/100,3);g.fillStyle='#fff';g.font='bold 4.4px sans-serif';g.textAlign=al?'right':'left';g.fillText(tr(lab),al?x+w-1:x+1,y+3.6);g.textAlign='left'};
  bar(3,2,58,100,'#ffd84a',`Tawhid`);bar(99,2,58,st.foeHP,'#9a4ad0',`Shirk`,1);
@@ -111,5 +111,5 @@ async function darihBattle(){const H=`Ssi Kharkhouri`,GP=`Grandpa`,st={foeHP:100
   await say(X.a,GP);st.foeHP=Math.max(0,Math.round(100*(1-(r+1)/R.length)));st.who=''}
  st.who='foe';await say(`I... I... (Ssi Kharkhouri looks at the crowd. Everyone has heard. His voice trembles.)`,H);st.who='';
  st.vanish=clock;sfx('lvl');await sleep(1800);
- await say(`(Ssi Kharkhouri grabs his tarboosh and hurries away through the crowd... He is never seen at the darih again.)`);
+ await say(`(Ssi Kharkhouri grabs his prayer beads and hurries away through the crowd... He is never seen at the darih again.)`);
  await fadeOut();setCut(null);await fadeIn();return true}

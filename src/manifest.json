@@ -134,7 +134,9 @@
   "graphics/people4-data.js",
   "features/people4.js",
   "graphics/shrine-data.js",
-  "world/shrine3.js"
+  "world/shrine3.js",
+  "graphics/darih-battle-data.js",
+  "features/kharkhouri.js"
  ],
  "test": [
   "test-mocks.js",
