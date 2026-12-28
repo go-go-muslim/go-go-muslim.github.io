@@ -122,7 +122,7 @@ async function qiblaLesson(){Object.assign(QB,{a:0,disp:0,q:qiblaBearing(),ok:0,
  /* Uncle Bilal brings a white qamis and a cap from the mosque's cupboard */
  W.bilHold=1;bilTo(1);await sleep(700);
  await say(`One more thing before you pray. Allah says: "O children of Adam, take your adornment at every place of prayer." (7:31)`,BIL);
- await say(`The mosque keeps clean white qamis and caps for anyone who comes to pray. Here — put on this qamis and this qalansuwa. You can give them back after the prayer.`,BIL);
+ W.bilHold=2;await say(`The mosque keeps clean white qamis and caps for anyone who comes to pray. Here — put on this qamis and this qalansuwa. You can give them back after the prayer.`,BIL);
  await say(`It isn't an obligation, but it is a more beautiful and complete way to stand before Allah. The Prophet ﷺ said: "Wear white clothes, for they are among the best of your clothes." (Abu Dawud 3878)`,BIL);
  await fadeOut();W.bilHold=0;W.bilA={a:0,b:0,t0:0};PR.dress='qamis';G.f.qamis=1;PR.view='fig';PR.pose='stand';PR.from=null;PR.opt={};PR.title=`Dressed for the prayer`;await fadeIn();sfx('lvl');
  await toast(`Hamza puts on the white qamis and the qalansuwa.`,2200)}
