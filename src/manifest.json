@@ -132,7 +132,9 @@
   "graphics/bike-data.js",
   "features/bike-pickup.js",
   "graphics/people4-data.js",
-  "features/people4.js"
+  "features/people4.js",
+  "graphics/shrine-data.js",
+  "world/shrine3.js"
  ],
  "test": [
   "test-mocks.js",

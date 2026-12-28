@@ -51,10 +51,11 @@ function bigHmad(x,y,t,st){const hp=st.foeHP/100,s=.78+.22*hp,shk=st.hitFoe>t?Ma
  g.restore();
  if(van>0){for(let i=0;i<9;i++){const p=(van+i/9)%1;g.fillStyle=`rgba(80,50,100,${.45*(1-p)})`;g.beginPath();g.arc(x+Math.sin(i*2.3)*16*p+van*30,y-36-p*30+Math.cos(i)*8,5+p*9,0,7);g.fill()}}}
 function darihBattleScene(st){return _t=>{const t=clock;
+ if(IMG.darihBg)g.drawImage(IMG.darihBg,0,0,160,144);else{/* (before the creator's backdrop) */
  const sky=g.createLinearGradient(0,0,0,84);sky.addColorStop(0,'#bfe0f6');sky.addColorStop(1,'#f4e6c6');g.fillStyle=sky;g.fillRect(0,0,160,144);
  g.fillStyle='#d9c79e';g.beginPath();g.moveTo(0,62);g.quadraticCurveTo(40,50,80,60);g.quadraticCurveTo(120,48,160,58);g.lineTo(160,84);g.lineTo(0,84);g.fill();
  if(SP.qubba)g.drawImage(SP.qubba,58,14,44,50);
- g.fillStyle='#e9dcc0';g.fillRect(0,62,160,82);g.fillStyle='#b9a37a';for(let x=2;x<160;x+=5)g.fillRect(x,64,1.4,1.4);for(let x=0;x<160;x+=5)g.fillRect(x,80,1.2,1.2);
+ g.fillStyle='#e9dcc0';g.fillRect(0,62,160,82);g.fillStyle='#b9a37a';for(let x=2;x<160;x+=5)g.fillRect(x,64,1.4,1.4);for(let x=0;x<160;x+=5)g.fillRect(x,80,1.2,1.2);}
  /* the two sides of the screen */
  g.fillStyle='rgba(255,226,120,.10)';g.fillRect(0,0,80,144);g.fillStyle='rgba(80,40,110,.10)';g.fillRect(80,0,80,144);
  /* aura of tawhid around Grandpa */

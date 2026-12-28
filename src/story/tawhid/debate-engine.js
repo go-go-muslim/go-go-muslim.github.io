@@ -5,6 +5,7 @@
 function debateScene(st){return t=>{
  if(st.bg==='forest'){g.fillStyle='#0d1f17';g.fillRect(0,0,160,144);for(let i=0;i<9;i++){g.fillStyle='#132a1f';g.beginPath();g.moveTo(i*20-6,96);g.lineTo(i*20+6,10+(i%3)*8);g.lineTo(i*20+18,96);g.fill()}
   g.fillStyle='rgba(255,150,60,.12)';g.beginPath();g.arc(120,80,50,0,7);g.fill()}
+ else if(st.bg==='shrine'&&IMG.darihBg)g.drawImage(IMG.darihBg,0,0,160,144);
  else{const gr=g.createLinearGradient(0,0,0,96);gr.addColorStop(0,'#bfe3ff');gr.addColorStop(1,'#f1e2c3');g.fillStyle=gr;g.fillRect(0,0,160,144);g.drawImage(SP.qubba,96,4,52,59);g.fillStyle='#e0c69a';g.fillRect(0,62,160,34)}
  /* foe */
  const fl=st.foe.look,sh=st.hitFoe>clock?Math.sin(clock/30)*2:0;const fc=charImg(fl,'down',false,0);if(fc){g.drawImage(fc,110-fc.width*.55+sh,62-fc.height*1.1,fc.width*1.1,fc.height*1.1)}
