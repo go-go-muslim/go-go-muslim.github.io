@@ -15,26 +15,30 @@ ARTP.then(()=>Promise.all([loadImg('wuduBg','art/wudu-bg.png'),loadImg('wuduPpl'
 const WB={sx:250*2/3,sy:216*2/3,sw:720*2/3,sh:648*2/3};
 const WSPOUT=[40.2,69],WDRAIN=109.5;              /* spout mouth and drain, in screen pixels */
 const WHX=78,WHY=121,WHS=.64;                      /* Hamza: bottom centre (on the floor in front of the stool), scale */
-/* where the busy hand(s) are in each pose, as fractions of the sprite (for the drops) */
-const WHAND={2:[[.5,.66]],3:[[.42,.43]],4:[[.5,.4]],5:[[.36,.4],[.64,.4]],6:[[.42,.66]],7:[[.58,.66]],8:[[.3,.12],[.7,.12]],9:[[.2,.42],[.8,.42]],10:[[.8,.82]],11:[[.2,.82]]};
+/* Hamza's animation frames (creator's sheets wudu2-a/b/c, keys f<sheet><row><col>; see tools/cut-wudu.py).
+   Each wudu step plays as a short loop: he leans to the tap with cupped hands (the water really falls into them),
+   brings the water back and washes. Frames are drawn with their feet on the floor in front of the stool. */
+const WREST='fC41';
 Object.assign(W0,{lean:0,jig:0,hop:0});
-function wPose(i){W.pose=i}
-function whBox(i){const c=WU['h'+i];if(!c)return null;const w=c.width*WHS,h=c.height*WHS;return {x:WHX-w/2,y:WHY-h,w,h}}
-function whHand(i,k=0){const b=whBox(i),L=WHAND[i]||[[.5,.6]],f=L[k]||L[0];return b?[b.x+b.w*f[0],b.y+b.h*f[1]]:[WHX,90]}
-function wDripFrom(i,n=4,life=700){for(const k of [0,1]){if(!(WHAND[i]||[])[k])continue;const [x,y]=whHand(i,k);for(let j=0;j<n;j++)wDrop(x+(R()-.5)*4,y+1,(R()-.5)*.02,.02+R()*.03,life)}}
-/* Hamza leans to the tap and comes back with water in his cupped hands */
-async function wScoop(){wPose(0);await tw({lean:1},300);wSplash(WSPOUT[0]+2,WHY-26,3);
- for(let j=0;j<5;j++)wDrop(WSPOUT[0]+4,WHY-28-R()*4,.05+R()*.03,-.04-R()*.03,520);await tw({lean:0},280)}
-async function wRub(n=4,ms=150){for(let k=0;k<n;k++){await tw({jig:1},ms);await tw({jig:-1},ms)}await tw({jig:0},ms/2)}
-function wHamzaArt(t){const v=wv(),i=W.pose||0,c=WU['h'+i];if(!c)return;const w=c.width*WHS,h=c.height*WHS;
- g.save();g.translate(WHX,WHY-h*.22);g.rotate(-v.lean*.16);g.translate(-v.lean*5+v.jig*.6,-v.hop*1.5);
- g.fillStyle='rgba(60,30,20,.18)';g.beginPath();g.ellipse(0,h*.22,w*.42,2.4,0,0,7);g.fill();
- g.drawImage(c,-w/2,-h*.78,w,h);g.restore();
- /* wet parts glisten */
- if(W.sparkle&&R()<.25){const [x,y]=whHand(i,R()<.5?0:1);g.fillStyle='#fff';g.fillRect(x+(R()-.5)*8,y+(R()-.5)*6,1,1)}}
+function wFr(k){W.fr=k}
+async function wPlay(seq,ms=220,loops=1){for(let l=0;l<loops;l++)for(const k of seq){wFr(k);await wWait(ms)}}
+function wfBox(k){const c=WU[k],d=WUDUDATA[k];if(!c||!d)return null;const w=c.width/2,h=c.height/2,sh=W.v?wv().lean*(W.reachShift||0):0;
+ return {x:WHX-d[4]/2+sh,y:WHY-h,w,h,lx:WHX-d[4]/2+sh+d[5]/2,ly:WHY-h+d[6]/2}}
+/* where the busy hands are, by step (fractions of the frame) */
+const WHANDS={A2:[.5,.55],A3:[.45,.4],A4:[.5,.36],B1:[.5,.28],B2:[.45,.5],B3:[.55,.5],B4:[.5,.1],C1:[.5,.3],C2:[.15,.85],C3:[.85,.85],A1:[.5,.5]};
+function wHand(){const k=W.fr||WREST,b=wfBox(k);if(!b)return [WHX,90];const f=WHANDS[k.slice(1,3)]||[.5,.55];return [b.x+b.w*f[0],b.y+b.h*f[1]]}
+function wDrips(n=4,life=700){const [x,y]=wHand();for(let j=0;j<n;j++)wDrop(x+(R()-.5)*6,y+1,(R()-.5)*.02,.02+R()*.03,life)}
+/* leaning to the tap: the hands go right under the spout, the water falls into them, he comes back with it */
+async function wScoop(){wFr('fA11');await wWait(120);wFr('fA12');const b=wfBox('fA12');W.reachShift=b?Math.max(-16,Math.min(8,WSPOUT[0]-(b.lx-0)+3)):0;
+ await tw({lean:1},260);W.catch=1;await wWait(window.__TEST?0:520);W.catch=0;wFr('fA13');await tw({lean:0},240);await wWait(140)}
+function wHamzaArt(t){const k=W.fr||WREST,c=WU[k],b=wfBox(k);if(!c||!b)return;const v=wv();
+ g.fillStyle='rgba(60,30,20,.18)';g.beginPath();g.ellipse(b.x+WUDUDATA[k][4]/2,WHY,b.w*.38,2.2,0,0,7);g.fill();
+ g.drawImage(c,Math.round(b.x+v.jig*.6),Math.round(b.y-v.hop*1.2),b.w,b.h);
+ if(W.sparkle&&R()<.25){const [x,y]=wHand();g.fillStyle='#fff';g.fillRect(x+(R()-.5)*8,y+(R()-.5)*6,1,1)}}
 function wStreamArt(t){const amt=wv().water;if(amt<=.02)return;const [x,y0]=WSPOUT,w=1.7*amt;
- g.fillStyle='rgba(150,205,240,.9)';g.fillRect(x-w/2,y0,w,WDRAIN-y0);g.fillStyle='#eaf8ff';for(let y=y0+((t/40)%5);y<WDRAIN;y+=5)g.fillRect(x-.3,y,.6,2);
- if(R()<.6)wSplash(x,WDRAIN,1)}
+ let end=WDRAIN;if(W.catch){const b=wfBox(W.fr||WREST);if(b&&Math.abs(b.lx-x)<9)end=Math.max(y0+4,b.ly)}
+ g.fillStyle='rgba(150,205,240,.9)';g.fillRect(x-w/2,y0,w,end-y0);g.fillStyle='#eaf8ff';for(let y=y0+((t/40)%5);y<end;y+=5)g.fillRect(x-.3,y,.6,2);
+ if(R()<.6)wSplash(x,end,1)}
 function wFxArt(t){const dt=Math.min(60,t-W.lastT);W.lastT=t;
  for(const p of W.fx){p.age+=dt;p.vy+=.0006*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.y>WHY+1){p.y=WHY+1;p.vy=0;p.vx=0}}
  W.fx=W.fx.filter(p=>p.age<p.life);for(const p of W.fx){g.fillStyle=p.col;g.fillRect(p.x-.5,p.y-.5,1.1,1.3)}}
@@ -47,34 +51,36 @@ wuduScene=function(){W.lastT=0;return t=>{const bg=IMG.wuduBg;g.fillStyle='#f3e3
  if(bg)g.drawImage(bg,WB.sx,WB.sy,WB.sw,WB.sh,0,0,160,144);
  wStreamArt(t);wHamzaArt(t);wFxArt(t);wBilalArt(t);wBubbleArt();wRibbon()}};
 
-/* ---------- the moves, with the poses ---------- */
-mvPrep=async function(){wPose(0);
+/* ---------- the moves, frame by frame ---------- */
+mvPrep=async function(){wFr(WREST);
  await toast(`He sits down on the little stool, facing us.`,2200);await wWait(900);
  await toast(`He opens the tap gently.`,2000);
- await tw({lean:1},450);await tw({water:1},350);await tw({lean:0},400);await wWait(300)};
-async function wNiyya(){wPose(1);await wWait(700);wSay(`Bismillah`,0,0,0,1600);await wWait(1700);wPose(0);await wWait(200)}
-async function wHands(){await wScoop();wPose(2);W.wet.hands=1;W.sparkle=1;
- await wCount(3,async()=>{await wRub(2,170);wDripFrom(2,3)});wPose(0)}
-async function wMouth(){await wCount(3,async()=>{await wScoop();wPose(3);await wRub(3,110);await wWait(250);
-  wPose(0);const [x,y]=whHand(3);for(let k=0;k<7;k++)wDrop(x,y,-.03-R()*.03,.02+R()*.03,900);await wWait(350)})}
-async function wNose(){await wCount(3,async()=>{await wScoop();wPose(4);wSay(`↑`,0,0,0,500,1);await wWait(600);
-  await tw({hop:1},120);await tw({hop:0},160);wDripFrom(4,5,800);await wWait(300);wPose(0);await wWait(200)})}
-async function wFace(){await wCount(3,async()=>{await wScoop();wPose(5);W.wet.face=1;await tw({hop:-1},380);await tw({hop:0},380);
-  wDripFrom(5,4,800);await wWait(200);wPose(0);await wWait(150)})}
-async function wArms(){await wCount(3,async()=>{await wScoop();wPose(6);W.wet.arms=1;await wRub(2,190);wDripFrom(6,3)});await wWait(250);
- await wCount(3,async()=>{await wScoop();wPose(7);await wRub(2,190);wDripFrom(7,3)});wPose(0)}
-async function wHead(){await wScoop();wPose(8);for(let k=0;k<2;k++){await tw({hop:1},300);await tw({hop:-1},300)}await tw({hop:0},150);
- await toast(`…then the ears, with fresh water.`,1800);await wScoop();wPose(9);await wRub(3,150);wPose(0)}
-async function wFeet(){await wCount(3,async()=>{await wScoop();wPose(11);await wRub(2,180);wDripFrom(11,5,600)});await wWait(250);
- await wCount(3,async()=>{await wScoop();wPose(10);await wRub(2,180);wDripFrom(10,5,600)});wPose(0)}
+ wFr('fA12');W.reachShift=-8;await tw({lean:1},400);await tw({water:1},350);await tw({lean:0},350);wFr(WREST);await wWait(300)};
+async function wNiyya(){wFr(WREST);await wWait(500);wSay(`Bismillah`,0,0,0,1600);await wWait(1700)}
+async function wHands(){await wScoop();W.wet.hands=1;W.sparkle=1;
+ await wCount(3,async()=>{await wPlay(['fA21','fA22','fA23','fA24'],170);wDrips(3)});wFr(WREST)}
+async function wMouth(){await wCount(3,async()=>{await wScoop();wFr('fA31');await wWait(320);await wPlay(['fA32','fA33','fA32','fA33'],180);
+  wFr('fA34');const b=wfBox('fA34');for(let k=0;k<7;k++)wDrop(b?b.x+b.w*.3:60,b?b.y+b.h*.35:70,-.035-R()*.03,.01+R()*.03,900);await wWait(380);wFr(WREST);await wWait(150)})}
+async function wNose(){await wCount(3,async()=>{await wScoop();wFr('fA41');await wWait(380);wFr('fA42');await wWait(330);
+  wFr('fA43');const b=wfBox('fA43');for(let k=0;k<6;k++)wDrop(b?b.x+b.w*.35:60,b?b.y+b.h*.33:70,-.03-R()*.03,.02+R()*.02,800);await wWait(380);wFr('fA44');await wWait(200)})}
+async function wFace(){await wCount(3,async()=>{await wScoop();W.wet.face=1;await wPlay(['fB11','fB12','fB13'],300);wDrips(5,800);wFr('fB14');await wWait(280)})}
+async function wArms(){await wCount(3,async()=>{await wScoop();W.wet.arms=1;await wPlay(['fB21','fB22','fB23'],210,2);wFr('fB24');wDrips(3);await wWait(260)});await wWait(200);
+ await wCount(3,async()=>{await wScoop();await wPlay(['fB31','fB32','fB33'],210,2);wFr('fB34');wDrips(3);await wWait(260)});wFr(WREST)}
+async function wHead(){await wScoop();await wPlay(['fB41','fB42','fB43','fB42','fB41'],300);wFr(WREST);
+ await toast(`…then the ears, with fresh water.`,1800);await wScoop();await wPlay(['fC11','fC12','fC13'],260,2);wFr('fC14');await wWait(250);wFr(WREST)}
+async function wFeet(){await wCount(3,async()=>{await wScoop();await wPlay(['fC22','fC24'],230,2);wDrips(5,600)});await wWait(250);
+ await wCount(3,async()=>{await wScoop();await wPlay(['fC31','fC33'],230,2);wDrips(5,600)});wFr(WREST)}
 WMOVES.splice(0,WMOVES.length,wNiyya,wHands,wMouth,wNose,wFace,wArms,wHead,wFeet);
-const WPOSE_OF=[1,2,3,4,5,6,8,11];
-WSTART.splice(0,WSTART.length,...WPOSE_OF.map(p=>async()=>{if(p>1)await wScoop();wPose(p);await wWait(500)}));
-startShampoo=async function(){wPose(8);for(let k=0;k<4;k++){await tw({jig:1},130);await tw({jig:-1},130);for(let j=0;j<3;j++){const [x,y]=whHand(8,j%2);wDrop(x+(R()-.5)*6,y,(R()-.5)*.03,-.02,900,'#ffffff')}}};
-startDrink=async function(){await wScoop();wPose(3);wSay(`Glug glug…`,0,0,0,900);await wWait(900)};
+const WFR_OF=[WREST,'fA21','fA31','fA41','fB11','fB21','fB42','fC22'];
+WSTART.splice(0,WSTART.length,...WFR_OF.map((f,i)=>async()=>{if(i)await wScoop();wFr(f);await wWait(500)}));
+startShampoo=async function(){for(let k=0;k<4;k++){wFr(k%2?'fB41':'fB42');await wWait(260);for(let j=0;j<3;j++){const [x,y]=wHand();wDrop(x+(R()-.5)*10,y,(R()-.5)*.03,-.02,900,'#ffffff')}}};
+startDrink=async function(){await wScoop();wFr('fA31');wSay(`Glug glug…`,0,0,0,900);await wWait(900)};
+/* after the wudu: the shahada with the finger raised, then the du'a (Muslim 234) */
+async function wAfter(){wFr('fC42');await say(`After wudu, raise your finger and say: "Ash-hadu an la ilaha illa Allah wahdahu la sharika lah, wa ash-hadu anna Muhammadan 'abduhu wa rasuluh." The gates of Paradise open for whoever says it (Muslim 234).`,BIL);
+ hideDlg();wFr('fC43');await wWait(1300);wFr(WREST)}
 
 wuduLesson=async function(){
- Object.assign(W,{bilA:{a:0,b:0,t0:0},v:{...W0},from:null,face:'smile',behind:0,bub:null,bilNo:0,bilPose:0,pose:0,sparkle:0,cnt:0,title:`Wudu (ablution)`,sub:'',wet:{},fx:[]});
+ Object.assign(W,{bilA:{a:0,b:0,t0:0},v:{...W0},from:null,face:'smile',behind:0,bub:null,bilNo:0,bilPose:0,fr:WREST,catch:0,reachShift:0,sparkle:0,cnt:0,title:`Wudu (ablution)`,sub:'',wet:{},fx:[]});
  if(window.__TEST)W_TEXTS.forEach(tr);
  await fadeOut();setCut(wuduScene());await fadeIn();
  await mvPrep();
@@ -89,7 +95,7 @@ wuduLesson=async function(){
    const j=W_STEPS.indexOf(pickTxt);
    if(j>=0)await WSTART[j]();else if(pickTxt===W_EXTRA[0])await startShampoo();else if(pickTxt===W_EXTRA[2])await startDrink();else await WSTART[7]();
    W.bilNo=1;bilTo(1);wSay(`No, no!`,0,0,0,1500);await wWait(700);
-   wPose(0);await tw({jig:0,hop:0,lean:0},300);W.fx=W.fx.filter(p=>p.col!=='#ffffff');
+   wFr(WREST);await tw({jig:0,hop:0,lean:0},300);W.fx=W.fx.filter(p=>p.col!=='#ffffff');
    await say(W_NOTE[pickTxt]||W_ORDER,BIL);W.bilNo=0;W.bilPose=3;
    await say(RAW(tr(W_FIX[i])+' '+tr(`Watch, and do it with me.`)),BIL);W.bilPose=0;
    await toast('A mistake — and a lesson learned');hideDlg();
@@ -98,6 +104,6 @@ wuduLesson=async function(){
  W.title=`Wudu (ablution)`;W.sub='';bilTo(1);
  await say(`The Prophet ﷺ washed each part three times and wiped his head once (al-Bukhari 159). Washing each part properly once is enough; three times is the Sunnah.`,BIL);
  W.bilPose=3;await say(`Use water carefully: the Prophet ﷺ made wudu with just one mudd — about two handfuls (al-Bukhari 201). Close the tap, Hamza.`,BIL);hideDlg();
- await tw({lean:1},450);await tw({water:0},350);await tw({lean:0},400);W.bilPose=2;W.sparkle=0;await wWait(900);
+ wFr('fA12');W.reachShift=-8;await tw({lean:1},400);await tw({water:0},350);await tw({lean:0},350);wFr(WREST);W.sparkle=0;await wAfter();W.bilPose=2;await wWait(900);
  bilTo(0);await wWait(400);W.bilPose=0;
  W.title='';await fadeOut();setCut(prScene());await fadeIn()};

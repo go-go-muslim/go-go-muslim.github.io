@@ -51,12 +51,28 @@ for i,c in enumerate(hz):
 for i,c in enumerate(cells(load('wudu-bilal.jpg'),2,2)):
   ys,xs=np.where(c[...,3]>0);im=Image.fromarray(c).crop((xs.min(),ys.min(),xs.max()+1,ys.max()+1));s=170/im.height
   out[f'b{i}']=im.resize((round(im.width*s),round(im.height*s)),Image.LANCZOS)
+# the animation frames (Dec 28): 3 sheets of 4 x 4 (wudu2-a: water, hands, mouth, nose; wudu2-b: face, right arm,
+# left arm, head, with a stool to erase; wudu2-c: ears, right foot, left foot, ending), all at one scale so that the
+# seated Hamza (c, row 4, cell 1) is 168 px tall. Keys f<sheet><row><col>; extra numbers: x of the feet, and the
+# leftmost point (where the hands reach towards the tap)
+EXTRA={}
+frames={}
+for sh in 'abc':
+  cs=cells(load(f'wudu2-{sh}.jpg'),4,4)
+  for i,c in enumerate(cs):
+    if sh=='b':c=erase_stool(c)
+    ys,xs=np.where(c[...,3]>0);frames[f'f{sh.upper()}{i//4+1}{i%4+1}']=Image.fromarray(c).crop((xs.min(),ys.min(),xs.max()+1,ys.max()+1))
+s2=168/frames['fC41'].height
+for k,im in frames.items():
+  im=im.resize((round(im.width*s2),round(im.height*s2)),Image.LANCZOS);al=np.array(im)[...,3]>110;h=al.shape[0]
+  ys,xs=np.where(al[int(h*.93):]);fx=float(xs.mean()) if len(xs) else im.width/2
+  ys2,xs2=np.where(al);j=int(np.argmin(xs2));EXTRA[k]=[round(fx,1),int(xs2[j]),int(ys2[j])];out[k]=im
 for k,im in out.items():
   al=np.array(im);al[...,3]=np.where(al[...,3]>110,255,0);out[k]=Image.fromarray(al)
-x=0;y=0;rh=0;rects={};W=560;pl=[]
+x=0;y=0;rh=0;rects={};W=1024;pl=[]
 for k,im in out.items():
   if x+im.width>W:x=0;y+=rh+2;rh=0
-  rects[k]=[x,y,im.width,im.height];pl.append((im,x,y));x+=im.width+2;rh=max(rh,im.height)
+  rects[k]=[x,y,im.width,im.height]+EXTRA.get(k,[]);pl.append((im,x,y));x+=im.width+2;rh=max(rh,im.height)
 S=Image.new('RGBA',(W,y+rh),(0,0,0,0))
 for im,xx,yy in pl:S.paste(im,(xx,yy))
 S.save(os.path.join(ROOT,'assets/art/wudu-people.png'))
