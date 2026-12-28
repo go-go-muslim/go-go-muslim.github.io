@@ -74,8 +74,7 @@ miniFig=function(pose,x,y,s,o){const q={rukuHigh:'q31',ruku:'q32',rukuRound:'q33
  if(!k||!PA[k])return _miniFig(pose,x,y,s,o);paDraw(k,x,y,s*.72,{mid:1})};
 /* hands on the chest: his RIGHT arm is on our LEFT — small R / L tags say which is which */
 const _chestHands=chestHands;
-/* B is A mirrored: then it is truly the LEFT hand on top (the sheet's two pictures looked the same) */
-chestHands=function(x,y,v){const k=v===1?'q11':'q1'+(v+1),r=PA[k]&&paCard(k,x,82,40,48,v===1);if(!r)return _chestHands(x,y,v);
+chestHands=function(x,y,v){const k='q1'+(v+1),r=PA[k]&&paCard(k,x,82);if(!r)return _chestHands(x,y,v);
  g.font='bold 5px sans-serif';g.textAlign='center';const ty=r.y+r.h*.86;
  for(const [t,tx,col] of [[tr('R'),r.x+2.5,'#b03030'],[tr('L'),r.x+r.w-2.5,'#3050b0']]){g.fillStyle=col;g.beginPath();g.arc(tx,ty-1.8,3.2,0,7);g.fill();g.fillStyle='#fff';g.fillText(t,tx,ty)}g.textAlign='left'};
 const _kneeHand=kneeHand;
