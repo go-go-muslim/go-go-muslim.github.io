@@ -27,6 +27,9 @@ VARIANTS=[('spice2','spice',.30,lambda h,s,v:abs(h-.075)<.085 and v<.82 and s>.2
 VARIANTS+=[('vegf2','vegf',.55,lambda h,s,v:.3<h<.52 and s>.2),('msemen2','msemen',.25,lambda h,s,v:.55<h<.74 and s>.2),
  ('fatima2','fatima',-.35,lambda h,s,v:.78<h<.97 and s>.18),('carpet3','carpet',.3,lambda h,s,v:(h>.9 or h<.03) and s>.35),
  ('adamdad2','adamdad',.35,lambda h,s,v:abs(h-.25)<.1 and s>.2),('adamdad3','adamdad',.6,lambda h,s,v:abs(h-.25)<.1 and s>.2)]
+# Anas's family (Dec 29): his father Si Hamza, his mother Lalla Salima, his sister Khadija
+VARIANTS+=[('anasDad','adamdad',.72,lambda h,s,v:abs(h-.25)<.1 and s>.2),('anasMom','msemen',-.42,lambda h,s,v:.55<h<.74 and s>.2),
+ ('kidPigtails3','kidPigtails',.25,lambda h,s,v:.1<h<.2 and s>.45)]
 # the pupils of Nour School (Dec 29): kids of the first kid sheet with other colours
 VARIANTS+=[('kidCurly2','kidCurly',-.25,lambda h,s,v:.5<h<.64 and s>.18),          # light-blue shirt -> green
  ('kidPigtails2','kidPigtails',.8,lambda h,s,v:.1<h<.2 and s>.45),                  # yellow dress -> pink
@@ -90,7 +93,26 @@ def anas_from(src,dst):
         elif yy>h0*.55 and .52<h<.75 and s>.2:      # navy trousers -> the qamis goes down to the ankles
           rr,gg,bb=colorsys.hsv_to_rgb(.1,.3,min(1,.45+v*1.3));arr[yy,xx,:3]=[int(rr*255),int(gg*255),int(bb*255)]
     frames[(dst,c)]=Image.fromarray(arr)
-anas_from('karim','anas');anas_from('karimB','anasB')
+# Anas is the boy with glasses (kid sheet 1, row 5), Hamza's best friend (Dec 29); his bare feet for the mosque
+def barefoot_from(src,dst):
+  ORDER.append(dst)
+  for c in range(9):
+    arr=np.array(frames[(src,c)]).copy();h0,w0=arr.shape[:2]
+    for yy in range(int(h0*.86),h0):
+      for xx in range(w0):
+        r_,g_,b_,a_=arr[yy,xx]
+        if not a_:continue
+        h,s,v=colorsys.rgb_to_hsv(r_/255,g_/255,b_/255)
+        if s<.32 and v>.42:arr[yy,xx,:3]=[int(232*min(1,v+.1)),int(176*min(1,v+.1)),int(140*min(1,v+.1))]
+    frames[(dst,c)]=Image.fromarray(arr)
+barefoot_from('kidGlasses','kidGlassesB')
+# Anas's little sisters, Khadija (6) and Aicha (4): smaller girls from the kid sheets
+def smaller(src,dst,k):
+  ORDER.append(dst)
+  for c in range(9):
+    im=frames[(src,c)];sm=im.resize((max(1,round(im.width*k)),max(1,round(im.height*k))),Image.LANCZOS)
+    al=np.array(sm);al[...,3]=np.where(al[...,3]>110,255,0);frames[(dst,c)]=Image.fromarray(al)
+smaller('kidPigtails3','khadija',.88);smaller('kidScarf','aicha',.8)
 # pack
 x=0;y=0;rowh=0;rects={};out=[]
 for name in ORDER:
