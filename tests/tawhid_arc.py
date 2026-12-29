@@ -19,7 +19,7 @@ async def main():
         await pg.goto(BASE+'/test.html');await pg.wait_for_timeout(800)
         r=await pg.evaluate("""async()=>{const T=window.__T,G=()=>T.G();T.setTitle(false);T.setLang('"""+sys.argv[1]+"""');T.MISS.clear();const log=[];
           const g=G();g.ch=1;g.f.introDone=1;g.f.stars=1;g.f.creator=1;g.f.dream=1;g.day=3;g.names=g.names||[];
-          T.loadMap('village',16,13,'right');await T.brahimTalk();log.push('t1 '+g.cards.includes('qasam'));
+          T.loadMap('souk',12,20,'right');await T.brahimTalk();log.push('t1 '+g.cards.includes('qasam'));
           T.refreshNpcs(true);T.loadMap('home',7,6,'right');await T.mehdiTalk();T.loadMap('forest',6,9,'left');log.push('forest npcs '+T.npcs().map(n=>n.id).join(','));await T.mehdiTalk();log.push('t2 '+g.cards.includes('tamima'));
           T.loadMap('home',6,6,'up');await T.grandpaInvite();log.push('invite-sameday t3s='+(g.f.t3s||0));g.f.t3s=0;
           g.day++;await T.grandpaInvite();T.loadMap('shrine',10,6,'right');await T.grandpaShrineTalk();log.push('t3 '+g.cards.includes('dua')+' t4on='+g.f.t4on);

@@ -44,7 +44,7 @@ for(let i=0;i<20;i++){const d=NPCDEFS.find(n=>n.id==='mourner'+i);if(d)d.look={f
   if(t>=450&&t<570)return['souk',11,8,'down'];if(t>=570&&t<720)return['village',14,9,'down'];
   if(t>=840&&t<1020)return['fields',19,8,'down'];if(t>=1020&&t<1170)return['village',14,13,'down'];return null};
  d.at=()=>{const o=at0();if(!o||o[0]!=='home')return o;return dadOut()||o};
- Object.defineProperty(d,'still',{get:()=>G.map==='home'||G.map==='mosque',configurable:true});
+ Object.defineProperty(d,'still',{get:()=>G.map==='home'||G.map==='mosque'||G.map==='souk',configurable:true});
  d.talk=async()=>{const L={souk:[`Mom gave me a long list: tomatoes, onions, mint... and a surprise for you!`,`Look how the honest merchants weigh: "Woe to those who give less than they should." (83:1)`],
   village:[`I have errands in the village this morning. Be good, habibi!`,`Have you greeted Ammi Driss and the neighbours today?`],
   fields:[`I'm helping Ilyas with the irrigation. Hard work, but blessed work!`,`"No one has eaten better food than what he eats from the work of his own hands." (al-Bukhari 2072)`],
