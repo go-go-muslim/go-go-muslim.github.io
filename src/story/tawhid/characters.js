@@ -8,8 +8,8 @@ const T2ok=()=>has('qasam')&&!has('tamima')&&G.ch>=1&&G.ch<5;
 const T3ok=()=>has('tamima')&&!has('dua')&&G.ch>=1&&G.ch<5&&G.day>(G.f.t2day||0);
 const T5ok=()=>false;
 const T6ok=()=>has('nasiha')&&!has('ruqya')&&G.ch>=3&&G.ch<5;
-/* Si Brahim sells his oranges at the souk (Dec 29), beside the vegetable seller, facing her */
-N('brahim',{look:LK.brahim,still:1,nv:1,at:()=>G.ch>=1&&G.ch<5?['souk',13,20,'right']:null,bang:T1ok,talk:brahimTalk});
+/* Si Brahim sells his oranges at the souk (Dec 29): at the stall of oranges and vegetables, its left corner */
+N('brahim',{look:LK.brahim,still:1,nv:1,at:()=>G.ch>=1&&G.ch<5?['souk',9,19,'down']:null,bang:T1ok,talk:brahimTalk});
 N('mehdi',{look:LK.mehdi,still:1,at:()=>{if(!T2ok())return null;return G.f.t2s?['forest',5,9,'right']:['home',8,6,'left']},bang:T2ok,talk:mehdiTalk});
 N('anasF',{look:{f:147},still:1,at:()=>T2ok()&&G.f.t2s?['forest',7,10,'left']:null,talk:mehdiTalk});
 N('yousF',{look:{f:34},still:1,at:()=>T2ok()&&G.f.t2s?['forest',4,10,'right']:null,talk:mehdiTalk});
