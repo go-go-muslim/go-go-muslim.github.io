@@ -144,7 +144,8 @@
   "features/cast4.js",
   "world/quarter3.js",
   "graphics/rooms3-data.js",
-  "world/rooms3.js"
+  "world/rooms3.js",
+  "features/school-day.js"
  ],
  "test": [
   "test-mocks.js",

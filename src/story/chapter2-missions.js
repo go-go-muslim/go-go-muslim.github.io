@@ -302,6 +302,6 @@ setInterval(()=>{if(!dailyFree()||G.ch!==2)return;const f=G.f,gm=G.gm,p=GPT();
  else if(!f.istisqa)o.push('Tomorrow morning: the rain prayer at the musalla (your family will come for you).');
  else if(!f.tvNews)o.push('Mission 4: go home and spend some time with your family.');
  else if(!f.kusuf)o.push('Tomorrow at about 9:00: the eclipse. Pray with the village.');
- if(kid()&&schoolToday()&&G.f.lessonDay!==G.day)o.push('School: class from 10:00 to 11:00 (Ms. Salma, in the quarter).');
+ if(kid()&&schoolToday()&&G.f.lessonDay!==G.day)o.push('School: class from 9:30 to 11:30 (Ms. Salma, in the quarter).');
  if(G.gm!=null&&soukOpen())o.push('It is Sunday: the weekly souk is open, west of the quarter.');
  return o}}

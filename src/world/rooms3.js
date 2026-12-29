@@ -84,7 +84,7 @@ const FLAT={z:-999};
 {const m=room3('school',R3_S,'Nour School');
  m.F('whiteboard',10.75,3.65,[],FLAT);m.F('mapPoster',15.2,3.3,[],FLAT);m.F('bags',2.2,6.4,[],FLAT);
  m.F('tdesk',16.8,5.9,[[16,4],[17,4],[16,5],[17,5]]);m.F('shelfS',18.9,5.0,[[18,4],[19,4]]);m.F('globe',19.5,7.0,[[19,6]]);m.F('bin',19.5,10.0,[[19,9]]);
- const TAKEN=new Set(['4,7','6,7','8,7','13,7','15,7']);
+ const TAKEN=new Set(['4,7','6,7','8,7','13,7','15,7','4,9','8,9','13,9','17,9']);   /* pupils' seats (features/school-day.js) */
  for(const y of [7,9])for(const x of [4,6,8,13,15,17])m.F('pdesk',x+.5,y+1,TAKEN.has(x+','+y)?[]:[[x,y]],{z:y*16+4});
  warp(m,10,10,'quarter',4,7,'down');
  SCH.bx=10.75*16;SCH.by=2.5*16;SCH.bw=56}

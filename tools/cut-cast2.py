@@ -27,7 +27,13 @@ VARIANTS=[('spice2','spice',.30,lambda h,s,v:abs(h-.075)<.085 and v<.82 and s>.2
 VARIANTS+=[('vegf2','vegf',.55,lambda h,s,v:.3<h<.52 and s>.2),('msemen2','msemen',.25,lambda h,s,v:.55<h<.74 and s>.2),
  ('fatima2','fatima',-.35,lambda h,s,v:.78<h<.97 and s>.18),('carpet3','carpet',.3,lambda h,s,v:(h>.9 or h<.03) and s>.35),
  ('adamdad2','adamdad',.35,lambda h,s,v:abs(h-.25)<.1 and s>.2),('adamdad3','adamdad',.6,lambda h,s,v:abs(h-.25)<.1 and s>.2)]
-VARIANTS+=[(n+'B',f+'B',d,p) for n,f,d,p in VARIANTS if f!='nursem']
+# the pupils of Nour School (Dec 29): kids of the first kid sheet with other colours
+VARIANTS+=[('kidCurly2','kidCurly',-.25,lambda h,s,v:.5<h<.64 and s>.18),          # light-blue shirt -> green
+ ('kidPigtails2','kidPigtails',.8,lambda h,s,v:.1<h<.2 and s>.45),                  # yellow dress -> pink
+ ('kidSpiky2','kidSpiky',.55,lambda h,s,v:.02<h<.11 and s>.68 and v>.55),           # orange t-shirt -> blue
+ ('kidHijab2','kidHijab',.5,lambda h,s,v:.4<h<.56 and s>.25),                       # teal hijab -> rose
+ ('kidHijab3a','kidHijab',.14,lambda h,s,v:.4<h<.56 and s>.25),('kidHijab3','kidHijab3a',.32,lambda h,s,v:.68<h<.84 and s>.12)]   # navy hijab, peach dress
+VARIANTS+=[(n+'B',f+'B',d,p) for n,f,d,p in VARIANTS if f!='nursem' and not f.startswith('kid')]
 frames={};ORDER=[]
 for fname,rows in SHEETS:
   im=ImageOps.exif_transpose(Image.open(os.path.join(ROOT,'tools/src-art',fname))).convert('RGB')
@@ -64,7 +70,7 @@ for nn,src,dh,pick in VARIANTS:
     for yy in range(h0):
       for xx in range(w0):
         r_,g_,b_,a_=arr[yy,xx]
-        if not a_ or yy<h0*(.40 if src.startswith('spice') else 0 if src.rstrip('B') in ('vegf','msemen','fatima') else .28): continue
+        if not a_ or yy<h0*(.40 if src.startswith('spice') else 0 if src.rstrip('B') in ('vegf','msemen','fatima') or src.startswith('kid') else .28): continue
         h,s,v=colorsys.rgb_to_hsv(r_/255,g_/255,b_/255)
         if pick(h,s,v):
           rr,gg,bb=colorsys.hsv_to_rgb((h+dh)%1,s,v);arr[yy,xx,:3]=[int(rr*255),int(gg*255),int(bb*255)]

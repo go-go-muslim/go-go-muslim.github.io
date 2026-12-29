@@ -1,14 +1,14 @@
 /* src/features/daily-life.js
    Daily life on the game clock (chapters 1-3, while Hamza is a child):
    - the day of the week under the clock (Friday = Jumu'ah, Sunday = souk day);
-   - school: class is from 10:00 to 11:00 every day except Friday. A reminder at 10:00; at 11:00,
+   - school: class is from 9:30 to 11:30 every day except Friday (features/school-day.js). A reminder at 9:20; at 10:30,
      if Hamza has not come, Ammi Hassan the school caretaker arrives on his bicycle and takes him;
    - bedtime: at 20:30 (or a quarter of an hour after Isha, if Isha comes later) a child must be at
      home: Hamza goes home and to bed. Story scenes (always played with adults) are never cut.
    (All files share one scope and load in the order of src/manifest.json.) */
 const WDAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const weekday=()=>gameNow().getDay();
-const SCHOOL_START=600,SCHOOL_LATE=660,BEDTIME=1230;
+const SCHOOL_START=560,SCHOOL_LATE=630,BEDTIME=1230;   /* the reminder at 9:20 when the pupils run in; Ammi Hassan at 10:30 */
 const wt=ms=>window.__TEST?Promise.resolve():sleep(ms);
 function bedtime(){return Math.max(BEDTIME,GPT().isha+15)}
 function schoolToday(){return kid()&&G.ch>=1&&G.ch<=3&&weekday()!==5}
@@ -26,13 +26,13 @@ setInterval(()=>{if(!dailyFree()||!kid()||G.ch>3)return;const gm=G.gm,p=GPT();
  if(!G.f.forestDusk&&(gm>=bedtime()||gm<p.fajr-1)){run(goToBed);return}
  /* school */
  if(!schoolToday()||G.f.lessonDay===G.day)return;
- if(gm>=SCHOOL_START&&gm<SCHOOL_LATE&&G.f.schoolCall!==G.day){G.f.schoolCall=G.day;if(G.map!=='school')toast(`School time! Class is from 10:00 to 11:00 — Ms. Salma is waiting for you.`,3200)}
+ if(gm>=SCHOOL_START&&gm<SCHOOL_LATE&&G.f.schoolCall!==G.day){G.f.schoolCall=G.day;if(G.map!=='school')toast(`School time! Class is from 9:30 to 11:30 — Ms. Salma is waiting for you.`,3200)}
  else if(gm>=SCHOOL_LATE&&gm<SCHOOL_LATE+60&&G.f.schoolLate!==G.day){G.f.schoolLate=G.day;run(G.map==='school'?teacherCalls:bikeToSchool)}},700);
 
 async function goToBed(){const home=['home','bedroom'].includes(G.map),t=HM(bedtime());
  await say(RAW(home?fmt(`It's {t} — bedtime for children. Hamza says goodnight to his family.`,{t}):fmt(`It's {t}! Children must be home at night. Hamza hurries back home — Mom and Dad are waiting for him.`,{t})));
  await sleepNight()}
-async function teacherCalls(){await say(`Hamza! Class started at 10:00 — come and sit down, quickly.`,`Ms. Salma`);await teacherTalk()}
+async function teacherCalls(){await say(`Hamza! Class started at 9:30 — come and sit down, quickly.`,`Ms. Salma`);await teacherTalk()}
 
 /* ---------- Ammi Hassan and his bicycle ---------- */
 const HASSAN=`Ammi Hassan`,LK_HASSAN={f:28};
@@ -59,7 +59,7 @@ function bikeScene(st){return _t=>{const day=sunAt(G.gm).alt>0;
  drawBike(bx,128,1,st.ride);
  if(st.bub)bubbleAt(bx+6,62,tr('School! School!'))}}
 async function bikeToSchool(){const st={an:{},bx:200,hx:56,ride:0,q:0,bub:0};
- await say(`11:00 already... and Hamza is not at school!`);
+ await say(`10:30 already... and Hamza is not at school!`);
  hideDlg();await fadeOut();setCut(bikeScene(st));await fadeIn();
  bikeBell();await stTo(st,'bx',96,1700);bikeBell();
  st.q=1;await wt(1100);st.bub=1;await wt(1700);st.q=0;

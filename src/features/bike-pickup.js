@@ -1,5 +1,5 @@
 /* src/features/bike-pickup.js
-   Late for school, the new way (Dec 28): at 11:00, if Hamza is not in class, Ammi Hassan the school caretaker comes
+   Late for school, the new way (Dec 28): at 10:30, if Hamza is not in class, Ammi Hassan the school caretaker comes
    for him on his red tandem bicycle (the creator's art, assets/art/bike.png, cut by tools/cut-bike.py), right where
    Hamza is. Hamza freezes with a "?", the bicycle rides in from the nearest exit of the map along the paths, rings
    its bell; Hamza climbs onto the back seat and they race off to school. Indoors, Hamza first steps out of the
@@ -48,7 +48,7 @@ const bkBack=s=>s.split('').reverse().map(c=>({r:'l',l:'r',u:'d',d:'u'})[c]).joi
   for(let k=0;k<3&&!BIKE_MAPS.has(G.map);k++){const m=MAPS[G.map],w=(m.warps||[]).find(w=>BIKE_MAPS.has(w.to))||(m.warps||[])[0];if(!w)break;
    await fadeOut();loadMap(w.to,w.tx,w.ty,w.dir);refreshNpcs(true);await fadeIn()}
   const path=BIKE_MAPS.has(G.map)?bikePath():null;if(!path)return _oldBike();
-  await say(`11:00 already... and Hamza is not at school!`);hideDlg();
+  await say(`10:30 already... and Hamza is not at school!`);hideDlg();
   const go=bkDirs(path),last=path[path.length-1];
   BIKE={x:path[0][0],y:path[0][1],dir:{r:'right',l:'left',u:'up',d:'down'}[go[0]],h:'left',hamza:0};refreshNpcs(true);
   P.moving=false;emote('me','?',2600+go.length*110);bikeBell();
