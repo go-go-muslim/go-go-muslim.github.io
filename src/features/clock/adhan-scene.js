@@ -14,15 +14,12 @@ const ADHAN_SEQ=[['اللهُ أَكْبَرُ، اللهُ أَكْبَرُ','A
  ['اللهُ أَكْبَرُ، اللهُ أَكْبَرُ','Allahu akbar, Allahu akbar','Allah is the Greatest, Allah is the Greatest'],['لَا إِلٰهَ إِلَّا اللهُ','La ilaha illa-Llah','None deserves worship but Allah']];
 let _arVoice;function arVoice(){if(_arVoice!==undefined)return _arVoice;try{const v=speechSynthesis.getVoices();_arVoice=v.find(x=>/^ar/i.test(x.lang))||null;if(!v.length)_arVoice=undefined}catch(e){_arVoice=null}return _arVoice||null}
 try{speechSynthesis.onvoiceschanged=()=>{_arVoice=undefined;arVoice()}}catch(e){}
-/* the two opening takbirs: the start of your own recording, or an Arabic voice, or a gentle melody */
+/* the two opening takbirs: the start of the adhan recording */
 async function playTakbirs(){audioInit();if(!S.sound)return 4200;
  if(adhanBlob&&AC){const buf=await decodeAdhan();if(buf){const sec=Math.min(buf.duration,S.tkSec||14),src=AC.createBufferSource(),gn=AC.createGain();src.buffer=buf;src.connect(gn);gn.connect(AC.destination);
   const t=AC.currentTime;gn.gain.setValueAtTime(1,t);gn.gain.setValueAtTime(1,t+sec-1.2);gn.gain.linearRampToValueAtTime(0,t+sec);try{src.start(t,0,sec)}catch(e){}return sec*1000}}
- const v=arVoice();if(v){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('اللهُ أكبرُ... اللهُ أكبر');u.voice=v;u.lang=v.lang;u.rate=.45;u.pitch=.85;speechSynthesis.speak(u);return 5200}catch(e){}}
- if(!AC)return 4200;const t0=AC.currentTime+.05,note=(f,s,d,f2)=>{const o=AC.createOscillator(),gn=AC.createGain(),lf=AC.createOscillator(),lg=AC.createGain();o.type='triangle';o.frequency.setValueAtTime(f,t0+s);if(f2)o.frequency.linearRampToValueAtTime(f2,t0+s+d*.8);
-  lf.frequency.value=5.5;lg.gain.value=f*.012;lf.connect(lg);lg.connect(o.frequency);gn.gain.setValueAtTime(0,t0+s);gn.gain.linearRampToValueAtTime(.09,t0+s+.12);gn.gain.setValueAtTime(.09,t0+s+d-.25);gn.gain.linearRampToValueAtTime(0,t0+s+d);o.connect(gn);gn.connect(AC.destination);o.start(t0+s);lf.start(t0+s);o.stop(t0+s+d+.05);lf.stop(t0+s+d+.05)};
- /* Al-lah-u ak-bar, twice (rast-like contour) */
- for(const b of [0,3]){note(293.7,b,.45);note(293.7,b+.45,.35,329.6);note(329.6,b+.8,.9,349.2);note(329.6,b+1.7,.35);note(293.7,b+2.05,.75)}return 5400}
+ /* no recording: silence (the synthetic voice and the made-up melody are gone, Dec 29) */
+ return 3000}
 function adhanScene(st){return _t=>{const t=clock,gm=G.gm??720,a=sunAt(gm).alt,[top,bot]=skyCols(a,false);
  const gr=g.createLinearGradient(0,0,0,144);gr.addColorStop(0,rgb(top));gr.addColorStop(1,rgb(bot));g.fillStyle=gr;g.fillRect(0,0,160,144);
  const sv=Math.max(0,Math.min(1,(-a-7)/9));if(sv>0)for(const [x,y,r] of STARS){g.fillStyle=`rgba(255,255,255,${sv*(.6+.4*Math.sin(t/300+x))})`;g.fillRect(x,y*1.4,r,r)}
@@ -69,11 +66,13 @@ function adhanScene(st){return _t=>{const t=clock,gm=G.gm??720,a=sunAt(gm).alt,[
  g.fillStyle='rgba(20,15,10,.55)';g.fillRect(2,2,48,9);g.fillStyle='#ffe9a8';g.font='bold 4.6px sans-serif';g.fillText(pName(st.k)+' · '+HM(gm),4,8.2)}}
 function wrapText(s,x,y,w,lh,dir){const words=String(s).split(' ');let line='',yy=y;const out=[];for(const wd of words){const tst=line?line+' '+wd:wd;if(g.measureText(tst).width>w&&line){out.push(line);line=wd}else line=tst}if(line)out.push(line);
  if(dir)g.direction=dir;for(const l of out){g.fillText(l,x,yy);yy+=lh}g.direction='inherit'}
-async function gameAdhan(k){const seq=ADHAN_SEQ.map((l,i)=>i).filter(i=>!ADHAN_SEQ[i][3]||k==='fajr');const st={k,i:0,j:0,ti:clock,seq,talking:1};
+/* shorter (Dec 29): the takbirs are heard, then each phrase is shown once (the repeated ones only once), quickly */
+async function gameAdhan(k){const all=ADHAN_SEQ.map((l,i)=>i).filter(i=>!ADHAN_SEQ[i][3]||k==='fajr');
+ const seq=all.filter((i,n)=>n===0||ADHAN_SEQ[i][0]!==ADHAN_SEQ[all[n-1]][0]||n===all.length-2);const st={k,i:0,j:0,ti:clock,seq,talking:1};
  hideDlg();await fadeOut();setCut(adhanScene(st));await fadeIn();
- const tk=await playTakbirs();st.ti=clock;await sleep(Math.max(3200,tk));
- for(let j=1;j<seq.length;j++){st.j=j;st.i=seq[j];st.ti=clock;st.talking=1;await sleep(2300);st.talking=0;await sleep(350)}
- await sleep(500);await fadeOut();setCut(null);await fadeIn();
+ const tk=await playTakbirs();st.ti=clock;await sleep(Math.max(2600,Math.min(9000,tk)));
+ for(let j=1;j<seq.length;j++){st.j=j;st.i=seq[j];st.ti=clock;st.talking=1;await sleep(1250);st.talking=0;await sleep(200)}
+ await sleep(300);await fadeOut();setCut(null);await fadeIn();
  await toast(RAW(fmt(tr('{p}: the adhan has been called — the mosque is open for prayer.'),{p:pName(k)})),2600)}
 /* trigger: when the game clock reaches a prayer time */
 {const _adv=advanceBy;advanceBy=function(min,natural){const b=G&&G.gm;_adv(min);if(!natural||b==null||!G||G.gm==null)return;const p=GPT();
