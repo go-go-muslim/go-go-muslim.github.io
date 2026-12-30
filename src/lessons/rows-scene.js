@@ -12,7 +12,7 @@ function rowsPose(st){const a=st.an&&st.an.pose;if(!a)return {p:st.pose,k:1,from
 /* one worshipper from behind; x = centre, y = feet, s = scale */
 function backPerson(x,y,s,P,c,o={}){const pose=P.p,k=P.k,[ro,rd]=c,skin=o.skin||'#d9a57e',O='#2b2135';
  const H=(a,b)=>a+(b-a)*k;                                       /* blend from the previous pose */
- const lvl={stand:1,takbir:1,dua:1,dua2:1,salamR:1,salamL:1,ruku:.62,sit:.55,sujud:.3}, L=H(lvl[P.from]||1,lvl[pose]||1);
+ const lvl={stand:1,qiyam:1,itidal:1,takbir:1,dua:1,dua2:1,salamR:1,salamL:1,ruku:.62,sit:.55,tash:.55,sujud:.3}, L=H(lvl[P.from]||1,lvl[pose]||1);
  const hT=34*s*L+6*s*(1-L),sh=Math.max(7,(28-(1-L)*14))*s,w=11*s*(o.wide||1);
  /* feet (soles show when sitting or in sujud) */
  if(L<.7){g.fillStyle='#e9d2b6';g.beginPath();g.ellipse(x-4*s,y-1.2*s,2.6*s,1.6*s,0,0,7);g.ellipse(x+4*s,y-1.2*s,2.6*s,1.6*s,0,0,7);g.fill()}
@@ -58,7 +58,9 @@ function rowsScene(st){return t=>{const P=rowsPose(st),out=st.place==='musalla';
  if(st.cap){g.fillStyle='rgba(43,33,53,.85)';g.fillRect(0,0,160,11);g.fillStyle='#ffd84a';g.font='bold 5.6px sans-serif';g.textAlign='center';g.direction=LANG==='ar'?'rtl':'ltr';g.fillText(tr(st.cap),80,7.6);g.direction='ltr';g.textAlign='left'}}}
 async function toRowsPose(st,p,ms=500){st.an=st.an||{};st.an.pose={f:st.pose,t0:clock,d:Math.max(1,ms)};st.pose=p;await wt(ms+40);st.an.pose=null}
 async function playRows(st,seq){hideDlg();for(const [p,ms,cap] of seq){if(cap!==undefined)st.cap=cap;await toRowsPose(st,p,Math.min(500,ms));await wt(Math.max(0,ms-500))}}
-/* the movements of n rak'ahs, compressed for the congregation */
-function rakahSeq(n){const s=[['takbir',900,`Allahu akbar`]];for(let i=1;i<=n;i++){const c=RAW(fmt(`Rak'ah {i} of {n}`,{i,n}));
- s.push(['stand',1300,c],['ruku',1000,c],['stand',700,c],['sujud',900,c],['sit',700,c],['sujud',900,c]);if(i===2||i===n)s.push(['sit',1300,`At-tashahhud`])}
- s.push(['salamR',900,`As-salamu 'alaykum wa rahmatullah`],['salamL',900,`As-salamu 'alaykum wa rahmatullah`]);return s}
+/* the congregation, about 20 seconds (Dec 30): the first rak'ah is shown, the screen goes black until the last
+   sitting, then the tashahhud and the salam, to the RIGHT first, then to the left */
+function rakahSeq(n){const c=RAW(fmt(`Rak'ah {i} of {n}`,{i:1,n}));
+ const s=[['takbir',1500,`Allahu akbar`],['qiyam',2500,c],['ruku',2000,c],['itidal',1300,c],['sujud',1700,c],['sit',1200,c],['sujud',1700,c]];
+ if(n>1)s.push(['black',2600,`The prayer continues until the last sitting…`]);
+ s.push(['tash',2200,`At-tashahhud`],['salamR',1500,`As-salamu 'alaykum wa rahmatullah`],['salamL',1500,`As-salamu 'alaykum wa rahmatullah`]);return s}

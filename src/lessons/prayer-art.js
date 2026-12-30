@@ -108,8 +108,8 @@ wBilal=function(t){const c=W.bilHold&&PA[W.bilHold===2?'bq1':'bq0'];if(!c)return
 const _backPerson=backPerson;
 backPerson=function(x,y,s,P,c,o={}){if(!o.me||!PA.k11)return _backPerson(x,y,s,P,c,o);
  const pick=p=>({takbir:'k12',dua:'k12',dua2:'k12',ruku:'k14',sujud:'k21',sit:'k22',salamR:'k24',salamL:'k24'}[p]||'k11'),p=P.k<.5?P.from:P.p,k=pick(p),sc=36*s/104;
- /* from behind his right is our right; the sheet's salam frame turns to his left, so it is mirrored for salamR */
- const r=paDraw(k,x,y+1*s,sc,{mid:1,flip:p==='salamR'});
+ /* from behind his right is our right: the sheet's salam frame (k24) turns to his right; mirrored for salamL */
+ const r=paDraw(k,x,y+1*s,sc,{mid:1,flip:p==='salamL'});
  if(r){g.fillStyle='#ffd84a';g.beginPath();g.moveTo(x,r.y-3);g.lineTo(x-2.4,r.y-7);g.lineTo(x+2.4,r.y-7);g.closePath();g.fill()}};
 
 /* while Hamza shows a position, the dialogue box goes to the top so it never hides his body (#scr.dtop, game.css) */
