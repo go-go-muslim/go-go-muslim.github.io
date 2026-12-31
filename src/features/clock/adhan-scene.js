@@ -25,6 +25,7 @@ function adhanScene(st){return _t=>{const t=clock,gm=G.gm??720,a=sunAt(gm).alt,[
  const sv=Math.max(0,Math.min(1,(-a-7)/9));if(sv>0)for(const [x,y,r] of STARS){g.fillStyle=`rgba(255,255,255,${sv*(.6+.4*Math.sin(t/300+x))})`;g.fillRect(x,y*1.4,r,r)}
  if(a>-2){const k=Math.max(0,Math.min(1,(a+2)/10));g.fillStyle=`rgba(255,240,190,${.5*k})`;g.beginPath();g.arc(140,22,9,0,7);g.fill()}else{const m=moonAt(gm);if(m.alt>0)moonDisk(138,20,6,m.age)}
  const night=a<-6,lit=night?.55:0;
+ if(typeof adhanArt==='function'&&adhanArt(st,t,gm,night))return;
  /* the village roofs */
  const roof=(x,w,h,c)=>{g.fillStyle=c;g.fillRect(x,144-h,w,h);g.fillStyle='rgba(0,0,0,.12)';g.fillRect(x,144-h,w,2);if(night){g.fillStyle='rgba(255,214,120,.8)';g.fillRect(x+w/3,144-h+7,3,4)}};
  roof(0,30,30,night?'#4a4258':'#e8d6b8');roof(28,24,22,night?'#544a62':'#f2e2c4');roof(96,30,26,night?'#4a4258':'#ead2a8');roof(124,36,34,night?'#3f3a52':'#e2c9a0');
@@ -48,7 +49,9 @@ function adhanScene(st){return _t=>{const t=clock,gm=G.gm??720,a=sunAt(gm).alt,[
  g.fillStyle='#2a1a10';g.fillRect(-2,-21.2,1,.9);g.fillRect(1,-21.2,1,.9);
  g.fillStyle='#3a1a14';g.beginPath();g.ellipse(0,-17.4,1.2,talk?1.1:.3,0,0,7);g.fill();
  for(const sd of [-1,1]){g.fillStyle='#2e6a3e';g.beginPath();g.moveTo(sd*4,-13);g.lineTo(sd*7.5,-17);g.lineTo(sd*6,-19);g.lineTo(sd*3,-15);g.fill();g.fillStyle='#d49a72';g.beginPath();g.arc(sd*5,-20.2,1.6,0,7);g.fill()}
- g.restore();const mox=bx+3,moy=by-30;
+ g.restore();adhanOverlay(st,t,gm,bx+3,by-30)}}
+/* the sound waves, the speech bubble, the progress dots and the time (shared with features/clock/adhan-art.js) */
+function adhanOverlay(st,t,gm,mox,moy){
  /* sound waves */
  if(st.talking){for(let i=0;i<3;i++){const p=((t/900)+i/3)%1;g.strokeStyle=`rgba(255,255,255,${.65*(1-p)})`;g.lineWidth=.9;g.beginPath();g.arc(mox+4,moy,6+p*14,-.8,.8);g.stroke()}}
  /* the comic speech bubble */
@@ -63,7 +66,7 @@ function adhanScene(st){return _t=>{const t=clock,gm=G.gm??720,a=sunAt(gm).alt,[
  g.restore();g.textAlign='left';
  /* progress dots */
  const n=st.seq.length;for(let i=0;i<n;i++){g.fillStyle=i<=st.j?'#ffd84a':'rgba(255,255,255,.35)';g.beginPath();g.arc(80-n*2.5+i*5+2.5,140,1.2,0,7);g.fill()}
- g.fillStyle='rgba(20,15,10,.55)';g.fillRect(2,2,48,9);g.fillStyle='#ffe9a8';g.font='bold 4.6px sans-serif';g.fillText(pName(st.k)+' · '+HM(gm),4,8.2)}}
+ g.fillStyle='rgba(20,15,10,.55)';g.fillRect(2,2,48,9);g.fillStyle='#ffe9a8';g.font='bold 4.6px sans-serif';g.fillText(pName(st.k)+' · '+HM(gm),4,8.2)}
 function wrapText(s,x,y,w,lh,dir){const words=String(s).split(' ');let line='',yy=y;const out=[];for(const wd of words){const tst=line?line+' '+wd:wd;if(g.measureText(tst).width>w&&line){out.push(line);line=wd}else line=tst}if(line)out.push(line);
  if(dir)g.direction=dir;for(const l of out){g.fillText(l,x,yy);yy+=lh}g.direction='inherit'}
 /* shorter (Dec 29): the takbirs are heard, then each phrase is shown once (the repeated ones only once), quickly */
@@ -72,7 +75,7 @@ async function gameAdhan(k){const all=ADHAN_SEQ.map((l,i)=>i).filter(i=>!ADHAN_S
  hideDlg();await fadeOut();setCut(adhanScene(st));await fadeIn();
  const tk=await playTakbirs();st.ti=clock;await sleep(Math.max(2600,Math.min(9000,tk)));
  for(let j=1;j<seq.length;j++){st.j=j;st.i=seq[j];st.ti=clock;st.talking=1;await sleep(1250);st.talking=0;await sleep(200)}
- await sleep(300);await fadeOut();setCut(null);await fadeIn();
+ st.talking=0;st.done=1;await sleep(900);await fadeOut();setCut(null);await fadeIn();
  await toast(RAW(fmt(tr('{p}: the adhan has been called — the mosque is open for prayer.'),{p:pName(k)})),2600)}
 /* trigger: when the game clock reaches a prayer time */
 {const _adv=advanceBy;advanceBy=function(min,natural){const b=G&&G.gm;_adv(min);if(!natural||b==null||!G||G.gm==null)return;const p=GPT();

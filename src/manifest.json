@@ -100,6 +100,8 @@
   "features/clock/story-sync.js",
   "features/clock/telescope-sprites.js",
   "features/clock/adhan-scene.js",
+  "graphics/adhan-data.js",
+  "features/clock/adhan-art.js",
   "features/metal-signs.js",
   "features/daily-life.js",
   "story/chapter2-missions.js",
