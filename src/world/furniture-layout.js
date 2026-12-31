@@ -4,7 +4,7 @@
    z:-999 = on the floor / wall (under everyone), dz = depth shift from y. Walls and blocked squares stay in each
    map's grid. (All files share one scope and load in the order of src/manifest.json.) */
 const FURN={
-  "home":[
+ "home":[
   {"sp":"h3_sofaS","x":2.469,"y":4.875,"w":32,"h":19},
   {"sp":"h3_tv","x":6.406,"y":4.813,"w":33.5,"h":28},
   {"sp":"h3_clock","x":4.375,"y":2.406,"w":13,"h":13,"z":0},
@@ -74,7 +74,9 @@ const FURN={
   {"sp":"hl_signL","x":12.5,"y":15,"w":18.5,"h":24}],
  "quarter":[
   {"sp":"hl_signR","x":2.5,"y":11,"w":18.5,"h":24},
-  {"sp":"hl_signL","x":21.5,"y":10,"w":18.5,"h":24}]
+  {"sp":"hl_signL","x":21.5,"y":10,"w":18.5,"h":24}],
+ "souk":[
+  {"sp":"h3_rugT","x":15.844,"y":21.531,"w":26.5,"h":17.5}]
 };
 const FURN_SHEETS=['r3_','h3_','hq_','hl_','fa_','sh_'];
 function furnExtra(o){const e={sp:o.sp,x:o.x*16,y:o.y*16,w:o.w,h:o.h};if(o.z!=null)e.z=o.z;else if(o.dz!=null)e.z=e.y+o.dz;return e}
