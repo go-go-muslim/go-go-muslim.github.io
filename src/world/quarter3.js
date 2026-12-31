@@ -27,7 +27,7 @@ ARTP.then(()=>loadImg('quarter3','art/quarter3.png')).then(()=>{const m=MAPS.qua
 '#######,,,,##########################',
 '#####,,,,,,##########################',
 '#####################################'],{name:'Nour Quarter',outdoor:true,enc:true,out:'T',paint:{img:'quarter3',sx:0,sy:0}});
- m.extra=[];for(const [k,x,y] of [['signR',2.5,11],['signL',21.5,10]])m.extra.push({sp:'hl_'+k,x:x*16,y:y*16,w:HILL3DATA[k][2]/2,h:HILL3DATA[k][3]/2});
+ m.extra=[];/* signs: src/world/furniture-layout.js */
  m.signs={'2,10':'NOUR SCHOOL — "Read! In the name of your Lord who created." (96:1)','25,12':'MUSALLA — open-air prayer ground for the two Eids.','21,9':'NORTH → back to the village centre.'};
  for(const x of [22,23,24])warp(m,x,1,'village',-(x-2),-25,'up');
  for(const y of [11,12])warp(m,0,y,'souk',-34,-(y+2),'left');

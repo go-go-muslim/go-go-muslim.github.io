@@ -100,7 +100,20 @@ function editorData() {
       maps.push({ id: use[1], name: use[3], file: f, anchor: `const ${c[1]}=[`, rows, img: `art/room-${use[1]}.png`, warps: warpsOf(rest), signs: signsOf(rest) });
     }
   }
-  return { maps, sources };
+  /* the furniture layout and the sprite sheets it draws from */
+  const FURN_FILE = 'src/world/furniture-layout.js', ft = read(FURN_FILE);
+  sources[FURN_FILE] = ft;
+  const fi = ft.indexOf('const FURN={'), fj = ft.indexOf('\n};', fi);
+  const furn = JSON.parse(ft.slice(fi + 'const FURN='.length, fj + 2));
+  const SHEETS = [['r3_', 'Rooms', 'rooms3', 'ROOMS3DATA', 'art/rooms3-furniture.png'], ['h3_', "Hamza's house", 'home3', 'HOME3DATA', 'art/home3-furniture.png'],
+    ['hq_', 'Hospital', 'hosp3', 'HOSP3DATA', 'art/hosp3-furniture.png'], ['hl_', 'Hill and signs', 'hill3', 'HILL3DATA', 'art/hill3-objects.png'],
+    ['fa_', 'Farm', 'farm', 'FARMDATA', 'art/farm.png'], ['sh_', 'Shrine', 'shrine', 'SHRINEDATA', 'art/shrine-obj.png']];
+  const sheets = {};
+  for (const [p, name, f, v, img] of SHEETS) {
+    const t = read(`src/graphics/${f}-data.js`), m = new RegExp(`const ${v}=(\\{[^\\n]*\\});`).exec(t);
+    if (m) sheets[p] = { name, img, data: JSON.parse(m[1]) };
+  }
+  return { maps, sources, furn, furnFile: FURN_FILE, sheets };
 }
 function buildEditor(out) {
   const html = read('tools/map-editor.html').replace('/*EDITOR_DATA*/null', () => JSON.stringify(editorData()).replace(/<\//g, '<\\/'));

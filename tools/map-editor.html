@@ -7,12 +7,15 @@
 <style>
 :root{--ink:#2b2135;--paper:#fffaf0;--sand:#f3e6c8;--green:#2f7d5a;--line:#d8c7a2}
 *{box-sizing:border-box}
-body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--sand);display:grid;grid-template-columns:300px 1fr;height:100vh}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--sand);display:grid;grid-template-columns:320px 1fr;height:100vh}
 aside{background:var(--paper);border-right:2px solid var(--line);padding:16px;overflow:auto}
 h1{font-size:18px;margin:0 0 4px}h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#7a6a50;margin:18px 0 6px}
 p.hint{margin:0 0 10px;color:#5d5246;font-size:13px}
 select,button,input{font:inherit}
 select{width:100%;padding:6px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--green);border-radius:9px;overflow:hidden;margin-top:12px}
+.tab{padding:8px;border:0;background:#fff;cursor:pointer;font-weight:600;color:var(--green)}
+.tab.on{background:var(--green);color:#fff}
 .brushes{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .brush{display:flex;align-items:center;gap:8px;padding:6px 8px;border:2px solid transparent;border-radius:8px;background:#fff;cursor:pointer;text-align:left}
 .brush.on{border-color:var(--green);background:#eef7f1}
@@ -20,41 +23,87 @@ select{width:100%;padding:6px;border:1px solid var(--line);border-radius:6px;bac
 .row{display:flex;gap:6px;flex-wrap:wrap}
 .btn{padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
 .btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.danger{color:#b0284a}
 .btn:disabled{opacity:.45;cursor:default}
 #info{font:13px/1.4 ui-monospace,monospace;background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 8px;min-height:44px}
 #status{font-size:13px;margin-top:8px;min-height:1.4em}
 #status.ok{color:var(--green)}#status.err{color:#b0284a}
 main{overflow:auto;position:relative}
 #wrap{padding:16px;display:inline-block}
-canvas{display:block;image-rendering:pixelated;cursor:crosshair;box-shadow:0 2px 12px #0002;background:#fff}
+canvas#cv{display:block;image-rendering:pixelated;cursor:crosshair;box-shadow:0 2px 12px #0002;background:#fff}
+body.fu canvas#cv{cursor:default}
 label.inline{display:flex;align-items:center;gap:8px;font-size:13px}
+label.inline input[type=range]{flex:1}
 details{margin-top:6px}summary{cursor:pointer;color:#5d5246}
 code{background:#f0e6d0;padding:0 4px;border-radius:3px}
+.sel{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px}
+.selhead{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.selhead canvas{background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/10px 10px;border-radius:6px;flex:none}
+.num{width:64px;padding:4px;border:1px solid var(--line);border-radius:6px}
+.pal{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;max-height:300px;overflow:auto;margin-top:6px;padding:2px}
+.pal button{aspect-ratio:1;border:1px solid var(--line);border-radius:7px;background:repeating-conic-gradient(#f4f1ea 0 25%,#fff 0 50%) 0 0/10px 10px;cursor:grab;padding:2px;display:grid;place-items:center}
+.pal button:hover{border-color:var(--green)}
+.pal canvas{max-width:100%;max-height:100%}
+.only-sq,.only-fu{display:none}
+body.sq .only-sq,body.fu .only-fu{display:block}
 </style>
 </head>
-<body>
+<body class="sq">
 <aside>
  <h1>Map editor</h1>
- <p class="hint">Paint the squares on the picture. The game reads the same grid that you see here.</p>
+ <p class="hint">The game reads exactly what you see here: the squares of each map and its furniture.</p>
 
  <h2>Map</h2>
  <select id="map"></select>
+ <div class="tabs"><button class="tab on" data-m="sq">Squares</button><button class="tab" data-m="fu">Furniture</button></div>
 
- <h2>Brush</h2>
- <div class="brushes" id="brushes"></div>
- <p class="hint" style="margin-top:8px">Click or drag to paint. <b>Right-click</b> a square to pick its kind. <b>Ctrl+Z</b> undoes.</p>
+ <div class="only-sq">
+  <h2>Brush</h2>
+  <div class="brushes" id="brushes"></div>
+  <p class="hint" style="margin-top:8px">Click or drag to paint. <b>Right-click</b> a square to pick its kind. <b>Ctrl+Z</b> undoes.</p>
+  <label class="inline"><input type="checkbox" id="showF" checked> Show the furniture</label>
+ </div>
+
+ <div class="only-fu">
+  <h2>Selected piece</h2>
+  <div class="sel" id="selBox">
+   <p class="hint" id="selNone">Click a piece on the map to select it. Drag it to move it; drag its green corner to resize it (hold <b>Shift</b> to stretch freely).</p>
+   <div id="selOn" style="display:none">
+    <div class="selhead"><canvas id="selPic" width="64" height="64"></canvas><div><b id="selName"></b><br><small id="selWhere" style="color:#7a6a50"></small></div></div>
+    <label class="inline">Size <input id="size" type="range" min="20" max="400" step="1"> <span id="sizeV" style="width:44px;text-align:right"></span></label>
+    <div class="row" style="margin:6px 0;align-items:center;font-size:13px">Width <input class="num" id="wPct" type="number" min="10" max="800" step="5">% Height <input class="num" id="hPct" type="number" min="10" max="800" step="5">%</div>
+    <label class="inline" style="margin-bottom:6px">Layer
+     <select id="layer" style="width:auto;flex:1;min-width:0"><option value="n">Normal (people in front or behind)</option><option value="f">Floor or wall (behind people)</option></select></label>
+    <div class="row" style="margin-bottom:6px">
+     <button class="btn" id="dup" title="Ctrl+D">Duplicate</button>
+     <button class="btn danger" id="del" title="Delete key">Delete</button>
+     <button class="btn" id="natural">Original size</button>
+    </div>
+    <div class="row">
+     <button class="btn" id="block" title="Blocks the squares along its bottom edge">Block the squares under it</button>
+     <button class="btn" id="free">Free them</button>
+    </div>
+    <p class="hint" style="margin:6px 0 0">Arrow keys nudge it (Shift = one square). People can walk through furniture unless the squares under it are blocked.</p>
+   </div>
+  </div>
+
+  <h2>Pictures</h2>
+  <p class="hint">Click a picture to <b>replace</b> the selected piece with it. With nothing selected, it is <b>added</b> in the middle of the map. You can also drag a picture onto the map.</p>
+  <div class="row" style="flex-wrap:nowrap"><select id="sheet" style="flex:1"></select><input id="find" placeholder="Search…" style="width:110px;padding:6px;border:1px solid var(--line);border-radius:6px"></div>
+  <div class="pal" id="pal"></div>
+ </div>
 
  <h2>View</h2>
  <label class="inline">Zoom <input id="zoom" type="range" min="0.5" max="2.5" step="0.25" value="1"></label>
  <label class="inline">Grid colours <input id="alpha" type="range" min="0" max="0.8" step="0.05" value="0.45"></label>
 
- <h2>Square</h2>
+ <h2 id="infoH">Square</h2>
  <div id="info">Move the mouse over the map.</div>
 
  <h2>Save</h2>
  <div class="row">
   <button class="btn primary" id="save" disabled>Save to GitHub</button>
-  <button class="btn" id="copy">Copy grid code</button>
+  <button class="btn" id="copy">Copy code</button>
   <button class="btn" id="dl">Download file</button>
   <button class="btn" id="reset" disabled>Undo all</button>
  </div>
@@ -64,7 +113,7 @@ code{background:#f0e6d0;padding:0 4px;border-radius:3px}
   <p class="hint">To save in one click, paste a GitHub <i>fine-grained token</i> that can only write to <code>go-go-muslim.github.io</code> (Settings → Developer settings → Fine-grained tokens → Repository access: only this repository → Permissions: Contents: Read and write). It stays in this browser only and is sent to GitHub only.</p>
   <input id="token" type="password" placeholder="github_pat_…" style="width:100%;padding:6px;border:1px solid var(--line);border-radius:6px">
   <div class="row" style="margin-top:6px"><button class="btn" id="tokSave">Remember</button><button class="btn" id="tokForget">Forget</button></div>
-  <p class="hint" style="margin-top:8px">Without a token: <b>Copy grid code</b>, open the file on GitHub (the link appears here), click the pencil, replace the grid and commit.</p>
+  <p class="hint" style="margin-top:8px">Without a token: <b>Download file</b>, then upload it to the same place on GitHub (the links appear here).</p>
   <p class="hint" id="ghlink"></p>
  </details>
 </aside>
@@ -78,66 +127,192 @@ const KINDS=[
 const KIND=Object.fromEntries(KINDS.map(k=>[k[0],k]));
 const $=s=>document.querySelector(s),cv=$('#cv'),g=cv.getContext('2d');
 let M=null,rows=null,orig=null,img=null,brush='.',zoom=1,alpha=.45,undo=[],painting=false,stroke=null;
+let mode='sq',pieces=[],origPieces='[]',sel=-1,hover=-1,drag=null,sliding=false;
+const r3=v=>Math.round(v*1000)/1000,r2=v=>Math.round(v*2)/2;
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+/* ---------- the sprite sheets ---------- */
+const SHEETS=DATA.sheets,SHIMG={};
+let sheetsLeft=Object.keys(SHEETS).length;
+for(const p in SHEETS){const im=new Image();im.onload=im.onerror=()=>{if(--sheetsLeft===0)buildPalette();draw()};im.src=SHEETS[p].img;SHIMG[p]=im}
+function spInfo(sp){const p=String(sp).slice(0,3),s=SHEETS[p];if(!s)return null;const r=s.data[String(sp).slice(3)];return r?{im:SHIMG[p],r,nw:r[2]/2,nh:r[3]/2,sheet:s.name,name:String(sp).slice(3)}:null}
+function picTo(c,sp,box){const i=spInfo(sp),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);if(!i||!i.im.complete)return;const [sx,sy,sw,sh]=i.r,k=Math.min(box/sw,box/sh,2);
+ x.imageSmoothingEnabled=true;x.drawImage(i.im,sx,sy,sw,sh,(c.width-sw*k)/2,(c.height-sh*k)/2,sw*k,sh*k)}
+
 /* ---------- the map list ---------- */
 DATA.maps.forEach((m,i)=>{const o=document.createElement('option');o.value=i;o.textContent=m.name+'  ('+m.file.split('/').pop()+')';$('#map').appendChild(o)});
-$('#map').onchange=()=>openMap(+$('#map').value);
+$('#map').onchange=()=>{if(dirty()&&!confirm('This map has changes that are not saved. Leave them?')){$('#map').value=DATA.maps.indexOf(M);return}openMap(+$('#map').value)};
+/* ---------- modes ---------- */
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>setMode(t.dataset.m));
+function setMode(m){mode=m;document.body.className=m;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.m===m));$('#infoH').textContent=m==='sq'?'Square':'Piece under the mouse';drag=null;draw()}
 /* ---------- brushes ---------- */
 for(const [c,label,,sw] of KINDS){const b=document.createElement('button');b.className='brush'+(c===brush?' on':'');b.dataset.c=c;
  b.innerHTML=`<span class="sw" style="background:${c==='.'?'#ffffff':sw}">${c==='.'?'':esc(c)}</span><span>${esc(label)}<br><small style="color:#8a7a60">${c==='.'?'.':esc(c)}</small></span>`;
  b.onclick=()=>setBrush(c);$('#brushes').appendChild(b)}
 function setBrush(c){brush=c;document.querySelectorAll('.brush').forEach(b=>b.classList.toggle('on',b.dataset.c===c))}
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
 /* ---------- open / draw ---------- */
-function openMap(i){M=DATA.maps[i];rows=M.rows.map(r=>r.split(''));orig=M.rows.slice();undo=[];img=null;
+function openMap(i){M=DATA.maps[i];rows=M.rows.map(r=>r.split(''));orig=M.rows.slice();undo=[];img=null;sel=-1;hover=-1;
+ pieces=JSON.parse(JSON.stringify(DATA.furn[M.id]||[]));origPieces=JSON.stringify(pieces);
  const im=new Image();im.onload=()=>{img=im;draw()};im.onerror=()=>{img=null;draw()};im.src=M.img;
- $('#ghlink').innerHTML=`File: <a target="_blank" href="https://github.com/${REPO}/edit/${BRANCH}/${M.file}">${esc(M.file)}</a>`;
- setStatus('');draw();updateButtons()}
+ $('#ghlink').innerHTML=`Squares: <a target="_blank" href="https://github.com/${REPO}/blob/${BRANCH}/${M.file}">${esc(M.file)}</a><br>Furniture: <a target="_blank" href="https://github.com/${REPO}/blob/${BRANCH}/${DATA.furnFile}">${esc(DATA.furnFile)}</a>`;
+ setStatus('');draw();showSel();updateButtons()}
+function zOf(o){return o.z!=null?o.z:o.y*16+(o.dz||0)}
+function order(){return pieces.map((o,i)=>[i,zOf(o)]).sort((a,b)=>a[1]-b[1]||a[0]-b[0]).map(a=>a[0])}
+function rectOf(o){const k=2*zoom;return {x:(o.x*16-o.w/2)*k,y:(o.y*16-o.h)*k,w:o.w*k,h:o.h*k}}
+function handleOf(o){const r=rectOf(o);return {x:r.x+r.w-6,y:r.y-6,w:12,h:12}}
+function drawPieces(a){for(const i of order()){const o=pieces[i],s=spInfo(o.sp),r=rectOf(o);g.globalAlpha=a;
+  if(s&&s.im.complete){g.imageSmoothingEnabled=true;g.drawImage(s.im,s.r[0],s.r[1],s.r[2],s.r[3],r.x,r.y,r.w,r.h)}
+  else{g.fillStyle='rgba(155,89,182,.5)';g.fillRect(r.x,r.y,r.w,r.h)}g.globalAlpha=1}}
 function draw(){if(!M)return;const W=rows[0].length,H=rows.length,t=TILE*zoom;cv.width=W*t;cv.height=H*t;
  g.imageSmoothingEnabled=false;g.fillStyle='#eee';g.fillRect(0,0,cv.width,cv.height);
  if(img)g.drawImage(img,0,0,W*TILE,H*TILE,0,0,cv.width,cv.height);
+ if(mode==='sq'&&$('#showF').checked)drawPieces(.9);
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const c=rows[y][x],k=KIND[c];
-  if(c!=='.'){g.globalAlpha=alpha;g.fillStyle=k?k[3]:'#9b59b6';g.fillRect(x*t,y*t,t,t);g.globalAlpha=1}
+  if(c!=='.'){g.globalAlpha=mode==='fu'?alpha*.6:alpha;g.fillStyle=k?k[3]:'#9b59b6';g.fillRect(x*t,y*t,t,t);g.globalAlpha=1}
   if(rows[y][x]!==orig[y][x]){g.strokeStyle='#00e5ff';g.lineWidth=2;g.strokeRect(x*t+1,y*t+1,t-2,t-2)}
-  if(c!=='.'&&c!=='#'&&c!==','){g.fillStyle='#fff';g.font=`bold ${Math.max(9,t*.45)}px monospace`;g.textAlign='center';g.textBaseline='middle';g.fillText(c,x*t+t/2,y*t+t/2)}}
+  if(mode==='sq'&&c!=='.'&&c!=='#'&&c!==','){g.fillStyle='#fff';g.font=`bold ${Math.max(9,t*.45)}px monospace`;g.textAlign='center';g.textBaseline='middle';g.fillText(c,x*t+t/2,y*t+t/2)}}
  g.strokeStyle='rgba(0,0,0,.18)';g.lineWidth=1;g.beginPath();for(let x=0;x<=W;x++){g.moveTo(x*t+.5,0);g.lineTo(x*t+.5,H*t)}for(let y=0;y<=H;y++){g.moveTo(0,y*t+.5);g.lineTo(W*t,y*t+.5)}g.stroke();
+ if(mode==='fu'){drawPieces(1);
+  if(hover>=0&&hover!==sel&&pieces[hover]){const r=rectOf(pieces[hover]);g.strokeStyle='rgba(255,255,255,.9)';g.setLineDash([4,3]);g.lineWidth=1.5;g.strokeRect(r.x,r.y,r.w,r.h);g.setLineDash([])}
+  if(sel>=0&&pieces[sel]){const o=pieces[sel],r=rectOf(o),h=handleOf(o);g.strokeStyle='#00e5ff';g.lineWidth=2;g.strokeRect(r.x-1,r.y-1,r.w+2,r.h+2);
+   g.fillStyle='#2f7d5a';g.fillRect(h.x,h.y,h.w,h.h);g.strokeStyle='#fff';g.strokeRect(h.x,h.y,h.w,h.h);
+   const bx=o.x*32*zoom,by=o.y*32*zoom;g.fillStyle='#00e5ff';g.beginPath();g.arc(bx,by,3.5,0,7);g.fill()}}
  /* the doors and exits that lead somewhere */
  for(const w of M.warps){g.fillStyle='rgba(0,0,0,.55)';g.fillRect(w.x*t,w.y*t+t-Math.max(9,t*.32),t,Math.max(9,t*.32));g.fillStyle='#fff';g.font=`${Math.max(8,t*.26)}px sans-serif`;g.textAlign='center';g.textBaseline='alphabetic';g.fillText('→'+w.to,w.x*t+t/2,w.y*t+t-2)}}
-/* ---------- painting ---------- */
-function cell(e){const r=cv.getBoundingClientRect(),t=TILE*zoom;return [Math.floor((e.clientX-r.left)/t),Math.floor((e.clientY-r.top)/t)]}
+
+/* ---------- mouse ---------- */
+function pos(e){const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+function cell(e){const [mx,my]=pos(e),t=TILE*zoom;return [Math.floor(mx/t),Math.floor(my/t)]}
+const inR=(r,x,y)=>x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h;
+function hit(mx,my){const o=order();for(let k=o.length-1;k>=0;k--)if(inR(rectOf(pieces[o[k]]),mx,my))return o[k];return -1}
 function paint(x,y){if(!rows[y]||rows[y][x]===undefined||rows[y][x]===brush)return;stroke.push([x,y,rows[y][x]]);rows[y][x]=brush;draw()}
-cv.addEventListener('contextmenu',e=>{e.preventDefault();const [x,y]=cell(e);if(rows[y]&&rows[y][x]!==undefined)setBrush(KIND[rows[y][x]]?rows[y][x]:':')});
-cv.addEventListener('mousedown',e=>{if(e.button!==0)return;painting=true;stroke=[];const [x,y]=cell(e);paint(x,y)});
-window.addEventListener('mouseup',()=>{if(painting&&stroke.length){undo.push(stroke);updateButtons()}painting=false;stroke=null});
-cv.addEventListener('mousemove',e=>{const [x,y]=cell(e);if(painting)paint(x,y);showInfo(x,y)});
-cv.addEventListener('mouseleave',()=>{$('#info').textContent='Move the mouse over the map.'});
-window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();const s=undo.pop();if(s){for(const [x,y,c] of s.reverse())rows[y][x]=c;draw();updateButtons()}}});
+cv.addEventListener('contextmenu',e=>{e.preventDefault();if(mode!=='sq')return;const [x,y]=cell(e);if(rows[y]&&rows[y][x]!==undefined)setBrush(KIND[rows[y][x]]?rows[y][x]:':')});
+cv.addEventListener('mousedown',e=>{if(e.button!==0)return;
+ if(mode==='sq'){painting=true;stroke=[];const [x,y]=cell(e);paint(x,y);return}
+ const [mx,my]=pos(e);
+ if(sel>=0&&pieces[sel]&&inR(handleOf(pieces[sel]),mx,my)){const o=pieces[sel];drag={k:'size',before:snap(),w0:o.w,h0:o.h,moved:false};return}
+ const i=hit(mx,my);sel=i;showSel();
+ if(i>=0){const o=pieces[i];drag={k:'move',before:snap(),dx:mx-o.x*32*zoom,dy:my-o.y*32*zoom,moved:false}}
+ draw()});
+window.addEventListener('mouseup',()=>{if(painting&&stroke.length){undo.push({t:'sq',s:stroke});updateButtons()}painting=false;stroke=null;
+ if(drag&&drag.moved){undo.push({t:'fu',before:drag.before});updateButtons()}drag=null});
+cv.addEventListener('mousemove',e=>{
+ if(mode==='sq'){const [x,y]=cell(e);if(painting)paint(x,y);showInfo(x,y);return}
+ const [mx,my]=pos(e);
+ if(drag&&pieces[sel]){const o=pieces[sel];drag.moved=true;
+  if(drag.k==='move'){o.x=r3(Math.round((mx-drag.dx)/(32*zoom)*32)/32);o.y=r3(Math.round((my-drag.dy)/(32*zoom)*32)/32)}
+  else{const cx=o.x*32*zoom,by=o.y*32*zoom;let nw=Math.max(3,Math.abs(mx-cx)/zoom),nh=Math.max(3,(by-my)/(2*zoom));
+   if(!e.shiftKey){const s=Math.max(nw/drag.w0,nh/drag.h0);nw=drag.w0*s;nh=drag.h0*s}o.w=r2(nw);o.h=r2(nh)}
+  showSel();draw();return}
+ const h=hit(mx,my);cv.style.cursor=(sel>=0&&pieces[sel]&&inR(handleOf(pieces[sel]),mx,my))?'nesw-resize':h>=0?'move':'default';
+ if(h!==hover){hover=h;draw()}showPieceInfo(h)});
+cv.addEventListener('mouseleave',()=>{$('#info').textContent='Move the mouse over the map.';if(hover>=0){hover=-1;draw()}});
+/* dropping a picture from the list onto the map */
+cv.addEventListener('dragover',e=>{if(mode==='fu')e.preventDefault()});
+cv.addEventListener('drop',e=>{e.preventDefault();const sp=e.dataTransfer.getData('text/plain');const s=spInfo(sp);if(!s)return;const [mx,my]=pos(e);
+ undo.push({t:'fu',before:snap()});pieces.push({sp,x:r3(mx/(32*zoom)),y:r3(my/(32*zoom)+s.nh/32),w:s.nw,h:s.nh});sel=pieces.length-1;showSel();draw();updateButtons()});
+
+/* ---------- keys ---------- */
+window.addEventListener('keydown',e=>{const k=e.key,tag=(e.target.tagName||'').toLowerCase(),typing=tag==='input'||tag==='select'||tag==='textarea';
+ if((e.ctrlKey||e.metaKey)&&k.toLowerCase()==='z'){if(typing)return;e.preventDefault();doUndo();return}
+ if(mode!=='fu'||typing||sel<0||!pieces[sel])return;
+ if((e.ctrlKey||e.metaKey)&&k.toLowerCase()==='d'){e.preventDefault();duplicate();return}
+ if(k==='Delete'||k==='Backspace'){e.preventDefault();removeSel();return}
+ if(k==='Escape'){sel=-1;showSel();draw();return}
+ const st=e.shiftKey?1:1/16,d={ArrowLeft:[-st,0],ArrowRight:[st,0],ArrowUp:[0,-st],ArrowDown:[0,st]}[k];
+ if(d){e.preventDefault();if(!e.repeat)undo.push({t:'fu',before:snap()});const o=pieces[sel];o.x=r3(o.x+d[0]);o.y=r3(o.y+d[1]);showSel();draw();updateButtons()}});
+function snap(){return JSON.stringify(pieces)}
+function doUndo(){const u=undo.pop();if(!u)return;if(u.t==='sq'){for(const [x,y,c] of u.s.reverse())rows[y][x]=c}else{pieces=JSON.parse(u.before);if(sel>=pieces.length)sel=-1}showSel();draw();updateButtons()}
+
+/* ---------- info boxes ---------- */
 function showInfo(x,y){if(!rows[y]||rows[y][x]===undefined)return;const c=rows[y][x],k=KIND[c],w=M.warps.find(w=>w.x===x&&w.y===y),s=M.signs[x+','+y];
  $('#info').innerHTML=`x = ${x}, y = ${y}<br>${esc(k?k[1]:'Other ('+c+')')} <code>${esc(c)}</code>${w?'<br>leads to: <b>'+esc(w.to)+'</b>':''}${s?'<br>sign: '+esc(s):''}${c!==orig[y][x]?'<br><span style="color:#0097a7">changed (was '+esc(orig[y][x])+')</span>':''}`}
-$('#zoom').oninput=e=>{zoom=+e.target.value;draw()};$('#alpha').oninput=e=>{alpha=+e.target.value;draw()};
-$('#reset').onclick=()=>{rows=orig.map(r=>r.split(''));undo=[];draw();updateButtons()};
+function showPieceInfo(i){if(i<0){$('#info').textContent='Nothing here. Click a piece to select it.';return}const o=pieces[i],s=spInfo(o.sp);
+ $('#info').innerHTML=`<b>${esc(s?s.name:o.sp)}</b> (${esc(s?s.sheet:'?')})<br>at x = ${o.x}, y = ${o.y}<br>size ${s?Math.round(o.w/s.nw*100):'?'}%`}
+function layerOf(o){return o.z!=null&&o.z<=0?'f':'n'}
+function showSel(){const o=pieces[sel];$('#selNone').style.display=o?'none':'block';$('#selOn').style.display=o?'block':'none';if(!o)return;const s=spInfo(o.sp);
+ picTo($('#selPic'),o.sp,60);$('#selName').textContent=s?s.name:o.sp;$('#selWhere').textContent=`${s?s.sheet:''} · x ${o.x}, y ${o.y}`;
+ const wp=s?Math.round(o.w/s.nw*100):100,hp=s?Math.round(o.h/s.nh*100):100;
+ if(!sliding){$('#size').value=wp}$('#sizeV').textContent=wp+'%';$('#wPct').value=wp;$('#hPct').value=hp;$('#layer').value=layerOf(o)}
+
+/* ---------- the selected piece's controls ---------- */
+function edit(fn){const o=pieces[sel];if(!o)return;undo.push({t:'fu',before:snap()});fn(o,spInfo(o.sp));showSel();draw();updateButtons()}
+$('#size').addEventListener('input',e=>{const o=pieces[sel],s=o&&spInfo(o.sp);if(!s)return;if(!sliding){sliding=true;undo.push({t:'fu',before:snap()})}
+ const ratio=(o.h/s.nh)/(o.w/s.nw),k=+e.target.value/100;o.w=r2(s.nw*k);o.h=r2(s.nh*k*ratio);showSel();draw();updateButtons()});
+$('#size').addEventListener('change',()=>{sliding=false});
+$('#wPct').onchange=e=>edit((o,s)=>{if(s)o.w=r2(s.nw*Math.max(10,+e.target.value)/100)});
+$('#hPct').onchange=e=>edit((o,s)=>{if(s)o.h=r2(s.nh*Math.max(10,+e.target.value)/100)});
+$('#natural').onclick=()=>edit((o,s)=>{if(s){o.w=s.nw;o.h=s.nh}});
+$('#layer').onchange=e=>edit(o=>{if(e.target.value==='f'){o.z=-999;delete o.dz}else{delete o.z}});
+$('#dup').onclick=()=>duplicate();$('#del').onclick=()=>removeSel();
+function duplicate(){const o=pieces[sel];if(!o)return;undo.push({t:'fu',before:snap()});const c=JSON.parse(JSON.stringify(o));c.x=r3(c.x+.5);c.y=r3(c.y+.5);pieces.push(c);sel=pieces.length-1;showSel();draw();updateButtons()}
+function removeSel(){if(!pieces[sel])return;undo.push({t:'fu',before:snap()});pieces.splice(sel,1);sel=-1;showSel();draw();updateButtons()}
+/* the squares along the bottom edge of the piece */
+function under(o){const y=Math.floor(o.y-.25),x0=Math.floor(o.x-o.w/32+.25),x1=Math.floor(o.x+o.w/32-.25),out=[];for(let x=x0;x<=Math.max(x0,x1);x++)if(rows[y]&&rows[y][x]!==undefined)out.push([x,y]);return out}
+function setUnder(c){const o=pieces[sel];if(!o)return;const s=[];for(const [x,y] of under(o)){const k=rows[y][x];if(k===c||k==='D'||k==='x'||k==='P')continue;s.push([x,y,k]);rows[y][x]=c}
+ if(s.length){undo.push({t:'sq',s});draw();updateButtons();setStatus(s.length+' square'+(s.length>1?'s':'')+(c==='#'?' blocked':' freed')+'. Paint more in the Squares tab if needed.','ok')}}
+$('#block').onclick=()=>setUnder('#');$('#free').onclick=()=>setUnder('.');
+
+/* ---------- the picture list ---------- */
+{const o=document.createElement('option');o.value='';o.textContent='All pictures';$('#sheet').appendChild(o)}
+for(const p in SHEETS){const o=document.createElement('option');o.value=p;o.textContent=SHEETS[p].name;$('#sheet').appendChild(o)}
+$('#sheet').onchange=buildPalette;$('#find').oninput=buildPalette;
+function buildPalette(){const pal=$('#pal');pal.innerHTML='';const only=$('#sheet').value,q=$('#find').value.trim().toLowerCase();
+ for(const p in SHEETS){if(only&&p!==only)continue;for(const n of Object.keys(SHEETS[p].data)){if(q&&!n.toLowerCase().includes(q)&&!SHEETS[p].name.toLowerCase().includes(q))continue;
+  const sp=p+n,b=document.createElement('button'),c=document.createElement('canvas');c.width=c.height=64;b.title=n+' ('+SHEETS[p].name+')';b.draggable=true;b.appendChild(c);picTo(c,sp,60);
+  b.onclick=()=>pick(sp);b.ondragstart=e=>{e.dataTransfer.setData('text/plain',sp)};pal.appendChild(b)}}}
+function pick(sp){const s=spInfo(sp);if(!s)return;undo.push({t:'fu',before:snap()});
+ if(sel>=0&&pieces[sel]){const o=pieces[sel],old=spInfo(o.sp),k=old?o.w/old.nw:1;o.sp=sp;o.w=r2(s.nw*k);o.h=r2(s.nh*k);setStatus('Replaced with '+s.name+'.','ok')}
+ else{const m=$('main'),cx=(m.scrollLeft+m.clientWidth/2-16)/(32*zoom),cy=(m.scrollTop+m.clientHeight/2-16)/(32*zoom);
+  pieces.push({sp,x:r3(Math.max(.5,Math.min(rows[0].length-.5,cx))),y:r3(Math.max(1,Math.min(rows.length,cy+s.nh/32))),w:s.nw,h:s.nh});sel=pieces.length-1;setStatus('Added '+s.name+': drag it where you want it.','ok')}
+ showSel();draw();updateButtons()}
+
+/* ---------- view ---------- */
+$('#zoom').oninput=e=>{zoom=+e.target.value;draw()};$('#alpha').oninput=e=>{alpha=+e.target.value;draw()};$('#showF').onchange=draw;
+$('#reset').onclick=()=>{rows=orig.map(r=>r.split(''));pieces=JSON.parse(origPieces);sel=-1;undo=[];showSel();draw();updateButtons()};
+
+/* ---------- changes ---------- */
 function changes(){let n=0;rows.forEach((r,y)=>r.forEach((c,x)=>{if(c!==orig[y][x])n++}));return n}
-function updateButtons(){const n=changes();$('#reset').disabled=!n;$('#save').disabled=!n||!localStorage.getItem('gogo_gh_token');
- $('#save').title=localStorage.getItem('gogo_gh_token')?'':'Add a GitHub token below first';if(n)setStatus(n+' square'+(n>1?'s':'')+' changed — not saved yet.')}
+function furnDirty(){return JSON.stringify(pieces)!==origPieces}
+function dirty(){return M&&(changes()>0||furnDirty())}
+function updateButtons(){const n=changes(),f=furnDirty(),tok=localStorage.getItem('gogo_gh_token');$('#reset').disabled=!n&&!f;$('#save').disabled=(!n&&!f)||!tok;
+ $('#save').title=tok?'':'Add a GitHub token below first';
+ if(n||f)setStatus([n?n+' square'+(n>1?'s':'')+' changed':'',f?'furniture changed':''].filter(Boolean).join(', ')+' — not saved yet.')}
 function setStatus(t,cls){const s=$('#status');s.textContent=t;s.className=cls||''}
-/* ---------- writing the grid back into the file ---------- */
+
+/* ---------- writing back into the files ---------- */
 function gridCode(){return M.anchor+'\n'+rows.map(r=>"'"+r.join('')+"'").join(',\n')+(M.anchor.startsWith('const')?'];':']')}
 function patch(src){const i=src.indexOf(M.anchor);if(i<0)throw new Error('The grid of '+M.id+' was not found in '+M.file);
  const end=src.indexOf(M.anchor.startsWith('const')?'];':']',i+M.anchor.length);return src.slice(0,i)+gridCode()+src.slice(end+(M.anchor.startsWith('const')?2:1))}
-$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(gridCode());setStatus('Grid code copied: replace the same lines in '+M.file+'.','ok')}catch(e){setStatus('Copy failed: '+e.message,'err')}};
-$('#dl').onclick=()=>{const txt=patch(DATA.sources[M.file]),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/javascript'}));a.download=M.file.split('/').pop();a.click();setStatus('Downloaded '+a.download+' (upload it to '+M.file+' on GitHub).','ok')};
+function clean(o){const c={sp:o.sp,x:r3(o.x),y:r3(o.y),w:r3(o.w),h:r3(o.h)};if(o.z!=null)c.z=o.z;else if(o.dz!=null)c.dz=o.dz;return c}
+function furnLines(L){return L.map(o=>'  '+JSON.stringify(clean(o))).join(',\n')}
+function patchFurn(src){const a='const FURN={',i=src.indexOf(a),j=src.indexOf('\n};',i);if(i<0||j<0)throw new Error('The furniture list was not found in '+DATA.furnFile);
+ const F=JSON.parse(src.slice(i+a.length-1,j+2));F[M.id]=pieces.map(clean);
+ const body=Object.entries(F).map(([k,L])=>' '+JSON.stringify(k)+':[\n'+furnLines(L)+']').join(',\n');
+ return src.slice(0,i)+a+'\n'+body+'\n};'+src.slice(j+3)}
+$('#copy').onclick=async()=>{try{const txt=mode==='fu'?' '+JSON.stringify(M.id)+':[\n'+furnLines(pieces)+']':gridCode();await navigator.clipboard.writeText(txt);
+ setStatus(mode==='fu'?'Furniture of '+M.name+' copied: it replaces the "'+M.id+'" list in '+DATA.furnFile+'.':'Grid code copied: replace the same lines in '+M.file+'.','ok')}catch(e){setStatus('Copy failed: '+e.message,'err')}};
+function download(name,txt){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/javascript'}));a.download=name;a.click()}
+$('#dl').onclick=()=>{try{const out=[];
+ if(changes()||!furnDirty()){download(M.file.split('/').pop(),patch(DATA.sources[M.file]));out.push(M.file)}
+ if(furnDirty()){setTimeout(()=>download(DATA.furnFile.split('/').pop(),patchFurn(DATA.sources[DATA.furnFile])),300);out.push(DATA.furnFile)}
+ setStatus('Downloaded: upload '+out.join(' and ')+' to the same place on GitHub.','ok')}catch(e){setStatus(e.message,'err')}};
 const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
 const b64e=s=>{const u=new TextEncoder().encode(s);let out='';for(let i=0;i<u.length;i+=0x8000)out+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(out)};
-$('#save').onclick=async()=>{const tok=localStorage.getItem('gogo_gh_token');if(!tok)return;const n=changes();$('#save').disabled=true;setStatus('Saving…');
- try{const url=`https://api.github.com/repos/${REPO}/contents/${M.file}`,h={Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'};
-  const cur=await fetch(url+'?ref='+BRANCH,{headers:h});if(!cur.ok)throw new Error('GitHub said '+cur.status+' when reading the file');const j=await cur.json();
-  const txt=patch(b64d(j.content));
-  const put=await fetch(url,{method:'PUT',headers:h,body:JSON.stringify({message:`Map editor: ${M.name} (${n} square${n>1?'s':''})`,content:b64e(txt),sha:j.sha,branch:BRANCH})});
-  if(!put.ok){const e=await put.json().catch(()=>({}));throw new Error((e.message||'GitHub said '+put.status))}
-  orig=rows.map(r=>r.join(''));undo=[];DATA.sources[M.file]=txt;draw();setStatus('Saved ✓ — the game will update in about a minute.','ok');updateButtons()}
+async function ghWrite(file,fn,msg){const tok=localStorage.getItem('gogo_gh_token'),url=`https://api.github.com/repos/${REPO}/contents/${file}`,h={Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'};
+ const cur=await fetch(url+'?ref='+BRANCH,{headers:h,cache:'no-store'});if(!cur.ok)throw new Error('GitHub said '+cur.status+' when reading '+file);const j=await cur.json();
+ const txt=fn(b64d(j.content));
+ const put=await fetch(url,{method:'PUT',headers:h,body:JSON.stringify({message:msg,content:b64e(txt),sha:j.sha,branch:BRANCH})});
+ if(!put.ok){const e=await put.json().catch(()=>({}));throw new Error((e.message||'GitHub said '+put.status))}return txt}
+$('#save').onclick=async()=>{if(!localStorage.getItem('gogo_gh_token'))return;const n=changes(),f=furnDirty();$('#save').disabled=true;setStatus('Saving…');
+ try{if(n){DATA.sources[M.file]=await ghWrite(M.file,patch,`Map editor: ${M.name} (${n} square${n>1?'s':''})`);orig=rows.map(r=>r.join(''));M.rows=orig.slice()}
+  if(f){DATA.sources[DATA.furnFile]=await ghWrite(DATA.furnFile,patchFurn,`Map editor: furniture of ${M.name}`);origPieces=JSON.stringify(pieces);DATA.furn[M.id]=JSON.parse(origPieces)}
+  undo=[];draw();setStatus('Saved ✓ — the game will update in about a minute.','ok');updateButtons()}
  catch(e){setStatus('Not saved: '+e.message,'err');updateButtons()}};
 $('#tokSave').onclick=()=>{const v=$('#token').value.trim();if(v){localStorage.setItem('gogo_gh_token',v);$('#token').value='';setStatus('Token remembered in this browser.','ok');updateButtons()}};
 $('#tokForget').onclick=()=>{localStorage.removeItem('gogo_gh_token');setStatus('Token forgotten.','ok');updateButtons()};
-window.addEventListener('beforeunload',e=>{if(M&&changes()){e.preventDefault();e.returnValue=''}});
+window.addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue=''}});
 openMap(0);
 </script>
 </body>

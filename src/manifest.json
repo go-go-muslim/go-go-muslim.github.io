@@ -149,7 +149,8 @@
   "graphics/rooms3-data.js",
   "world/rooms3.js",
   "features/school-day.js",
-  "world/anas-home.js"
+  "world/anas-home.js",
+  "world/furniture-layout.js"
  ],
  "test": [
   "test-mocks.js",

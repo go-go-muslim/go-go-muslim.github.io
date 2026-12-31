@@ -34,8 +34,7 @@ ARTP.then(()=>Promise.all([loadImg('hill3','art/hill3.png'),loadImg('hill3obj','
 '####.................###..####',
 '#####................###..####',
 '###############.....##########'],{name:'Lookout Hill',outdoor:true,night:false,enc:true,out:'T',paint:{img:'hill3',sx:0,sy:0}});
- m.extra=[];const O=(k,x,y,o)=>m.extra.push(Object.assign({sp:'hl_'+k,x:x*16,y:y*16,w:HILL3DATA[k][2]/2,h:HILL3DATA[k][3]/2},o||{}));
- O('signR',26.5,11.0);O('signL',2.5,12.0);O('bench',18.0,7.95);O('blanket',14.5,7.2,{z:-999});
+ m.extra=[];   /* the signs, bench and blanket: src/world/furniture-layout.js (map editor → Furniture) */
  m.signs={'26,10':'EAST → Cape Malabata: the dawn telescope (false dawn, true dawn, sunrise).','2,11':'WEST → the Cedar Forest, then Cap Spartel: the sunset telescope (Maghrib, Isha).'};
  for(const x of [15,16,17,18,19])warp(m,x,21,'village',-(x<17?18:19),-1,'down');
  warp(m,29,11,'eastcape',1,6,'right');warp(m,29,12,'eastcape',1,6,'right');
