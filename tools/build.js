@@ -75,7 +75,7 @@ function build({ all = false, quiet = false } = {}) {
 
 /* The map editor (dist/editor.html): the grids of the painted maps, read from their source files, so that the editor
    writes back exactly the lines the game reads. */
-const EDITOR_FILES = ['village3', 'quarter3', 'souk3', 'fields3', 'shrine3', 'mosque3', 'home3', 'hill3', 'rooms3'].map(n => `src/world/${n}.js`);
+const EDITOR_FILES = ['village3', 'quarter3', 'souk3', 'fields3', 'shrine3', 'mosque3', 'home3', 'hill3', 'rooms3', 'dream3'].map(n => `src/world/${n}.js`);
 function editorData() {
   const maps = [], sources = {};
   const rowsOf = block => [...block.matchAll(/'([^'\n]*)'/g)].map(m => m[1]);

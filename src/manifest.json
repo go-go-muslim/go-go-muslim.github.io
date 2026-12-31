@@ -155,6 +155,8 @@
   "features/class-desks.js",
   "graphics/battle-data.js",
   "features/battle-art.js",
+  "graphics/dream-data.js",
+  "world/dream3.js",
   "world/furniture-layout.js",
   "world/people-layout.js"
  ],
