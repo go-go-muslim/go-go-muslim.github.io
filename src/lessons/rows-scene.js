@@ -12,7 +12,7 @@ function rowsPose(st){const a=st.an&&st.an.pose;if(!a)return {p:st.pose,k:1,from
 /* one worshipper from behind; x = centre, y = feet, s = scale */
 function backPerson(x,y,s,P,c,o={}){const pose=P.p,k=P.k,[ro,rd]=c,skin=o.skin||'#d9a57e',O='#2b2135';
  const H=(a,b)=>a+(b-a)*k;                                       /* blend from the previous pose */
- const lvl={stand:1,qiyam:1,itidal:1,takbir:1,dua:1,dua2:1,salamR:1,salamL:1,ruku:.62,sit:.55,tash:.55,sujud:.3}, L=H(lvl[P.from]||1,lvl[pose]||1);
+ const lvl={stand:1,qiyam:1,itidal:1,takbir:1,dua:1,dua2:1,salamR:.55,salamL:.55,ruku:.62,sit:.55,tash:.55,sujud:.3}, L=H(lvl[P.from]||1,lvl[pose]||1);
  const hT=34*s*L+6*s*(1-L),sh=Math.max(7,(28-(1-L)*14))*s,w=11*s*(o.wide||1);
  /* feet (soles show when sitting or in sujud) */
  if(L<.7){g.fillStyle='#e9d2b6';g.beginPath();g.ellipse(x-4*s,y-1.2*s,2.6*s,1.6*s,0,0,7);g.ellipse(x+4*s,y-1.2*s,2.6*s,1.6*s,0,0,7);g.fill()}
