@@ -14,7 +14,7 @@ ARTP.then(()=>loadImg('room3anas','art/room-anas.png')).then(()=>{const m=MAPS.a
  m.F('photos',14.5,5.0,[[14,4]]);m.F('plantB',18.6,5.0,[[18,4]]);m.F('dining',16.5,8.2,[[15,6],[16,6],[17,6],[15,7],[16,7],[17,7]]);
  warp(m,10,10,'village',-9,-10,'down')}
 /* the door of the brown-roofed house in the village */
-{const v=MAPS.village;if(v){v.t[9][9]='D';v.t[10][9]='.';warp(v,9,9,'anas',10,9,'up');v._nw=null}}
+{const v=MAPS.village;if(v)warp(v,9,9,'anas',10,9,'up')}   /* its door is the D at x=9, y=9 of the village grid */
 
 /* the family */
 const anasAtHome=()=>kid()&&G.ch>=1&&G.ch<=4;

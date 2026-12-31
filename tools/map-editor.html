@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GO GO Muslim — map editor</title>
+<style>
+:root{--ink:#2b2135;--paper:#fffaf0;--sand:#f3e6c8;--green:#2f7d5a;--line:#d8c7a2}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--sand);display:grid;grid-template-columns:300px 1fr;height:100vh}
+aside{background:var(--paper);border-right:2px solid var(--line);padding:16px;overflow:auto}
+h1{font-size:18px;margin:0 0 4px}h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#7a6a50;margin:18px 0 6px}
+p.hint{margin:0 0 10px;color:#5d5246;font-size:13px}
+select,button,input{font:inherit}
+select{width:100%;padding:6px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.brushes{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.brush{display:flex;align-items:center;gap:8px;padding:6px 8px;border:2px solid transparent;border-radius:8px;background:#fff;cursor:pointer;text-align:left}
+.brush.on{border-color:var(--green);background:#eef7f1}
+.sw{width:18px;height:18px;border-radius:4px;border:1px solid #0003;flex:none;display:grid;place-items:center;font:bold 11px monospace;color:#fff}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.btn{padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+#info{font:13px/1.4 ui-monospace,monospace;background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 8px;min-height:44px}
+#status{font-size:13px;margin-top:8px;min-height:1.4em}
+#status.ok{color:var(--green)}#status.err{color:#b0284a}
+main{overflow:auto;position:relative}
+#wrap{padding:16px;display:inline-block}
+canvas{display:block;image-rendering:pixelated;cursor:crosshair;box-shadow:0 2px 12px #0002;background:#fff}
+label.inline{display:flex;align-items:center;gap:8px;font-size:13px}
+details{margin-top:6px}summary{cursor:pointer;color:#5d5246}
+code{background:#f0e6d0;padding:0 4px;border-radius:3px}
+</style>
+</head>
+<body>
+<aside>
+ <h1>Map editor</h1>
+ <p class="hint">Paint the squares on the picture. The game reads the same grid that you see here.</p>
+
+ <h2>Map</h2>
+ <select id="map"></select>
+
+ <h2>Brush</h2>
+ <div class="brushes" id="brushes"></div>
+ <p class="hint" style="margin-top:8px">Click or drag to paint. <b>Right-click</b> a square to pick its kind. <b>Ctrl+Z</b> undoes.</p>
+
+ <h2>View</h2>
+ <label class="inline">Zoom <input id="zoom" type="range" min="0.5" max="2.5" step="0.25" value="1"></label>
+ <label class="inline">Grid colours <input id="alpha" type="range" min="0" max="0.8" step="0.05" value="0.45"></label>
+
+ <h2>Square</h2>
+ <div id="info">Move the mouse over the map.</div>
+
+ <h2>Save</h2>
+ <div class="row">
+  <button class="btn primary" id="save" disabled>Save to GitHub</button>
+  <button class="btn" id="copy">Copy grid code</button>
+  <button class="btn" id="dl">Download file</button>
+  <button class="btn" id="reset" disabled>Undo all</button>
+ </div>
+ <div id="status"></div>
+ <details>
+  <summary>GitHub access (once per browser)</summary>
+  <p class="hint">To save in one click, paste a GitHub <i>fine-grained token</i> that can only write to <code>go-go-muslim.github.io</code> (Settings → Developer settings → Fine-grained tokens → Repository access: only this repository → Permissions: Contents: Read and write). It stays in this browser only and is sent to GitHub only.</p>
+  <input id="token" type="password" placeholder="github_pat_…" style="width:100%;padding:6px;border:1px solid var(--line);border-radius:6px">
+  <div class="row" style="margin-top:6px"><button class="btn" id="tokSave">Remember</button><button class="btn" id="tokForget">Forget</button></div>
+  <p class="hint" style="margin-top:8px">Without a token: <b>Copy grid code</b>, open the file on GitHub (the link appears here), click the pencil, replace the grid and commit.</p>
+  <p class="hint" id="ghlink"></p>
+ </details>
+</aside>
+<main><div id="wrap"><canvas id="cv"></canvas></div></main>
+<script>
+const DATA=/*EDITOR_DATA*/null;
+const REPO='go-go-muslim/go-go-muslim.github.io',BRANCH='main',TILE=32;
+const KINDS=[
+ ['.','Walkable','#ffffff00','#7fd07f'],[',','Tall grass (monsters)','#2e9a46','#2e9a46'],['#','Blocked','#d0342c','#d0342c'],
+ ['D','Door','#f2b705','#f2b705'],['P','Sign','#3a6fd8','#3a6fd8'],['x','Room exit','#e8731c','#e8731c'],[':','Other floor (walkable)','#9b59b6','#9b59b6']];
+const KIND=Object.fromEntries(KINDS.map(k=>[k[0],k]));
+const $=s=>document.querySelector(s),cv=$('#cv'),g=cv.getContext('2d');
+let M=null,rows=null,orig=null,img=null,brush='.',zoom=1,alpha=.45,undo=[],painting=false,stroke=null;
+/* ---------- the map list ---------- */
+DATA.maps.forEach((m,i)=>{const o=document.createElement('option');o.value=i;o.textContent=m.name+'  ('+m.file.split('/').pop()+')';$('#map').appendChild(o)});
+$('#map').onchange=()=>openMap(+$('#map').value);
+/* ---------- brushes ---------- */
+for(const [c,label,,sw] of KINDS){const b=document.createElement('button');b.className='brush'+(c===brush?' on':'');b.dataset.c=c;
+ b.innerHTML=`<span class="sw" style="background:${c==='.'?'#ffffff':sw}">${c==='.'?'':esc(c)}</span><span>${esc(label)}<br><small style="color:#8a7a60">${c==='.'?'.':esc(c)}</small></span>`;
+ b.onclick=()=>setBrush(c);$('#brushes').appendChild(b)}
+function setBrush(c){brush=c;document.querySelectorAll('.brush').forEach(b=>b.classList.toggle('on',b.dataset.c===c))}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+/* ---------- open / draw ---------- */
+function openMap(i){M=DATA.maps[i];rows=M.rows.map(r=>r.split(''));orig=M.rows.slice();undo=[];img=null;
+ const im=new Image();im.onload=()=>{img=im;draw()};im.onerror=()=>{img=null;draw()};im.src=M.img;
+ $('#ghlink').innerHTML=`File: <a target="_blank" href="https://github.com/${REPO}/edit/${BRANCH}/${M.file}">${esc(M.file)}</a>`;
+ setStatus('');draw();updateButtons()}
+function draw(){if(!M)return;const W=rows[0].length,H=rows.length,t=TILE*zoom;cv.width=W*t;cv.height=H*t;
+ g.imageSmoothingEnabled=false;g.fillStyle='#eee';g.fillRect(0,0,cv.width,cv.height);
+ if(img)g.drawImage(img,0,0,W*TILE,H*TILE,0,0,cv.width,cv.height);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const c=rows[y][x],k=KIND[c];
+  if(c!=='.'){g.globalAlpha=alpha;g.fillStyle=k?k[3]:'#9b59b6';g.fillRect(x*t,y*t,t,t);g.globalAlpha=1}
+  if(rows[y][x]!==orig[y][x]){g.strokeStyle='#00e5ff';g.lineWidth=2;g.strokeRect(x*t+1,y*t+1,t-2,t-2)}
+  if(c!=='.'&&c!=='#'&&c!==','){g.fillStyle='#fff';g.font=`bold ${Math.max(9,t*.45)}px monospace`;g.textAlign='center';g.textBaseline='middle';g.fillText(c,x*t+t/2,y*t+t/2)}}
+ g.strokeStyle='rgba(0,0,0,.18)';g.lineWidth=1;g.beginPath();for(let x=0;x<=W;x++){g.moveTo(x*t+.5,0);g.lineTo(x*t+.5,H*t)}for(let y=0;y<=H;y++){g.moveTo(0,y*t+.5);g.lineTo(W*t,y*t+.5)}g.stroke();
+ /* the doors and exits that lead somewhere */
+ for(const w of M.warps){g.fillStyle='rgba(0,0,0,.55)';g.fillRect(w.x*t,w.y*t+t-Math.max(9,t*.32),t,Math.max(9,t*.32));g.fillStyle='#fff';g.font=`${Math.max(8,t*.26)}px sans-serif`;g.textAlign='center';g.textBaseline='alphabetic';g.fillText('→'+w.to,w.x*t+t/2,w.y*t+t-2)}}
+/* ---------- painting ---------- */
+function cell(e){const r=cv.getBoundingClientRect(),t=TILE*zoom;return [Math.floor((e.clientX-r.left)/t),Math.floor((e.clientY-r.top)/t)]}
+function paint(x,y){if(!rows[y]||rows[y][x]===undefined||rows[y][x]===brush)return;stroke.push([x,y,rows[y][x]]);rows[y][x]=brush;draw()}
+cv.addEventListener('contextmenu',e=>{e.preventDefault();const [x,y]=cell(e);if(rows[y]&&rows[y][x]!==undefined)setBrush(KIND[rows[y][x]]?rows[y][x]:':')});
+cv.addEventListener('mousedown',e=>{if(e.button!==0)return;painting=true;stroke=[];const [x,y]=cell(e);paint(x,y)});
+window.addEventListener('mouseup',()=>{if(painting&&stroke.length){undo.push(stroke);updateButtons()}painting=false;stroke=null});
+cv.addEventListener('mousemove',e=>{const [x,y]=cell(e);if(painting)paint(x,y);showInfo(x,y)});
+cv.addEventListener('mouseleave',()=>{$('#info').textContent='Move the mouse over the map.'});
+window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();const s=undo.pop();if(s){for(const [x,y,c] of s.reverse())rows[y][x]=c;draw();updateButtons()}}});
+function showInfo(x,y){if(!rows[y]||rows[y][x]===undefined)return;const c=rows[y][x],k=KIND[c],w=M.warps.find(w=>w.x===x&&w.y===y),s=M.signs[x+','+y];
+ $('#info').innerHTML=`x = ${x}, y = ${y}<br>${esc(k?k[1]:'Other ('+c+')')} <code>${esc(c)}</code>${w?'<br>leads to: <b>'+esc(w.to)+'</b>':''}${s?'<br>sign: '+esc(s):''}${c!==orig[y][x]?'<br><span style="color:#0097a7">changed (was '+esc(orig[y][x])+')</span>':''}`}
+$('#zoom').oninput=e=>{zoom=+e.target.value;draw()};$('#alpha').oninput=e=>{alpha=+e.target.value;draw()};
+$('#reset').onclick=()=>{rows=orig.map(r=>r.split(''));undo=[];draw();updateButtons()};
+function changes(){let n=0;rows.forEach((r,y)=>r.forEach((c,x)=>{if(c!==orig[y][x])n++}));return n}
+function updateButtons(){const n=changes();$('#reset').disabled=!n;$('#save').disabled=!n||!localStorage.getItem('gogo_gh_token');
+ $('#save').title=localStorage.getItem('gogo_gh_token')?'':'Add a GitHub token below first';if(n)setStatus(n+' square'+(n>1?'s':'')+' changed — not saved yet.')}
+function setStatus(t,cls){const s=$('#status');s.textContent=t;s.className=cls||''}
+/* ---------- writing the grid back into the file ---------- */
+function gridCode(){return M.anchor+'\n'+rows.map(r=>"'"+r.join('')+"'").join(',\n')+(M.anchor.startsWith('const')?'];':']')}
+function patch(src){const i=src.indexOf(M.anchor);if(i<0)throw new Error('The grid of '+M.id+' was not found in '+M.file);
+ const end=src.indexOf(M.anchor.startsWith('const')?'];':']',i+M.anchor.length);return src.slice(0,i)+gridCode()+src.slice(end+(M.anchor.startsWith('const')?2:1))}
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(gridCode());setStatus('Grid code copied: replace the same lines in '+M.file+'.','ok')}catch(e){setStatus('Copy failed: '+e.message,'err')}};
+$('#dl').onclick=()=>{const txt=patch(DATA.sources[M.file]),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/javascript'}));a.download=M.file.split('/').pop();a.click();setStatus('Downloaded '+a.download+' (upload it to '+M.file+' on GitHub).','ok')};
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+const b64e=s=>{const u=new TextEncoder().encode(s);let out='';for(let i=0;i<u.length;i+=0x8000)out+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(out)};
+$('#save').onclick=async()=>{const tok=localStorage.getItem('gogo_gh_token');if(!tok)return;const n=changes();$('#save').disabled=true;setStatus('Saving…');
+ try{const url=`https://api.github.com/repos/${REPO}/contents/${M.file}`,h={Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'};
+  const cur=await fetch(url+'?ref='+BRANCH,{headers:h});if(!cur.ok)throw new Error('GitHub said '+cur.status+' when reading the file');const j=await cur.json();
+  const txt=patch(b64d(j.content));
+  const put=await fetch(url,{method:'PUT',headers:h,body:JSON.stringify({message:`Map editor: ${M.name} (${n} square${n>1?'s':''})`,content:b64e(txt),sha:j.sha,branch:BRANCH})});
+  if(!put.ok){const e=await put.json().catch(()=>({}));throw new Error((e.message||'GitHub said '+put.status))}
+  orig=rows.map(r=>r.join(''));undo=[];DATA.sources[M.file]=txt;draw();setStatus('Saved ✓ — the game will update in about a minute.','ok');updateButtons()}
+ catch(e){setStatus('Not saved: '+e.message,'err');updateButtons()}};
+$('#tokSave').onclick=()=>{const v=$('#token').value.trim();if(v){localStorage.setItem('gogo_gh_token',v);$('#token').value='';setStatus('Token remembered in this browser.','ok');updateButtons()}};
+$('#tokForget').onclick=()=>{localStorage.removeItem('gogo_gh_token');setStatus('Token forgotten.','ok');updateButtons()};
+window.addEventListener('beforeunload',e=>{if(M&&changes()){e.preventDefault();e.returnValue=''}});
+openMap(0);
+</script>
+</body>
+</html>

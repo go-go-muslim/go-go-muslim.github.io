@@ -24,12 +24,12 @@ ARTP.then(()=>loadImg('souk3','art/souk3.png')).then(()=>{const m=MAPS.souk;if(m
 '#............###########..#####D###.',
 '#..........................P........',
 '####.....................##....#####',
-'##############.##.##...####........#',
-'##############.##.##...####....###.#',
-'##.#.#########.##.##...####....#####',
-'#..#.###.......##..............#####',
-'####.####.#######..............#####',
-'####.#####......................#.##',
+'#########.####.##.##...####........#',
+'#########.####.##.##...####....###.#',
+'##.#.###..####.##.##...####....#####',
+'#..#.#.........................#####',
+'####.####.####.##..............#####',
+'####.####.......................#.##',
 '####...........................#####',
 '######..........#.......####....#.##',
 '###################.....####....#.##',
@@ -39,9 +39,8 @@ ARTP.then(()=>loadImg('souk3','art/souk3.png')).then(()=>{const m=MAPS.souk;if(m
  warp(m,10,0,'village',-1,-14,'right');warp(m,11,0,'village',-1,-15,'right');
  for(const y of [13,14,15])warp(m,35,y,'quarter',1,y<15?9:10,'right');
  warp(m,31,14,'hosp0',31,15,'up');
- /* the courtyard behind the south stalls is open (Dec 29): the gaps between the stalls, the open ground in front of
-    the baskets and the two gaps in the low wall at the bottom */
- for(const [x,y] of [[9,17],[9,18],[9,19],[14,17],[14,18],[14,19],[8,19],[6,20],[7,20],[8,20],[9,20],[10,20],[12,20],[13,20],[14,20],[15,20],[16,20],[14,21],[9,22]])m.t[y][x]='.';
+ /* (Dec 29) the courtyard behind the south stalls is open in the grid above: the gaps between the stalls, the
+    ground in front of the baskets and the two gaps in the low wall at the bottom */
  /* the awnings of the south stalls are drawn in front of anyone standing just north of them (row 16), who is
     behind the stall: before, people there looked as if they stood on the roof */
  m.awn=[[6.3,8.75],[9.55,11.7],[11.75,13.95],[14.55,16.8],[17.75,19.7]]}

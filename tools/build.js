@@ -3,6 +3,7 @@
  *
  *   node tools/build.js            -> dist/index.html (+ dist/art/)   the game
  *   node tools/build.js --all      -> also dist/test.html and dist/debug.html (for the automated tests)
+ *   (always) dist/editor.html: the map editor (tools/map-editor.html with the grids of the painted maps)
  *
  * No dependencies: only Node.js (version 18 or newer).
  *
@@ -67,9 +68,44 @@ function build({ all = false, quiet = false } = {}) {
     fs.writeFileSync(path.join(out, 'debug.html'), bundle('debug'));
   }
   copyDir(path.join(ROOT, 'assets/art'), path.join(out, 'art'));
+  buildEditor(out);
   fs.writeFileSync(path.join(out, '.nojekyll'), '');
   if (!quiet) console.log(`Built dist/index.html${all ? ', dist/test.html, dist/debug.html' : ''} in ${Date.now() - t} ms`);
 }
 
-module.exports = { build };
+/* The map editor (dist/editor.html): the grids of the painted maps, read from their source files, so that the editor
+   writes back exactly the lines the game reads. */
+const EDITOR_FILES = ['village3', 'quarter3', 'souk3', 'fields3', 'shrine3', 'mosque3', 'home3', 'hill3', 'rooms3'].map(n => `src/world/${n}.js`);
+function editorData() {
+  const maps = [], sources = {};
+  const rowsOf = block => [...block.matchAll(/'([^'\n]*)'/g)].map(m => m[1]);
+  const signsOf = txt => { const o = {}; const m = /m\.signs=\{([^}]*)\}/.exec(txt); if (m) for (const s of m[1].matchAll(/'(\d+,\d+)':'((?:[^'\\]|\\.)*)'/g)) o[s[1]] = s[2].replace(/\\'/g, "'"); return o; };
+  const warpsOf = txt => [...txt.matchAll(/warp\(m,(\d+),(\d+),'([^']+)'/g)].map(w => ({ x: +w[1], y: +w[2], to: w[3] }));
+  for (const f of EDITOR_FILES) {
+    if (!fs.existsSync(path.join(ROOT, f))) continue;
+    const txt = read(f); sources[f] = txt;
+    const grids = [...txt.matchAll(/gridMap\('(\w+)',\[/g)];
+    grids.forEach((g, i) => {
+      const start = g.index + g[0].length, end = txt.indexOf(']', start), rows = rowsOf(txt.slice(start, end));
+      if (!rows.length || rows.some(r => r.length !== rows[0].length)) return;
+      const rest = txt.slice(end, i + 1 < grids.length ? grids[i + 1].index : txt.length);
+      const key = (/paint:\{img:'(\w+)'/.exec(rest) || [])[1], file = key && (new RegExp(`loadImg\\('${key}','([^']+)'\\)`).exec(txt) || [])[1];
+      const name = (/name:(['"])(.*?)\1/.exec(rest) || [])[2] || g[1];
+      maps.push({ id: g[1], name, file: f, anchor: `gridMap('${g[1]}',[`, rows, img: file || '', warps: warpsOf(rest), signs: signsOf(rest) });
+    });
+    for (const c of txt.matchAll(/const (R3_\w+)=\[/g)) {
+      const start = c.index + c[0].length, end = txt.indexOf('];', start), rows = rowsOf(txt.slice(start, end));
+      const use = new RegExp(`room3\\('(\\w+)',${c[1]},(['"])(.*?)\\2`).exec(txt); if (!use) continue;
+      const next = txt.indexOf('{const m=room3(', use.index + 1), rest = txt.slice(use.index, next < 0 ? txt.length : next);
+      maps.push({ id: use[1], name: use[3], file: f, anchor: `const ${c[1]}=[`, rows, img: `art/room-${use[1]}.png`, warps: warpsOf(rest), signs: signsOf(rest) });
+    }
+  }
+  return { maps, sources };
+}
+function buildEditor(out) {
+  const html = read('tools/map-editor.html').replace('/*EDITOR_DATA*/null', () => JSON.stringify(editorData()).replace(/<\//g, '<\\/'));
+  fs.writeFileSync(path.join(out, 'editor.html'), html);
+}
+
+module.exports = { build, editorData };
 if (require.main === module) build({ all: process.argv.includes('--all') });
