@@ -150,7 +150,8 @@
   "world/rooms3.js",
   "features/school-day.js",
   "world/anas-home.js",
-  "world/furniture-layout.js"
+  "world/furniture-layout.js",
+  "world/people-layout.js"
  ],
  "test": [
   "test-mocks.js",
@@ -160,6 +161,7 @@
  "debug": [
   "debug-ready.js",
   "debug-tools.js",
-  "debug-api.js"
+  "debug-api.js",
+  "people-snap.js"
  ]
 }

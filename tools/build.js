@@ -113,7 +113,14 @@ function editorData() {
     const t = read(`src/graphics/${f}-data.js`), m = new RegExp(`const ${v}=(\\{[^\\n]*\\});`).exec(t);
     if (m) sheets[p] = { name, img, data: JSON.parse(m[1]) };
   }
-  return { maps, sources, furn, furnFile: FURN_FILE, sheets };
+  /* where characters stand: the story's spots (tools/people-snapshot.py) and the editor's changes */
+  const PEOPLE_FILE = 'src/world/people-layout.js', pt = read(PEOPLE_FILE);
+  sources[PEOPLE_FILE] = pt;
+  const pi = pt.indexOf('const PEOPLE={'), pj = pt.indexOf('\n};', pi);
+  const people = JSON.parse(pt.slice(pi + 'const PEOPLE='.length, pj + 2));
+  const snapPath = path.join(ROOT, 'tools/people-snapshot.json');
+  const snap = fs.existsSync(snapPath) ? JSON.parse(fs.readFileSync(snapPath, 'utf8')) : { spots: [], pics: [] };
+  return { maps, sources, furn, furnFile: FURN_FILE, sheets, people, peopleFile: PEOPLE_FILE, snap };
 }
 function buildEditor(out) {
   const html = read('tools/map-editor.html').replace('/*EDITOR_DATA*/null', () => JSON.stringify(editorData()).replace(/<\//g, '<\\/'));

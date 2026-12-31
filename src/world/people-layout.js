@@ -1,0 +1,14 @@
+/* src/world/people-layout.js — where characters stand, written by the map editor (editor.html → People).
+   Each key is "id@map:x,y": the character and the square the story puts them on; the value moves that spot
+   to x, y (squares), facing dir, and sit:1 / sit:0 makes them sit or stand there (left out: as the story says).
+   The story still decides WHEN someone is there; this only changes WHERE.
+   (All files share one scope and load in the order of src/manifest.json.) */
+const PEOPLE={
+};
+let PEOPLE_OFF=false;
+function peopleSpot(d,a){return !PEOPLE_OFF&&a&&PEOPLE[d.id+'@'+a[0]+':'+a[1]+','+a[2]]}
+function peopleApply(){for(const d of NPCDEFS){
+ if(d._plAt!==d.at){const at0=d.at;d._plIn=at0;d.at=function(){const a=at0.apply(this,arguments),o=peopleSpot(d,a);if(!o)return a;const r=a.slice();r[1]=o.x;r[2]=o.y;if(o.dir)r[3]=o.dir;return r};d._plAt=d.at}
+ if(d._plSitW!==d.sit){const s0=d.sit;d.sit=function(){const o=d._plIn&&peopleSpot(d,d._plIn());if(o&&o.sit!=null)return o.sit?(o.dir||'down'):0;return typeof s0==='function'?s0.apply(this,arguments):s0};d._plSitW=d.sit}}}
+peopleApply();
+{const _rn=refreshNpcs;refreshNpcs=function(){peopleApply();return _rn.apply(this,arguments)}}

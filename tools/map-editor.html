@@ -13,7 +13,7 @@ h1{font-size:18px;margin:0 0 4px}h2{font-size:13px;text-transform:uppercase;lett
 p.hint{margin:0 0 10px;color:#5d5246;font-size:13px}
 select,button,input{font:inherit}
 select{width:100%;padding:6px;border:1px solid var(--line);border-radius:6px;background:#fff}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--green);border-radius:9px;overflow:hidden;margin-top:12px}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border:2px solid var(--green);border-radius:9px;overflow:hidden;margin-top:12px}
 .tab{padding:8px;border:0;background:#fff;cursor:pointer;font-weight:600;color:var(--green)}
 .tab.on{background:var(--green);color:#fff}
 .brushes{display:grid;grid-template-columns:1fr 1fr;gap:6px}
@@ -45,7 +45,15 @@ code{background:#f0e6d0;padding:0 4px;border-radius:3px}
 .pal button:hover{border-color:var(--green)}
 .pal canvas{max-width:100%;max-height:100%}
 .only-sq,.only-fu{display:none}
-body.sq .only-sq,body.fu .only-fu{display:block}
+.only-pe{display:none}
+body.sq .only-sq,body.fu .only-fu,body.pe .only-pe{display:block}
+body.pe canvas#cv{cursor:default}
+.dirs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.dirs button.on{border-color:var(--green);background:#eef7f1;font-weight:700}
+.plist{max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:#fff;margin-top:6px}
+.plist div{padding:4px 8px;cursor:pointer;display:flex;justify-content:space-between;gap:6px;font-size:13px}
+.plist div:hover{background:#f6efdf}.plist div.on{background:#eef7f1;font-weight:600}
+.warn{color:#b0284a;font-size:13px;margin:4px 0 0}
 </style>
 </head>
 <body class="sq">
@@ -55,7 +63,7 @@ body.sq .only-sq,body.fu .only-fu{display:block}
 
  <h2>Map</h2>
  <select id="map"></select>
- <div class="tabs"><button class="tab on" data-m="sq">Squares</button><button class="tab" data-m="fu">Furniture</button></div>
+ <div class="tabs"><button class="tab on" data-m="sq">Squares</button><button class="tab" data-m="fu">Furniture</button><button class="tab" data-m="pe">People</button></div>
 
  <div class="only-sq">
   <h2>Brush</h2>
@@ -93,6 +101,26 @@ body.sq .only-sq,body.fu .only-fu{display:block}
   <div class="pal" id="pal"></div>
  </div>
 
+ <div class="only-pe">
+  <h2>Selected character</h2>
+  <div class="sel">
+   <p class="hint" id="peNone">Click a character on the map (or in the list below) and drag them to a new square. The story still decides <b>when</b> they are there; you choose <b>where</b>.</p>
+   <div id="peOn" style="display:none">
+    <div class="selhead"><canvas id="pePic" width="64" height="64"></canvas><div><b id="peName"></b><br><small id="peWhen" style="color:#7a6a50"></small></div></div>
+    <div id="peWhere" style="font-size:13px;margin-bottom:6px"></div>
+    <div style="font-size:13px;margin-bottom:4px">Facing</div>
+    <div class="dirs" id="peDirs"><button class="btn" data-d="up">↑ up</button><button class="btn" data-d="down">↓ down</button><button class="btn" data-d="left">← left</button><button class="btn" data-d="right">→ right</button></div>
+    <label class="inline" style="margin:8px 0 6px">Pose <select id="pePose" style="width:auto;flex:1;min-width:0"><option value="">As the story says</option><option value="0">Standing</option><option value="1">Sitting</option></select></label>
+    <button class="btn" id="peBack">Back to the story's place</button>
+    <p class="warn" id="peWarn"></p>
+   </div>
+  </div>
+  <h2>Characters on this map</h2>
+  <label class="inline"><input type="checkbox" id="peNames" checked> Show names on the map</label>
+  <div class="plist" id="plist"></div>
+  <p class="hint" style="margin-top:6px">People who walk around the map (like the village walkers) are not listed. A moved character keeps a faint shadow at the story's place.</p>
+ </div>
+
  <h2>View</h2>
  <label class="inline">Zoom <input id="zoom" type="range" min="0.5" max="2.5" step="0.25" value="1"></label>
  <label class="inline">Grid colours <input id="alpha" type="range" min="0" max="0.8" step="0.05" value="0.45"></label>
@@ -128,6 +156,13 @@ const KIND=Object.fromEntries(KINDS.map(k=>[k[0],k]));
 const $=s=>document.querySelector(s),cv=$('#cv'),g=cv.getContext('2d');
 let M=null,rows=null,orig=null,img=null,brush='.',zoom=1,alpha=.45,undo=[],painting=false,stroke=null;
 let mode='sq',pieces=[],origPieces='[]',sel=-1,hover=-1,drag=null,sliding=false;
+let spots=[],ppl={},pplOrig='{}',psel=-1;
+const SNAP=DATA.snap,PIMG=SNAP.pics.map(p=>{const im=new Image();im.onload=()=>{if(mode==='pe')draw()};im.src=p.src;return im});
+const PNAME={grandpa:'Grandpa',mom:'Mom',dad:'Dad',maryam:'Maryam',imam:'Imam Yusuf',bilal:'Uncle Bilal',joseph:'Mr. Joseph',fatima:'Lalla Fatima',driss:'Ammi Driss',
+ adam:'Adam',adamDad:"Adam's father",adamMom:"Adam's mother",karim:'Karim',anas:'Anas',siHamza:'Si Hamza',salima:'Lalla Salima',khadija:'Khadija',aicha:'Aicha',
+ teacher:'The teacher',brahim:'Si Brahim',qassim:'Qassim',saad:'Saad',yassine:'Yassine',ilyas:'Ilyas',omar:'Omar',tariq:'Tariq',zayd:'Zayd',reader:'The Quran reader',
+ stuA:'Lina',stuB:'Sara',stuC:'Youssef',stuE:'Ayoub',stuF:'Nora',stuG:'Rayan',stuH:'Hiba',zohra:'Zohra',shama:'Shama',hmad:'Hmad',doctor:'The doctor',nurse:'The nurse'};
+const pname=id=>PNAME[id]||id.replace(/([a-z])([A-Z0-9])/g,'$1 $2').replace(/^./,c=>c.toUpperCase());
 const r3=v=>Math.round(v*1000)/1000,r2=v=>Math.round(v*2)/2;
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 
@@ -144,7 +179,7 @@ DATA.maps.forEach((m,i)=>{const o=document.createElement('option');o.value=i;o.t
 $('#map').onchange=()=>{if(dirty()&&!confirm('This map has changes that are not saved. Leave them?')){$('#map').value=DATA.maps.indexOf(M);return}openMap(+$('#map').value)};
 /* ---------- modes ---------- */
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>setMode(t.dataset.m));
-function setMode(m){mode=m;document.body.className=m;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.m===m));$('#infoH').textContent=m==='sq'?'Square':'Piece under the mouse';drag=null;draw()}
+function setMode(m){mode=m;document.body.className=m;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.m===m));$('#infoH').textContent=m==='sq'?'Square':m==='fu'?'Piece under the mouse':'Character under the mouse';drag=null;draw()}
 /* ---------- brushes ---------- */
 for(const [c,label,,sw] of KINDS){const b=document.createElement('button');b.className='brush'+(c===brush?' on':'');b.dataset.c=c;
  b.innerHTML=`<span class="sw" style="background:${c==='.'?'#ffffff':sw}">${c==='.'?'':esc(c)}</span><span>${esc(label)}<br><small style="color:#8a7a60">${c==='.'?'.':esc(c)}</small></span>`;
@@ -154,9 +189,11 @@ function setBrush(c){brush=c;document.querySelectorAll('.brush').forEach(b=>b.cl
 /* ---------- open / draw ---------- */
 function openMap(i){M=DATA.maps[i];rows=M.rows.map(r=>r.split(''));orig=M.rows.slice();undo=[];img=null;sel=-1;hover=-1;
  pieces=JSON.parse(JSON.stringify(DATA.furn[M.id]||[]));origPieces=JSON.stringify(pieces);
+ spots=SNAP.spots.filter(s=>s.map===M.id).sort((a,b)=>pname(a.id).localeCompare(pname(b.id))||a.y-b.y);psel=-1;
+ ppl={};for(const k in DATA.people)if(k.includes('@'+M.id+':'))ppl[k]=Object.assign({},DATA.people[k]);pplOrig=JSON.stringify(ppl);
  const im=new Image();im.onload=()=>{img=im;draw()};im.onerror=()=>{img=null;draw()};im.src=M.img;
- $('#ghlink').innerHTML=`Squares: <a target="_blank" href="https://github.com/${REPO}/blob/${BRANCH}/${M.file}">${esc(M.file)}</a><br>Furniture: <a target="_blank" href="https://github.com/${REPO}/blob/${BRANCH}/${DATA.furnFile}">${esc(DATA.furnFile)}</a>`;
- setStatus('');draw();showSel();updateButtons()}
+ $('#ghlink').innerHTML=`Squares: <a target="_blank" href="https://github.com/${REPO}/blob/${BRANCH}/${M.file}">${esc(M.file)}</a><br>Furniture: <a target="_blank" href="https://github.com/${REPO}/blob/${BRANCH}/${DATA.furnFile}">${esc(DATA.furnFile)}</a><br>People: <a target="_blank" href="https://github.com/${REPO}/blob/${BRANCH}/${DATA.peopleFile}">${esc(DATA.peopleFile)}</a>`;
+ setStatus('');draw();showSel();showPerson();updateButtons()}
 function zOf(o){return o.z!=null?o.z:o.y*16+(o.dz||0)}
 function order(){return pieces.map((o,i)=>[i,zOf(o)]).sort((a,b)=>a[1]-b[1]||a[0]-b[0]).map(a=>a[0])}
 function rectOf(o){const k=2*zoom;return {x:(o.x*16-o.w/2)*k,y:(o.y*16-o.h)*k,w:o.w*k,h:o.h*k}}
@@ -169,7 +206,7 @@ function draw(){if(!M)return;const W=rows[0].length,H=rows.length,t=TILE*zoom;cv
  if(img)g.drawImage(img,0,0,W*TILE,H*TILE,0,0,cv.width,cv.height);
  if(mode==='sq'&&$('#showF').checked)drawPieces(.9);
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const c=rows[y][x],k=KIND[c];
-  if(c!=='.'){g.globalAlpha=mode==='fu'?alpha*.6:alpha;g.fillStyle=k?k[3]:'#9b59b6';g.fillRect(x*t,y*t,t,t);g.globalAlpha=1}
+  if(c!=='.'){g.globalAlpha=mode==='sq'?alpha:alpha*.6;g.fillStyle=k?k[3]:'#9b59b6';g.fillRect(x*t,y*t,t,t);g.globalAlpha=1}
   if(rows[y][x]!==orig[y][x]){g.strokeStyle='#00e5ff';g.lineWidth=2;g.strokeRect(x*t+1,y*t+1,t-2,t-2)}
   if(mode==='sq'&&c!=='.'&&c!=='#'&&c!==','){g.fillStyle='#fff';g.font=`bold ${Math.max(9,t*.45)}px monospace`;g.textAlign='center';g.textBaseline='middle';g.fillText(c,x*t+t/2,y*t+t/2)}}
  g.strokeStyle='rgba(0,0,0,.18)';g.lineWidth=1;g.beginPath();for(let x=0;x<=W;x++){g.moveTo(x*t+.5,0);g.lineTo(x*t+.5,H*t)}for(let y=0;y<=H;y++){g.moveTo(0,y*t+.5);g.lineTo(W*t,y*t+.5)}g.stroke();
@@ -178,6 +215,7 @@ function draw(){if(!M)return;const W=rows[0].length,H=rows.length,t=TILE*zoom;cv
   if(sel>=0&&pieces[sel]){const o=pieces[sel],r=rectOf(o),h=handleOf(o);g.strokeStyle='#00e5ff';g.lineWidth=2;g.strokeRect(r.x-1,r.y-1,r.w+2,r.h+2);
    g.fillStyle='#2f7d5a';g.fillRect(h.x,h.y,h.w,h.h);g.strokeStyle='#fff';g.strokeRect(h.x,h.y,h.w,h.h);
    const bx=o.x*32*zoom,by=o.y*32*zoom;g.fillStyle='#00e5ff';g.beginPath();g.arc(bx,by,3.5,0,7);g.fill()}}
+ if(mode==='pe'){drawPieces(1);drawPeople()}
  /* the doors and exits that lead somewhere */
  for(const w of M.warps){g.fillStyle='rgba(0,0,0,.55)';g.fillRect(w.x*t,w.y*t+t-Math.max(9,t*.32),t,Math.max(9,t*.32));g.fillStyle='#fff';g.font=`${Math.max(8,t*.26)}px sans-serif`;g.textAlign='center';g.textBaseline='alphabetic';g.fillText('→'+w.to,w.x*t+t/2,w.y*t+t-2)}}
 
@@ -191,15 +229,19 @@ cv.addEventListener('contextmenu',e=>{e.preventDefault();if(mode!=='sq')return;c
 cv.addEventListener('mousedown',e=>{if(e.button!==0)return;
  if(mode==='sq'){painting=true;stroke=[];const [x,y]=cell(e);paint(x,y);return}
  const [mx,my]=pos(e);
+ if(mode==='pe'){const i=hitPerson(mx,my);psel=i;if(i>=0){const q=spotPos(spots[i]),t=32*zoom;drag={k:'pe',before:JSON.stringify(ppl),ox:mx-q.x*t,oy:my-q.y*t,moved:false}}showPerson();draw();return}
  if(sel>=0&&pieces[sel]&&inR(handleOf(pieces[sel]),mx,my)){const o=pieces[sel];drag={k:'size',before:snap(),w0:o.w,h0:o.h,moved:false};return}
  const i=hit(mx,my);sel=i;showSel();
  if(i>=0){const o=pieces[i];drag={k:'move',before:snap(),dx:mx-o.x*32*zoom,dy:my-o.y*32*zoom,moved:false}}
  draw()});
 window.addEventListener('mouseup',()=>{if(painting&&stroke.length){undo.push({t:'sq',s:stroke});updateButtons()}painting=false;stroke=null;
- if(drag&&drag.moved){undo.push({t:'fu',before:drag.before});updateButtons()}drag=null});
+ if(drag&&drag.moved){undo.push({t:drag.k==='pe'?'pe':'fu',before:drag.before});updateButtons()}drag=null});
 cv.addEventListener('mousemove',e=>{
  if(mode==='sq'){const [x,y]=cell(e);if(painting)paint(x,y);showInfo(x,y);return}
  const [mx,my]=pos(e);
+ if(mode==='pe'){if(drag&&drag.k==='pe'&&spots[psel]){const t=32*zoom,nx=Math.max(0,Math.min(rows[0].length-1,Math.round((mx-drag.ox)/t))),ny=Math.max(0,Math.min(rows.length-1,Math.round((my-drag.oy)/t))),q=spotPos(spots[psel]);
+   if(nx!==q.x||ny!==q.y){drag.moved=true;setSpot(psel,{x:nx,y:ny});showPerson();draw()}return}
+  const h=hitPerson(mx,my);cv.style.cursor=h>=0?'grab':'default';showPersonInfo(h);return}
  if(drag&&pieces[sel]){const o=pieces[sel];drag.moved=true;
   if(drag.k==='move'){o.x=r3(Math.round((mx-drag.dx)/(32*zoom)*32)/32);o.y=r3(Math.round((my-drag.dy)/(32*zoom)*32)/32)}
   else{const cx=o.x*32*zoom,by=o.y*32*zoom;let nw=Math.max(3,Math.abs(mx-cx)/zoom),nh=Math.max(3,(by-my)/(2*zoom));
@@ -213,9 +255,57 @@ cv.addEventListener('dragover',e=>{if(mode==='fu')e.preventDefault()});
 cv.addEventListener('drop',e=>{e.preventDefault();const sp=e.dataTransfer.getData('text/plain');const s=spInfo(sp);if(!s)return;const [mx,my]=pos(e);
  undo.push({t:'fu',before:snap()});pieces.push({sp,x:r3(mx/(32*zoom)),y:r3(my/(32*zoom)+s.nh/32),w:s.nw,h:s.nh});sel=pieces.length-1;showSel();draw();updateButtons()});
 
+/* ---------- people ---------- */
+function spotPos(s){const o=ppl[s.key];return o?{x:o.x,y:o.y,dir:o.dir||s.dir,sit:o.sit!=null?o.sit:s.sit,moved:o.x!==s.x||o.y!==s.y}:{x:s.x,y:s.y,dir:s.dir,sit:s.sit,moved:false}}
+function picRect(s,x,y){const p=SNAP.pics[s.pic],k=2*zoom;return {x:(x*16+p.ox)*k,y:(y*16+p.oy)*k,w:p.w*k,h:p.h*k}}
+function drawPic(s,x,y,a,flip){const im=PIMG[s.pic],r=picRect(s,x,y);if(!im.complete)return;g.globalAlpha=a;g.imageSmoothingEnabled=false;
+ if(flip){g.save();g.translate(x*32*zoom+16*zoom,0);g.scale(-1,1);g.drawImage(im,x*32*zoom+16*zoom-r.x-r.w,r.y,r.w,r.h);g.restore()}else g.drawImage(im,r.x,r.y,r.w,r.h);g.globalAlpha=1}
+const isSide=d=>d==='left'||d==='right';
+function drawPeople(){const t=32*zoom,ord=spots.map((s,i)=>i).sort((a,b)=>spotPos(spots[a]).y-spotPos(spots[b]).y);
+ for(const i of ord){const s=spots[i],q=spotPos(s);if(!q.moved)continue;drawPic(s,s.x,s.y,.28,false);
+  g.strokeStyle='rgba(0,229,255,.9)';g.lineWidth=2;g.setLineDash([5,4]);g.beginPath();g.moveTo(s.x*t+t/2,s.y*t+t/2);g.lineTo(q.x*t+t/2,q.y*t+t/2);g.stroke();g.setLineDash([])}
+ for(const i of ord){const s=spots[i],q=spotPos(s);drawPic(s,q.x,q.y,1,isSide(q.dir)&&isSide(s.dir)&&q.dir!==s.dir);
+  if(i===psel){g.strokeStyle='#00e5ff';g.lineWidth=2;g.strokeRect(q.x*t+1,q.y*t+1,t-2,t-2);const r=picRect(s,q.x,q.y);g.strokeStyle='rgba(0,229,255,.6)';g.lineWidth=1;g.strokeRect(r.x,r.y,r.w,r.h);
+   const cx=q.x*t+t/2,cy=q.y*t+t-5,[dx,dy]={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[q.dir]||[0,1];g.fillStyle='#00e5ff';g.beginPath();g.moveTo(cx+dx*7,cy+dy*7);g.lineTo(cx-dy*5,cy+dx*5);g.lineTo(cx+dy*5,cy-dx*5);g.fill()}}
+ if($('#peNames').checked){g.font=`600 ${Math.max(9,11*zoom)}px system-ui,sans-serif`;g.textAlign='center';g.textBaseline='top';
+  for(const i of ord){const s=spots[i],q=spotPos(s),n=pname(s.id),w=g.measureText(n).width+8,x=q.x*t+t/2,y=q.y*t+t+1;
+   g.fillStyle=i===psel?'rgba(47,125,90,.92)':'rgba(30,20,40,.7)';g.fillRect(x-w/2,y,w,Math.max(13,15*zoom));g.fillStyle='#fff';g.fillText(n,x,y+1.5)}}}
+function hitPerson(mx,my){const t=32*zoom,ord=spots.map((s,i)=>i).sort((a,b)=>spotPos(spots[b]).y-spotPos(spots[a]).y);
+ for(const i of ord){const s=spots[i],q=spotPos(s);if(inR(picRect(s,q.x,q.y),mx,my)||inR({x:q.x*t,y:q.y*t,w:t,h:t},mx,my))return i}return -1}
+function setSpot(i,ch){const s=spots[i];if(!s)return;const o=Object.assign({x:s.x,y:s.y},ppl[s.key]||{},ch);for(const k in o)if(o[k]==null)delete o[k];
+ const c={x:o.x,y:o.y};if(o.dir&&o.dir!==s.dir)c.dir=o.dir;if(o.sit!=null)c.sit=o.sit;
+ if(c.x===s.x&&c.y===s.y&&!c.dir&&c.sit==null)delete ppl[s.key];else ppl[s.key]=c}
+function whenText(s){const ch=s.ch.slice().sort((a,b)=>a-b),runs=[];for(const c of ch){const r=runs[runs.length-1];if(r&&r[1]===c-1)r[1]=c;else runs.push([c,c])}
+ const cht='chapter'+(ch.length>1?'s ':' ')+runs.map(r=>r[0]===r[1]?r[0]:r[0]+'–'+r[1]).join(', ');
+ const hrs=s.h.length>=12?'all day':s.h.slice().sort((a,b)=>a-b).map(h=>Math.floor(h)+':'+(h%1?'30':'00')).join(', ');
+ const days=s.d.length===2?'':s.d[0]==='fri'?', Fridays only':', not on Fridays';return cht+' · '+hrs+days}
+function showPerson(){const s=spots[psel];$('#peNone').style.display=s?'none':'block';$('#peOn').style.display=s?'block':'none';
+ const L=$('#plist');L.innerHTML='';spots.forEach((p,i)=>{const q=spotPos(p),d=document.createElement('div');d.className=i===psel?'on':'';
+  d.innerHTML=`<span>${esc(pname(p.id))}</span><small style="color:${ppl[p.key]?'#0097a7':'#8a7a60'}">${q.x},${q.y}${ppl[p.key]?' ✎':''}</small>`;d.onclick=()=>{psel=i;showPerson();draw()};L.appendChild(d)});
+ if(!spots.length)L.innerHTML='<div style="cursor:default;color:#8a7a60">Nobody stays on this map.</div>';
+ if(!s)return;const q=spotPos(s),c=$('#pePic'),x=c.getContext('2d'),im=PIMG[s.pic],P=SNAP.pics[s.pic];x.clearRect(0,0,64,64);
+ if(im.complete){const k=Math.min(60/(P.w*2),60/(P.h*2),3);x.imageSmoothingEnabled=false;x.drawImage(im,(64-P.w*2*k)/2,(64-P.h*2*k)/2,P.w*2*k,P.h*2*k)}
+ $('#peName').textContent=pname(s.id)+(pname(s.id)!==s.id?' ('+s.id+')':'');$('#peWhen').textContent=whenText(s);
+ $('#peWhere').innerHTML=q.moved||ppl[s.key]?`Story's place: ${s.x}, ${s.y} → <b>now ${q.x}, ${q.y}</b>`:`Square ${s.x}, ${s.y} (the story's place)`;
+ document.querySelectorAll('#peDirs button').forEach(b=>b.classList.toggle('on',b.dataset.d===q.dir));
+ $('#pePose').value=ppl[s.key]&&ppl[s.key].sit!=null?String(ppl[s.key].sit):'';$('#pePose').options[0].textContent='As the story says ('+(s.sit?'sitting':'standing')+')';
+ $('#peBack').disabled=!ppl[s.key];
+ const k=rows[q.y]&&rows[q.y][q.x],other=spots.find((o,j)=>j!==psel&&(()=>{const p=spotPos(o);return p.x===q.x&&p.y===q.y})()&&o.ch.some(c=>s.ch.includes(c)));
+ $('#peWarn').textContent=k===undefined?'This square is outside the map.':k==='#'?'This square is blocked in the grid. That is fine for someone sitting on furniture; otherwise Hamza cannot reach them from every side.':
+  other?pname(other.id)+' uses the same square in the same chapter.':''}
+function personEdit(ch){if(!spots[psel])return;undo.push({t:'pe',before:JSON.stringify(ppl)});setSpot(psel,ch);showPerson();draw();updateButtons()}
+document.querySelectorAll('#peDirs button').forEach(b=>b.onclick=()=>personEdit({dir:b.dataset.d}));
+$('#pePose').onchange=e=>personEdit({sit:e.target.value===''?null:+e.target.value});
+$('#peBack').onclick=()=>{const s=spots[psel];if(!s||!ppl[s.key])return;undo.push({t:'pe',before:JSON.stringify(ppl)});delete ppl[s.key];showPerson();draw();updateButtons()};
+$('#peNames').onchange=draw;
+function showPersonInfo(i){if(i<0){$('#info').textContent='Nobody here.';return}const s=spots[i],q=spotPos(s);$('#info').innerHTML=`<b>${esc(pname(s.id))}</b> at x = ${q.x}, y = ${q.y}<br>${esc(whenText(s))}`}
+
 /* ---------- keys ---------- */
 window.addEventListener('keydown',e=>{const k=e.key,tag=(e.target.tagName||'').toLowerCase(),typing=tag==='input'||tag==='select'||tag==='textarea';
  if((e.ctrlKey||e.metaKey)&&k.toLowerCase()==='z'){if(typing)return;e.preventDefault();doUndo();return}
+ if(mode==='pe'&&!typing&&spots[psel]){const q=spotPos(spots[psel]),d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[k];
+  if(d){e.preventDefault();personEdit({x:q.x+d[0],y:q.y+d[1]});return}if(k==='Escape'){psel=-1;showPerson();draw();return}
+  if(k==='Delete'||k==='Backspace'){e.preventDefault();$('#peBack').click();return}}
  if(mode!=='fu'||typing||sel<0||!pieces[sel])return;
  if((e.ctrlKey||e.metaKey)&&k.toLowerCase()==='d'){e.preventDefault();duplicate();return}
  if(k==='Delete'||k==='Backspace'){e.preventDefault();removeSel();return}
@@ -223,7 +313,7 @@ window.addEventListener('keydown',e=>{const k=e.key,tag=(e.target.tagName||'').t
  const st=e.shiftKey?1:1/16,d={ArrowLeft:[-st,0],ArrowRight:[st,0],ArrowUp:[0,-st],ArrowDown:[0,st]}[k];
  if(d){e.preventDefault();if(!e.repeat)undo.push({t:'fu',before:snap()});const o=pieces[sel];o.x=r3(o.x+d[0]);o.y=r3(o.y+d[1]);showSel();draw();updateButtons()}});
 function snap(){return JSON.stringify(pieces)}
-function doUndo(){const u=undo.pop();if(!u)return;if(u.t==='sq'){for(const [x,y,c] of u.s.reverse())rows[y][x]=c}else{pieces=JSON.parse(u.before);if(sel>=pieces.length)sel=-1}showSel();draw();updateButtons()}
+function doUndo(){const u=undo.pop();if(!u)return;if(u.t==='sq'){for(const [x,y,c] of u.s.reverse())rows[y][x]=c}else if(u.t==='pe'){ppl=JSON.parse(u.before)}else{pieces=JSON.parse(u.before);if(sel>=pieces.length)sel=-1}showSel();showPerson();draw();updateButtons()}
 
 /* ---------- info boxes ---------- */
 function showInfo(x,y){if(!rows[y]||rows[y][x]===undefined)return;const c=rows[y][x],k=KIND[c],w=M.warps.find(w=>w.x===x&&w.y===y),s=M.signs[x+','+y];
@@ -270,15 +360,16 @@ function pick(sp){const s=spInfo(sp);if(!s)return;undo.push({t:'fu',before:snap(
 
 /* ---------- view ---------- */
 $('#zoom').oninput=e=>{zoom=+e.target.value;draw()};$('#alpha').oninput=e=>{alpha=+e.target.value;draw()};$('#showF').onchange=draw;
-$('#reset').onclick=()=>{rows=orig.map(r=>r.split(''));pieces=JSON.parse(origPieces);sel=-1;undo=[];showSel();draw();updateButtons()};
+$('#reset').onclick=()=>{rows=orig.map(r=>r.split(''));pieces=JSON.parse(origPieces);ppl=JSON.parse(pplOrig);sel=-1;undo=[];showSel();showPerson();draw();updateButtons()};
 
 /* ---------- changes ---------- */
 function changes(){let n=0;rows.forEach((r,y)=>r.forEach((c,x)=>{if(c!==orig[y][x])n++}));return n}
 function furnDirty(){return JSON.stringify(pieces)!==origPieces}
-function dirty(){return M&&(changes()>0||furnDirty())}
-function updateButtons(){const n=changes(),f=furnDirty(),tok=localStorage.getItem('gogo_gh_token');$('#reset').disabled=!n&&!f;$('#save').disabled=(!n&&!f)||!tok;
+function pplDirty(){return JSON.stringify(ppl)!==pplOrig}
+function dirty(){return M&&(changes()>0||furnDirty()||pplDirty())}
+function updateButtons(){const n=changes(),f=furnDirty(),pp=pplDirty(),tok=localStorage.getItem('gogo_gh_token');$('#reset').disabled=!n&&!f&&!pp;$('#save').disabled=(!n&&!f&&!pp)||!tok;
  $('#save').title=tok?'':'Add a GitHub token below first';
- if(n||f)setStatus([n?n+' square'+(n>1?'s':'')+' changed':'',f?'furniture changed':''].filter(Boolean).join(', ')+' — not saved yet.')}
+ if(n||f||pp)setStatus([n?n+' square'+(n>1?'s':'')+' changed':'',f?'furniture changed':'',pp?'people moved':''].filter(Boolean).join(', ')+' — not saved yet.')}
 function setStatus(t,cls){const s=$('#status');s.textContent=t;s.className=cls||''}
 
 /* ---------- writing back into the files ---------- */
@@ -291,11 +382,16 @@ function patchFurn(src){const a='const FURN={',i=src.indexOf(a),j=src.indexOf('\
  const F=JSON.parse(src.slice(i+a.length-1,j+2));F[M.id]=pieces.map(clean);
  const body=Object.entries(F).map(([k,L])=>' '+JSON.stringify(k)+':[\n'+furnLines(L)+']').join(',\n');
  return src.slice(0,i)+a+'\n'+body+'\n};'+src.slice(j+3)}
-$('#copy').onclick=async()=>{try{const txt=mode==='fu'?' '+JSON.stringify(M.id)+':[\n'+furnLines(pieces)+']':gridCode();await navigator.clipboard.writeText(txt);
+function patchPeople(src){const a='const PEOPLE={',i=src.indexOf(a),j=src.indexOf('\n};',i);if(i<0||j<0)throw new Error('The people list was not found in '+DATA.peopleFile);
+ const P=JSON.parse(src.slice(i+a.length-1,j+2));for(const k of Object.keys(P))if(k.includes('@'+M.id+':'))delete P[k];Object.assign(P,ppl);
+ const body=Object.entries(P).map(([k,v])=>' '+JSON.stringify(k)+':'+JSON.stringify(v)).join(',\n');return src.slice(0,i)+a+'\n'+(body?body+'\n':'')+'};'+src.slice(j+3)}
+function pplCode(){return Object.entries(ppl).map(([k,v])=>' '+JSON.stringify(k)+':'+JSON.stringify(v)).join(',\n')}
+$('#copy').onclick=async()=>{try{if(mode==='pe'){await navigator.clipboard.writeText(pplCode());setStatus('People of '+M.name+' copied: they go inside PEOPLE in '+DATA.peopleFile+'.','ok');return}const txt=mode==='fu'?' '+JSON.stringify(M.id)+':[\n'+furnLines(pieces)+']':gridCode();await navigator.clipboard.writeText(txt);
  setStatus(mode==='fu'?'Furniture of '+M.name+' copied: it replaces the "'+M.id+'" list in '+DATA.furnFile+'.':'Grid code copied: replace the same lines in '+M.file+'.','ok')}catch(e){setStatus('Copy failed: '+e.message,'err')}};
 function download(name,txt){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/javascript'}));a.download=name;a.click()}
 $('#dl').onclick=()=>{try{const out=[];
- if(changes()||!furnDirty()){download(M.file.split('/').pop(),patch(DATA.sources[M.file]));out.push(M.file)}
+ if(changes()||(!furnDirty()&&!pplDirty())){download(M.file.split('/').pop(),patch(DATA.sources[M.file]));out.push(M.file)}
+ if(pplDirty()){setTimeout(()=>download(DATA.peopleFile.split('/').pop(),patchPeople(DATA.sources[DATA.peopleFile])),600);out.push(DATA.peopleFile)}
  if(furnDirty()){setTimeout(()=>download(DATA.furnFile.split('/').pop(),patchFurn(DATA.sources[DATA.furnFile])),300);out.push(DATA.furnFile)}
  setStatus('Downloaded: upload '+out.join(' and ')+' to the same place on GitHub.','ok')}catch(e){setStatus(e.message,'err')}};
 const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
@@ -305,10 +401,11 @@ async function ghWrite(file,fn,msg){const tok=localStorage.getItem('gogo_gh_toke
  const txt=fn(b64d(j.content));
  const put=await fetch(url,{method:'PUT',headers:h,body:JSON.stringify({message:msg,content:b64e(txt),sha:j.sha,branch:BRANCH})});
  if(!put.ok){const e=await put.json().catch(()=>({}));throw new Error((e.message||'GitHub said '+put.status))}return txt}
-$('#save').onclick=async()=>{if(!localStorage.getItem('gogo_gh_token'))return;const n=changes(),f=furnDirty();$('#save').disabled=true;setStatus('Saving…');
+$('#save').onclick=async()=>{if(!localStorage.getItem('gogo_gh_token'))return;const n=changes(),f=furnDirty(),pp=pplDirty();$('#save').disabled=true;setStatus('Saving…');
  try{if(n){DATA.sources[M.file]=await ghWrite(M.file,patch,`Map editor: ${M.name} (${n} square${n>1?'s':''})`);orig=rows.map(r=>r.join(''));M.rows=orig.slice()}
   if(f){DATA.sources[DATA.furnFile]=await ghWrite(DATA.furnFile,patchFurn,`Map editor: furniture of ${M.name}`);origPieces=JSON.stringify(pieces);DATA.furn[M.id]=JSON.parse(origPieces)}
-  undo=[];draw();setStatus('Saved ✓ — the game will update in about a minute.','ok');updateButtons()}
+  if(pp){DATA.sources[DATA.peopleFile]=await ghWrite(DATA.peopleFile,patchPeople,`Map editor: people of ${M.name}`);for(const k of Object.keys(DATA.people))if(k.includes('@'+M.id+':'))delete DATA.people[k];Object.assign(DATA.people,JSON.parse(JSON.stringify(ppl)));pplOrig=JSON.stringify(ppl)}
+  undo=[];draw();showPerson();setStatus('Saved ✓ — the game will update in about a minute.','ok');updateButtons()}
  catch(e){setStatus('Not saved: '+e.message,'err');updateButtons()}};
 $('#tokSave').onclick=()=>{const v=$('#token').value.trim();if(v){localStorage.setItem('gogo_gh_token',v);$('#token').value='';setStatus('Token remembered in this browser.','ok');updateButtons()}};
 $('#tokForget').onclick=()=>{localStorage.removeItem('gogo_gh_token');setStatus('Token forgotten.','ok');updateButtons()};
