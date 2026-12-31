@@ -4,6 +4,9 @@
    The story still decides WHEN someone is there; this only changes WHERE.
    (All files share one scope and load in the order of src/manifest.json.) */
 const PEOPLE={
+ "grandpa@home:4,6":{"x":2,"y":4,"sit":1},
+ "mom@home:7,6":{"x":5,"y":6},
+ "dad@home:7,8":{"x":6,"y":8}
 };
 let PEOPLE_OFF=false;
 function peopleSpot(d,a){return !PEOPLE_OFF&&a&&PEOPLE[d.id+'@'+a[0]+':'+a[1]+','+a[2]]}
