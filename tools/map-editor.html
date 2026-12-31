@@ -131,7 +131,7 @@ body.pe canvas#cv{cursor:default}
  <h2>Save</h2>
  <div class="row">
   <button class="btn primary" id="save" disabled>Save to GitHub</button>
-  <button class="btn" id="copy">Copy code</button>
+  <button class="btn" id="copy" title="Copies the whole file of this tab, ready to paste on GitHub">Copy file</button>
   <button class="btn" id="dl">Download file</button>
   <button class="btn" id="reset" disabled>Undo all</button>
  </div>
@@ -386,8 +386,9 @@ function patchPeople(src){const a='const PEOPLE={',i=src.indexOf(a),j=src.indexO
  const P=JSON.parse(src.slice(i+a.length-1,j+2));for(const k of Object.keys(P))if(k.includes('@'+M.id+':'))delete P[k];Object.assign(P,ppl);
  const body=Object.entries(P).map(([k,v])=>' '+JSON.stringify(k)+':'+JSON.stringify(v)).join(',\n');return src.slice(0,i)+a+'\n'+(body?body+'\n':'')+'};'+src.slice(j+3)}
 function pplCode(){return Object.entries(ppl).map(([k,v])=>' '+JSON.stringify(k)+':'+JSON.stringify(v)).join(',\n')}
-$('#copy').onclick=async()=>{try{if(mode==='pe'){await navigator.clipboard.writeText(pplCode());setStatus('People of '+M.name+' copied: they go inside PEOPLE in '+DATA.peopleFile+'.','ok');return}const txt=mode==='fu'?' '+JSON.stringify(M.id)+':[\n'+furnLines(pieces)+']':gridCode();await navigator.clipboard.writeText(txt);
- setStatus(mode==='fu'?'Furniture of '+M.name+' copied: it replaces the "'+M.id+'" list in '+DATA.furnFile+'.':'Grid code copied: replace the same lines in '+M.file+'.','ok')}catch(e){setStatus('Copy failed: '+e.message,'err')}};
+$('#copy').onclick=async()=>{try{const file=mode==='pe'?DATA.peopleFile:mode==='fu'?DATA.furnFile:M.file;
+ const txt=mode==='pe'?patchPeople(DATA.sources[file]):mode==='fu'?patchFurn(DATA.sources[file]):patch(DATA.sources[file]);await navigator.clipboard.writeText(txt);
+ const s=$('#status');s.className='ok';s.innerHTML=`The whole file <code>${esc(file)}</code> is copied. To save it: <a target="_blank" href="https://github.com/${REPO}/edit/${BRANCH}/${file}">open it on GitHub</a>, select everything in it (Ctrl+A), paste (Ctrl+V), then click <b>Commit changes</b>.`}catch(e){setStatus('Copy failed: '+e.message,'err')}};
 function download(name,txt){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/javascript'}));a.download=name;a.click()}
 $('#dl').onclick=()=>{try{const out=[];
  if(changes()||(!furnDirty()&&!pplDirty())){download(M.file.split('/').pop(),patch(DATA.sources[M.file]));out.push(M.file)}
