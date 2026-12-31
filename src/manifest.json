@@ -47,6 +47,7 @@
   "lessons/prayer-training.js",
   "graphics/prayer-data.js",
   "lessons/prayer-art.js",
+  "graphics/back-prayer-data.js",
   "lessons/rows-art.js",
   "lessons/school-math.js",
   "lessons/school-reading.js",
