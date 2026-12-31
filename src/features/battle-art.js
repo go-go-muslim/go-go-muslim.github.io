@@ -16,3 +16,5 @@ function drawBattleHero(b,sh,ent){return bartDraw('h_'+battleHeroPose(b),42+sh-e
 {const _dv=drawVice;drawVice=function(id,x,y,t,hit){if(!BART['g_'+id+'0'])return _dv(id,x,y,t,hit);
  const f=hit||(battle&&battle.faint)?2:battle&&battle.foeAtk>clock?1:0,bob=f===2?Math.round(Math.sin(t/45)*1.5):Math.sin(t/300)*2;
  bartDraw('g_'+id+f,x+24+(f===2?bob:0),y+47+(f===2?0:bob))}}
+/* long vice names (the 22 new vices, and French) stay on one line in the foe's box */
+{const _bars=bars;bars=function(){_bars();const el=$('#fn');if(el){const n=el.textContent.length;el.style.fontSize=n>20?'.52em':n>14?'.72em':'';el.style.whiteSpace=n>14?'nowrap':''}}}

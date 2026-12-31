@@ -3,7 +3,7 @@
   7 walking away, 8 hit, 9 tired, 10 victory, 11 pointing;
 - battle-hamza2.jpg (4 x 3): 0 stone wind-up, 1 stone thrown, 2 staff raised, 3 staff swung, 4 shouting, 5 protecting,
   6 calling for help, 7 "stop!", 8 sandal, 9 pushing, 10 stick lowered (stopping himself), 11 staff ready;
-- battle-ghosts.jpg (3 x 7): one row per vice (kasal, ghafla, ghadab, kadhib, bukhl, hasad, kibr),
+- battle-ghosts.jpg (3 x 7) and battle-ghosts2-5.jpg (3 x 6, 6, 5, 5): one row per vice (GHOST_SHEETS below),
   0 idle, 1 attacking, 2 hit.
 Glows and see-through parts painted over the magenta keep a soft transparency (the magenta is taken out of them).
 -> assets/art/battle.png + src/graphics/battle-data.js ({key:[x,y,w,h,ax,ay]}, ax/ay = anchor: feet or tail)."""
@@ -60,16 +60,21 @@ H2 = ['stone1', 'stone2', 'staff1', 'staff2', 'shout', 'protect', 'help', 'stop'
 for name, keys, ref in (('battle-hamza1.jpg', H1, 0), ('battle-hamza2.jpg', H2, 7)):
     c = cut(name, 4, 3); r0 = c[divmod(ref, 4)]; s = HAMZA_H / r0[2]
     for i, k in enumerate(keys): add('h_' + k, c[divmod(i, 4)], s)
-GHOSTS = ['kasal', 'ghafla', 'ghadab', 'kadhib', 'bukhl', 'hasad', 'kibr']
 GHOST_H = 100     # idle height in pixels = 50 game units
-c = cut('battle-ghosts.jpg', 3, 7)
-for rr, v in enumerate(GHOSTS):
-    idle = c[(rr, 0)]; s = GHOST_H / idle[0].height
-    for f in range(3):
-        im, ax, ay = c[(rr, f)]
-        if f == 1: ax = im.width - idle[0].width / 2          # attacking: the body is at the right, the breath goes left
-        else: ax = im.width / 2
-        add(f'g_{v}{f}', (im, ax, im.height), s)
+GHOST_SHEETS = [('battle-ghosts.jpg', ['kasal', 'ghafla', 'ghadab', 'kadhib', 'bukhl', 'hasad', 'kibr']),
+ ('battle-ghosts2.jpg', ['ghiba', 'namima', 'uff', 'wahn', 'dunya', 'istihza']),          # sheet A (prompts 19)
+ ('battle-ghosts3.jpg', ['mansib', 'ihtikar', 'rishwa', 'sabb', 'muruah', 'jahl']),        # sheet B
+ ('battle-ghosts4.jpg', ['zulm', 'shakwa', 'kufran', 'unsuriya', 'tasarru']),              # sheet C
+ ('battle-ghosts5.jpg', ['zann', 'waqt', 'dhikr', 'suhba', 'bidaa'])]                      # sheet D
+for sheet, GHOSTS in GHOST_SHEETS:
+  c = cut(sheet, 3, len(GHOSTS))
+  for rr, v in enumerate(GHOSTS):
+      idle = c[(rr, 0)]; s = GHOST_H / idle[0].height
+      for f in range(3):
+          im, ax, ay = c[(rr, f)]
+          if f == 1: ax = im.width - idle[0].width / 2          # attacking: the body is at the right, the breath goes left
+          else: ax = im.width / 2
+          add(f'g_{v}{f}', (im, ax, im.height), s)
 W = 1400; x = y = rh = 0; rects = {}; pl = []
 for k, (im, ax, ay) in OUT.items():
     if x + im.width > W: x = 0; y += rh + 2; rh = 0
