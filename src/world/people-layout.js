@@ -8,7 +8,8 @@ const PEOPLE={
  "mom@home:7,6":{"x":5,"y":6},
  "dad@home:7,8":{"x":6,"y":8},
  "dad@souk:10,20":{"x":16,"y":14},
- "st_paraF@souk:25,14":{"x":27,"y":14}
+ "st_paraF@souk:25,14":{"x":27,"y":14},
+ "seller_veg2@souk:15,20":{"x":14,"y":18,"dir":"down"}
 };
 let PEOPLE_OFF=false;
 function peopleSpot(d,a){return !PEOPLE_OFF&&a&&PEOPLE[d.id+'@'+a[0]+':'+a[1]+','+a[2]]}
