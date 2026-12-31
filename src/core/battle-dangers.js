@@ -6,27 +6,27 @@ let DANGER={};
 const ACTS={staff:"Swing the shepherd's staff",stone:'Throw a stone',shout:'Shout and stand tall',protect:'Stand between it and the weak',help:'Call for help',sandal:'Strike with your sandal',words:'Speak firmly: "Stop! Leave him alone."',push:'Push him back to break free',bat:'Grab a stick and hit him hard'};
 async function dangerBattle(id,forced){const D=DANGER[id];await startBattle({danger:id,foe:{id,lvl:G.lvl,hp:D.hp+G.lvl*4,max:D.hp+G.lvl*4}});
  await say(D.intro);const st={acted:true,boost:1,guard:false,attacked:false,helpIn:0};let result=null;
- while(!result){const a=await ask('What will Hamza do?',['Act',"Du'a",'Bag',forced?'(cannot run)':'Run']);let used=false;
+ while(!result){battle.pose=null;const a=await ask('What will Hamza do?',['Act',"Du'a",'Bag',forced?'(cannot run)':'Run']);let used=false;
   if(a===0){const i=await ask('How?',[...D.acts.map(k=>ACTS[k]),'Back']);if(i>=D.acts.length)continue;used=await doAct(D,D.acts[i],st);if(battle.foe.hp<=0){result='win';break}}
   else if(a===1)used=await duaTurn(st);
   else if(a===2)used=await bagTurn(st);
   else{if(forced){await say(D.noRun);continue}result='run';await say('Hamza backs away carefully.');break}
   if(!used)continue;
   if(st.helpIn){st.helpIn--;if(!st.helpIn){await say(D.helpArrive);result='win';break}}
-  await say(pick(D.lines));hideDlg();await bfx('wave',D.c,520);let dmg=rint(D.atk[0],D.atk[1])+Math.floor(G.lvl/2);
+  await say(pick(D.lines));hideDlg();battle.foeAtk=clock+700;await bfx('wave',D.c,520);let dmg=rint(D.atk[0],D.atk[1])+Math.floor(G.lvl/2);
   if(st.guard){dmg=Math.ceil(dmg/2);st.guard=false}G.nur-=dmg;st.attacked=true;sfx('hit');battle.meHitT=clock+450;flash('#ffffff',120);bars();await sleep(420);if(G.nur<=0)result='lose'}
- if(result==='win'){battle.faint=clock;sfx('ok');await sleep(650);await say(D.win);await gainXp(10+G.lvl*4)}
- if(result==='lose')await say(D.lose);
+ if(result==='win'){battle.faint=clock;battle.pose='win';sfx('ok');await sleep(650);await say(D.win);await gainXp(10+G.lvl*4)}
+ if(result==='lose'&&(battle.pose='tired'))await say(D.lose);
  return endBattle(result)}
 async function doAct(D,k,st){
  if(k==='staff'&&!G.bag.staff){await say("Hamza doesn't have a staff.");return false}
- if(k==='bat'){G.mistakes++;sfx('no');await say('Hamza stops himself. Self-defense means using only what is needed to stop the harm — never revenge or excess. "Fight those who fight you, but do not transgress; Allah does not love transgressors." (2:190)');await toast('A mistake — and a lesson learned');return false}
+ if(k==='bat'){battle.pose='stick';G.mistakes++;sfx('no');await say('Hamza stops himself. Self-defense means using only what is needed to stop the harm — never revenge or excess. "Fight those who fight you, but do not transgress; Allah does not love transgressors." (2:190)');await toast('A mistake — and a lesson learned');return false}
  if(k==='push'&&!st.attacked){G.mistakes++;sfx('no');await say("He hasn't hit anyone yet. Self-defense is to stop harm, not to start a fight. Try firm words first.");await toast('A mistake — and a lesson learned');return false}
- st.acted=true;
+ st.acted=true;battle.pose={stone:'stone1',staff:'staff1',shout:'shout',protect:'protect',help:'help',words:'stop',sandal:'sandal',push:'push'}[k]||null;
  if(k==='protect'){st.guard=true;await say(D.protect);return true}
  if(k==='help'&&D.helpEnds){if(!st.helpIn){st.helpIn=2;await say(D.help)}else await say('Help is on the way — hold on!');return true}
  const base=D.dmg[k]||0;if(!base){await say(D.no[k]||'It has no effect.');return true}
- const dmg=Math.round((base+G.lvl*2)*st.boost*(.85+R()*.3));st.boost=1;await say(D.msg[k]);hideDlg();battle.meAtk=clock+300;sfx('sel');await bfx('orb',k==='shout'||k==='words'?'#ffffff':'#c9a24a',420);sfx('hit');bfx('burst','#ffffff',380);battle.hitT=clock+500;battle.foe.hp-=dmg;bars();await sleep(420);return true}
+ const dmg=Math.round((base+G.lvl*2)*st.boost*(.85+R()*.3));st.boost=1;await say(D.msg[k]);hideDlg();battle.meAtk=clock+300;if(battle.pose==='stone1')battle.pose='stone2';else if(battle.pose==='staff1')battle.pose='staff2';sfx('sel');await bfx('orb',k==='shout'||k==='words'?'#ffffff':'#c9a24a',420);sfx('hit');bfx('burst','#ffffff',380);battle.hitT=clock+500;battle.foe.hp-=dmg;bars();await sleep(420);return true}
 function drawDanger(id,x,y,t,hit){if(hit&&Math.floor(t/60)%2)return;const bob=Math.round(Math.sin(t/250)*1.5);y+=bob;const P2=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(x+a,y+b,w,h)};
  g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(x+24,y+46,22,4,0,0,7);g.fill();
  if(id==='wolf'){const E='#2b2135';P2(9,17,30,15,E);P2(6,13,12,12,E);P2(3,18,6,6,E);P2(7,9,3,5,E);P2(13,9,3,5,E);P2(36,15,10,5,E);P2(12,31,4,13,E);P2(32,31,4,13,E);P2(20,31,4,12,E);

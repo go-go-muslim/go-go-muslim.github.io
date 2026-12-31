@@ -152,6 +152,8 @@
   "world/anas-home.js",
   "graphics/class-desks-data.js",
   "features/class-desks.js",
+  "graphics/battle-data.js",
+  "features/battle-art.js",
   "world/furniture-layout.js",
   "world/people-layout.js"
  ],
