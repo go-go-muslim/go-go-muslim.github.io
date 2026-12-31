@@ -113,7 +113,6 @@
   "graphics/cast-data.js",
   "features/cast.js",
   "world/hospital2.js",
-  "world/quarter2.js",
   "world/souk2.js",
   "features/my-takbir.js",
   "world/kitchen.js",
