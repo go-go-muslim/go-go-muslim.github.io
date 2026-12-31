@@ -150,6 +150,8 @@
   "world/rooms3.js",
   "features/school-day.js",
   "world/anas-home.js",
+  "graphics/class-desks-data.js",
+  "features/class-desks.js",
   "world/furniture-layout.js",
   "world/people-layout.js"
  ],

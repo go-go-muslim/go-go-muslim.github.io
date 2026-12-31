@@ -57,7 +57,7 @@ function drawLying(cx,cy){const h=lyingHead();if(h)g.drawImage(h,31.25-cx,44.6-c
  if(P.emote&&clock<P.emote.until)drawEmote(P.emote.k,34-cx,42-cy,clock-P.emote.t0)}
 function drawNpc(n,x,y,f){const d=n.def;let ox=0,oy=0,rot=0;
  if(n.anim&&clock<n.anim.until){const a=n.anim,k=(clock-a.t0)/(a.until-a.t0);if(a.k==='shake')ox=Math.round(Math.sin(clock/22)*1.6);if(a.k==='bob')oy=-Math.abs(Math.round(Math.sin(clock/55)*2));if(a.k==='hop')oy=-Math.round(Math.abs(Math.sin(k*Math.PI*2))*5);if(a.k==='fall')rot=Math.min(1,k*k)*Math.PI/2;if(a.k==='wag')ox=Math.round(Math.sin(clock/45))}
- let head=y-17;const sitting=n.sit||(typeof d.sit==='function'?d.sit():d.sit);if(d.draw){d.draw(x,y);head=y-4}else if(!sitting)drawShadow(x,y,d.obj?6:5.5);
+ let head=y-17;const sitting=n.sit||(typeof d.sit==='function'?d.sit():d.sit);if(d.draw){const hh=d.draw(x,y);head=typeof hh==='number'?hh:y-4}else if(!sitting)drawShadow(x,y,d.obj?6:5.5);
  if(d.draw){}else if(d.obj){const kind=typeof d.obj==='function'?d.obj():d.obj;const img=objSpr(kind,(n.moving||(n.anim&&n.anim.k==='wag'&&clock<n.anim.until))?Math.floor(clock/120)%2:f,d.w||'');head=y-(d.big?21:11);
   if(rot){g.save();g.translate(x+8,y+15);g.rotate(rot);g.drawImage(img,-8,-15);if(d.big)g.drawImage(objSpr('idol',0),-8,-25);g.restore()}else{g.drawImage(img,x+ox,y+oy);if(d.big)g.drawImage(objSpr('idol',0),x+ox,y-10+oy)}}
  else{const L=typeof d.look==='function'?d.look():d.look;head=drawChar(L,sitting?(n.talkSit||(typeof sitting==='string'?sitting:'down')):n.dir,n.moving,((n.x+n.y)&1)+Math.min(n.t,.999),x,y,ox,oy,sitting?1:0)}
