@@ -149,3 +149,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 /* prayer lessons: the dialogue at the top, under the title ribbon, so Hamza's whole body stays visible */
 .dtop #dlg{top:18%;bottom:auto;min-height:0;font-size:5cqw;padding:2.2cqw 4cqw 2.6cqw}.rtl.dtop #dlg,.rtl .dtop #dlg{font-size:3.9cqw;line-height:1.45}
 .dtop #cho{bottom:2.5%}
+/* the A / B / C picture quizzes: the answers in one line under the pictures, never over them */
+.dpics #cho{inset-inline-end:auto;left:50%;transform:translateX(-50%);bottom:32%;display:flex;gap:7cqw;max-width:none;max-height:none;padding:.6cqw 3cqw;direction:ltr}
+.dpics #cho div{padding-block:0}
+.rtl .dpics #cho div.on::before,.rtl.dpics #cho div.on::before{content:"▶"}

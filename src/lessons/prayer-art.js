@@ -115,6 +115,6 @@ backPerson=function(x,y,s,P,c,o={}){if(!o.me||!PA.k11)return _backPerson(x,y,s,P
 /* while Hamza shows a position, the dialogue box goes to the top so it never hides his body (#scr.dtop, game.css) */
 const PA_SCR=document.getElementById('scr');
 const _setCutPA=setCut;
-setCut=function(d,o){PA_SCR&&PA_SCR.classList.remove('dtop');return _setCutPA(d,o)};
+setCut=function(d,o){PA_SCR&&PA_SCR.classList.remove('dtop','dpics');return _setCutPA(d,o)};
 const _prSceneTop=prScene;
-prScene=function(){const f=_prSceneTop();return t=>{PA_SCR&&PA_SCR.classList.toggle('dtop',PR.view==='fig'||(PR.view==='qibla'&&!!W.bilHold));f(t)}};
+prScene=function(){const f=_prSceneTop();return t=>{if(PA_SCR){PA_SCR.classList.toggle('dtop',PR.view==='fig'||(PR.view==='qibla'&&!!W.bilHold));PA_SCR.classList.toggle('dpics',PR.view==='pics')}f(t)}};
