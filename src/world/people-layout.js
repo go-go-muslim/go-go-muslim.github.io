@@ -10,7 +10,17 @@ const PEOPLE={
  "dad@souk:10,20":{"x":16,"y":14},
  "st_paraF@souk:25,14":{"x":21,"y":23,"dir":"up"},
  "seller_veg2@souk:15,20":{"x":14,"y":18,"dir":"down"},
- "seller_cart@souk:24,19":{"x":26,"y":14}
+ "seller_cart@souk:24,19":{"x":26,"y":14},
+ "stuE@quarter:4,11":{"x":21,"y":14},
+ "karim@quarter:7,11":{"x":28,"y":15},
+ "stuF@quarter:8,11":{"x":23,"y":13},
+ "karim@quarter:10,11":{"x":24,"y":15},
+ "stuC@quarter:13,10":{"x":8,"y":13},
+ "stuA@quarter:6,8":{"x":21,"y":16},
+ "stuG@quarter:16,10":{"x":30,"y":14},
+ "stuH@quarter:19,11":{"x":31,"y":16},
+ "stuB@quarter:12,8":{"x":29,"y":17},
+ "adam@quarter:17,9":{"x":15,"y":9}
 };
 let PEOPLE_OFF=false;
 function peopleSpot(d,a){return !PEOPLE_OFF&&a&&PEOPLE[d.id+'@'+a[0]+':'+a[1]+','+a[2]]}
