@@ -20,7 +20,9 @@ const PEOPLE={
  "stuG@quarter:16,10":{"x":30,"y":14},
  "stuH@quarter:19,11":{"x":31,"y":16},
  "stuB@quarter:12,8":{"x":29,"y":17},
- "adam@quarter:17,9":{"x":15,"y":9}
+ "adam@quarter:17,9":{"x":15,"y":9},
+ "dad@village:23,17":{"x":29,"y":21},
+ "driss@village:24,19":{"x":23,"y":17}
 };
 let PEOPLE_OFF=false;
 function peopleSpot(d,a){return !PEOPLE_OFF&&a&&PEOPLE[d.id+'@'+a[0]+':'+a[1]+','+a[2]]}
