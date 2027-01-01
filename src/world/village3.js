@@ -33,7 +33,7 @@ ARTP.then(()=>loadImg('village3','art/village3.png')).then(()=>{const m=MAPS.vil
 '####..##DD####D###.............#####',
 '####........#...##..............#.##',
 '####....................#......#####',
-'######..........#.......####....#.##',
+'######..................####....#.##',
 '###################.....####....#.##',
 '####################...#############'],{name:'Nour Village',outdoor:true,out:'T',paint:{img:'village3',sx:0,sy:0}});
  m.extra=[];m.signs={'16,2':'NORTH → Lookout Hill. Best place to watch the sky.','31,12':'EAST → Fields Road: Yassine\'s flock and Ilyas\'s cornfield.','23,24':'SOUTH → the Quarter: Nour School, Adam\'s and Ammi Driss\'s houses, the musalla and the souk.'};
