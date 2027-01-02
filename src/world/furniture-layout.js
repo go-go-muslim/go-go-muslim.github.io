@@ -1,6 +1,6 @@
 /* src/world/furniture-layout.js — the furniture and objects of each map, written by the map editor
    (editor.html → Furniture). Each piece: sp = picture (r3_ rooms, h3_ house, hq_ hospital, hl_ hill, fa_ farm,
-   sh_ shrine), x = centre and y = bottom, in squares; w, h = size in half-pixels (a square is 16);
+   sh_ shrine, fo_ forest and cape), x = centre and y = bottom, in squares; w, h = size in half-pixels (a square is 16);
    z:-999 = on the floor / wall (under everyone), dz = depth shift from y. Walls and blocked squares stay in each
    map's grid. (All files share one scope and load in the order of src/manifest.json.) */
 const FURN={
@@ -76,9 +76,76 @@ const FURN={
   {"sp":"hl_signR","x":2.5,"y":11,"w":18.5,"h":24},
   {"sp":"hl_signL","x":21.5,"y":10,"w":18.5,"h":24}],
  "souk":[
-  {"sp":"h3_rugT","x":15.844,"y":21.531,"w":26.5,"h":17.5}]
+  {"sp":"h3_rugT","x":15.844,"y":21.531,"w":26.5,"h":17.5}],
+ "forest":[
+  {"sp":"fo_cedarBig","x":2,"y":3.2,"w":65.5,"h":64.0},
+  {"sp":"fo_cedar","x":5.6,"y":2.6,"w":34.0,"h":51.0},
+  {"sp":"fo_corkOak","x":9,"y":3.1,"w":47.5,"h":47.0},
+  {"sp":"fo_cedarBig","x":12.6,"y":2.9,"w":65.5,"h":64.0},
+  {"sp":"fo_cedarYoung","x":14.4,"y":1.8,"w":22.0,"h":34.0},
+  {"sp":"fo_cedar","x":23.6,"y":2.9,"w":34.0,"h":51.0},
+  {"sp":"fo_cedarBig","x":27.3,"y":3.3,"w":65.5,"h":64.0},
+  {"sp":"fo_cedar","x":30.6,"y":2.6,"w":34.0,"h":51.0},
+  {"sp":"fo_pineWind","x":19.6,"y":1.2,"w":42.0,"h":41.5},
+  {"sp":"fo_cedarYoung","x":3.8,"y":6.4,"w":22.0,"h":34.0},
+  {"sp":"fo_cedarBig","x":7.6,"y":7.6,"w":65.5,"h":64.0},
+  {"sp":"fo_pineWind","x":11.6,"y":6.6,"w":42.0,"h":41.5},
+  {"sp":"fo_ferns","x":13.4,"y":5.2,"w":38.0,"h":27.5,"z":-999},
+  {"sp":"fo_mushrooms","x":5.6,"y":7.9,"w":26.0,"h":24.0,"z":-999},
+  {"sp":"fo_cedar","x":20.6,"y":8.6,"w":34.0,"h":51.0},
+  {"sp":"fo_bush","x":22.6,"y":8.1,"w":24.0,"h":21.5},
+  {"sp":"fo_cedarBig","x":26.6,"y":8.7,"w":65.5,"h":64.0},
+  {"sp":"fo_cedar","x":30.4,"y":7.8,"w":34.0,"h":51.0},
+  {"sp":"fo_corkOak","x":24.2,"y":6.2,"w":47.5,"h":47.0},
+  {"sp":"fo_ferns","x":28.6,"y":5.4,"w":38.0,"h":27.5,"z":-999},
+  {"sp":"fo_rock","x":19.3,"y":7.3,"w":28.0,"h":22.0},
+  {"sp":"fo_deadTree","x":17.6,"y":13.6,"w":36.5,"h":42.0},
+  {"sp":"fo_rockBig","x":21.5,"y":13.3,"w":35.5,"h":28.0},
+  {"sp":"fo_mushrooms","x":24.6,"y":12.9,"w":26.0,"h":24.0,"z":-999},
+  {"sp":"fo_cedarBig","x":19.6,"y":16.6,"w":65.5,"h":64.0},
+  {"sp":"fo_cedar","x":23.2,"y":15.6,"w":34.0,"h":51.0},
+  {"sp":"fo_corkOak","x":27.2,"y":14.7,"w":47.5,"h":47.0},
+  {"sp":"fo_ferns","x":29.4,"y":12.9,"w":38.0,"h":27.5,"z":-999},
+  {"sp":"fo_cedarBig","x":30.2,"y":17.7,"w":65.5,"h":64.0},
+  {"sp":"fo_cedarYoung","x":25.2,"y":17.6,"w":22.0,"h":34.0},
+  {"sp":"fo_bushBig","x":16.6,"y":16.9,"w":42.5,"h":24.5},
+  {"sp":"fo_cedar","x":1.4,"y":13.4,"w":34.0,"h":51.0},
+  {"sp":"fo_corkOak","x":2.6,"y":17.8,"w":47.5,"h":47.0},
+  {"sp":"fo_cedarBig","x":14.6,"y":17.8,"w":65.5,"h":64.0},
+  {"sp":"fo_cedarYoung","x":11.4,"y":17.7,"w":22.0,"h":34.0},
+  {"sp":"fo_log","x":10.2,"y":16.4,"w":42.0,"h":26.5},
+  {"sp":"fo_rockFlat","x":13.2,"y":12.6,"w":32.0,"h":18.5},
+  {"sp":"fo_flowers","x":4.8,"y":12.4,"w":39.5,"h":22.0,"z":-999},
+  {"sp":"fo_flowers","x":9.2,"y":15.2,"w":39.5,"h":22.0,"z":-999},
+  {"sp":"fo_tallGrass","x":14.6,"y":14.4,"w":33.5,"h":26.5},
+  {"sp":"fo_stump","x":5.6,"y":16.6,"w":29.5,"h":20.0},
+  {"sp":"fo_hut","x":21.2,"y":3.8,"w":49.2,"h":41.4},
+  {"sp":"fo_firewood","x":15.8,"y":3.4,"w":32.0,"h":22.5},
+  {"sp":"fo_fireRing","x":17.5,"y":4.95,"w":33.5,"h":21.0,"z":-999},
+  {"sp":"fo_stoneSmall","x":22.8,"y":5.4,"w":21.0,"h":15.0}],
+ "westcape":[
+  {"sp":"fo_lighthouse","x":14,"y":5.9,"w":68.8,"h":80.0},
+  {"sp":"fo_pineWind","x":18.6,"y":3.9,"w":42.0,"h":41.5},
+  {"sp":"fo_pineWind","x":21.6,"y":6.6,"w":42.0,"h":41.5},
+  {"sp":"fo_pineWind","x":22.4,"y":15.6,"w":42.0,"h":41.5},
+  {"sp":"fo_pineWind","x":17.2,"y":16.9,"w":42.0,"h":41.5},
+  {"sp":"fo_bush","x":19.6,"y":12.6,"w":24.0,"h":21.5},
+  {"sp":"fo_bushBig","x":12.8,"y":16.9,"w":42.5,"h":24.5},
+  {"sp":"fo_stoneSmall","x":20.6,"y":17.4,"w":21.0,"h":15.0},
+  {"sp":"fo_rock","x":21.4,"y":12.9,"w":28.0,"h":22.0},
+  {"sp":"fo_flowers","x":16.2,"y":13.2,"w":39.5,"h":22.0,"z":-999},
+  {"sp":"fo_flowers","x":21.2,"y":2.6,"w":39.5,"h":22.0,"z":-999},
+  {"sp":"fo_tallGrass","x":22.2,"y":11.2,"w":33.5,"h":26.5},
+  {"sp":"fo_tallGrass","x":11.4,"y":3.8,"w":33.5,"h":26.5},
+  {"sp":"fo_bench","x":11.2,"y":12.9,"w":27.0,"h":13.5},
+  {"sp":"fo_fence","x":10.6,"y":7.9,"w":46.5,"h":17.0},
+  {"sp":"fo_fence","x":11.6,"y":14.9,"w":46.5,"h":17.0},
+  {"sp":"fo_buoy","x":12.8,"y":13.9,"w":17.0,"h":25.5},
+  {"sp":"fo_signpost","x":20.5,"y":7.9,"w":20.0,"h":25.5},
+  {"sp":"fo_gullStanding","x":9.3,"y":9.4,"w":15.0,"h":13.5},
+  {"sp":"fo_gullFlying","x":3.6,"y":5.2,"w":15.5,"h":13.0}]
 };
-const FURN_SHEETS=['r3_','h3_','hq_','hl_','fa_','sh_'];
+const FURN_SHEETS=['r3_','h3_','hq_','hl_','fa_','sh_','fo_'];
 function furnExtra(o){const e={sp:o.sp,x:o.x*16,y:o.y*16,w:o.w,h:o.h};if(o.z!=null)e.z=o.z;else if(o.dz!=null)e.z=e.y+o.dz;return e}
 /* a map listed above takes its pieces from here; other objects (signs, awnings, doors) stay */
 function furnApply(m){const L=m&&FURN[m.id];if(!L||m._furnOf===m.extra)return;

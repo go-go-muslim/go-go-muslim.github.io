@@ -157,6 +157,8 @@
   "features/battle-art.js",
   "graphics/dream-data.js",
   "world/dream3.js",
+  "graphics/forest-data.js",
+  "world/forest-cape3.js",
   "world/furniture-layout.js",
   "world/people-layout.js"
  ],

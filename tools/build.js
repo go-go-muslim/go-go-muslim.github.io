@@ -75,7 +75,7 @@ function build({ all = false, quiet = false } = {}) {
 
 /* The map editor (dist/editor.html): the grids of the painted maps, read from their source files, so that the editor
    writes back exactly the lines the game reads. */
-const EDITOR_FILES = ['village3', 'quarter3', 'souk3', 'fields3', 'shrine3', 'mosque3', 'home3', 'hill3', 'rooms3', 'dream3'].map(n => `src/world/${n}.js`);
+const EDITOR_FILES = ['village3', 'quarter3', 'souk3', 'fields3', 'shrine3', 'mosque3', 'home3', 'hill3', 'rooms3', 'dream3', 'forest-cape3'].map(n => `src/world/${n}.js`);
 function editorData() {
   const maps = [], sources = {};
   const rowsOf = block => [...block.matchAll(/'([^'\n]*)'/g)].map(m => m[1]);
@@ -107,7 +107,8 @@ function editorData() {
   const furn = JSON.parse(ft.slice(fi + 'const FURN='.length, fj + 2));
   const SHEETS = [['r3_', 'Rooms', 'rooms3', 'ROOMS3DATA', 'art/rooms3-furniture.png'], ['h3_', "Hamza's house", 'home3', 'HOME3DATA', 'art/home3-furniture.png'],
     ['hq_', 'Hospital', 'hosp3', 'HOSP3DATA', 'art/hosp3-furniture.png'], ['hl_', 'Hill and signs', 'hill3', 'HILL3DATA', 'art/hill3-objects.png'],
-    ['fa_', 'Farm', 'farm', 'FARMDATA', 'art/farm.png'], ['sh_', 'Shrine', 'shrine', 'SHRINEDATA', 'art/shrine-obj.png']];
+    ['fa_', 'Farm', 'farm', 'FARMDATA', 'art/farm.png'], ['sh_', 'Shrine', 'shrine', 'SHRINEDATA', 'art/shrine-obj.png'],
+    ['fo_', 'Forest and cape', 'forest', 'FORESTDATA', 'art/forest-objects.png']];
   const sheets = {};
   for (const [p, name, f, v, img] of SHEETS) {
     const t = read(`src/graphics/${f}-data.js`), m = new RegExp(`const ${v}=(\\{[^\\n]*\\});`).exec(t);
