@@ -52,6 +52,8 @@ ARTP.then(()=>Promise.all([loadImg('forest3','art/forest3.png'),loadImg('spartel
  m.signs={'20,7':'CAP SPARTEL — the Atlantic Ocean to the WEST. Watch the sunset here (Maghrib), then the red twilight disappear (Isha).'};
  warp(m,23,8,'forest',-1,-9,'right')}
 MAPS.forest.outdoor=true;MAPS.westcape.outdoor=true;
+/* the old maps' pictures (the darkened hut, the old signs and the old lighthouse) go: only the furniture of the layout stays */
+for(const id of ['forest','westcape']){const m=MAPS[id];m.extra=(m.extra||[]).filter(o=>String(o.sp).startsWith('fo_'));m.objs=null;m.pre=null}
 /* old squares (warps from the hill, the travel map, the story) */
 {const FR={'22,8':[30,10],'23,8':[31,10],'21,8':[29,10],'1,8':[1,9],'0,8':[0,9]},CR={'14,7':[22,8],'15,7':[23,8],'13,7':[21,8]};
  REMAP.forest=(x,y)=>(FR[x+','+y]||[clamp(Math.round(x*31/23),1,30),clamp(Math.round(y*17/15),1,16)]).slice();
