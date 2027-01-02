@@ -50,7 +50,7 @@ ARTP.then(()=>Promise.all([loadImg('forest3','art/forest3.png'),loadImg('spartel
 '~~~~~~~~~...,,,,,...#...',
 '########...,,,,.....##..'],{name:'Cap Spartel',outdoor:true,enc:false,out:'T',paint:{img:'spartel3',sx:0,sy:0}});
  m.signs={'20,7':'CAP SPARTEL — the Atlantic Ocean to the WEST. Watch the sunset here (Maghrib), then the red twilight disappear (Isha).'};
- warp(m,23,8,'forest',-30,-9,'left')}
+ warp(m,23,8,'forest',-1,-9,'right')}
 MAPS.forest.outdoor=true;MAPS.westcape.outdoor=true;
 /* old squares (warps from the hill, the travel map, the story) */
 {const FR={'22,8':[30,10],'23,8':[31,10],'21,8':[29,10],'1,8':[1,9],'0,8':[0,9]},CR={'14,7':[22,8],'15,7':[23,8],'13,7':[21,8]};
